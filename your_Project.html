@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  KryptoNetView – Heimnetzwerk-Topologie (leere Vorlage) V:2.0.5
+  KryptoNetView – Heimnetzwerk-Topologie (leere Vorlage) V:2.0.6
   ============================================================================
   Erste Schritte
     1. Anmelden (Standard-Master-Passwort: admin) und sofort ändern.
@@ -569,7 +569,7 @@
           <a href="https://github.com/ulfenknulfen/kryptonetview" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-zinc-400 hover:text-ciscocyan transition flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="GitHub Repository">
             <i class="fa-brands fa-github text-sm"></i> github.com/ulfenknulfen/kryptonetview
           </a>
-          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.0.5</span>
+          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.0.6</span>
         </div>
       </div>
     </main>
@@ -2908,30 +2908,46 @@
     }
 
     // --- Datei-Handle dauerhaft in IndexedDB merken (überlebt das Neuladen der Seite) ---
+    // Hängt ein Browser-Aufruf (z.B. IndexedDB unter Edge/file://), darf die Oberfläche nicht stumm stehen bleiben.
+    function withTimeout(promise, ms, label) {
+      let timer;
+      const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          const e = new Error((label || "Aufruf") + " antwortet nicht (Zeitüberschreitung)");
+          e.name = "TimeoutError";
+          reject(e);
+        }, ms);
+      });
+      return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+    }
     function idbOpen() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open("kryptonetview_fs", 1);
+      return withTimeout(new Promise((resolve, reject) => {
+        if (typeof indexedDB === "undefined") { reject(new Error("IndexedDB nicht verfügbar")); return; }
+        let req;
+        try { req = indexedDB.open("kryptonetview_fs", 1); } catch (e) { reject(e); return; }
         req.onupgradeneeded = () => req.result.createObjectStore("kv");
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
-      });
+        req.onblocked = () => reject(new Error("IndexedDB blockiert"));
+      }), 3000, "IndexedDB");
     }
     async function idbGet(key) {
       const db = await idbOpen();
-      return new Promise((resolve, reject) => {
+      return withTimeout(new Promise((resolve, reject) => {
         const r = db.transaction("kv").objectStore("kv").get(key);
         r.onsuccess = () => resolve(r.result);
         r.onerror = () => reject(r.error);
-      });
+      }), 3000, "IndexedDB");
     }
     async function idbSet(key, value) {
       const db = await idbOpen();
-      return new Promise((resolve, reject) => {
+      return withTimeout(new Promise((resolve, reject) => {
         const tx = db.transaction("kv", "readwrite");
         tx.objectStore("kv").put(value, key);
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
-      });
+        tx.onabort = () => reject(tx.error || new Error("IndexedDB abgebrochen"));
+      }), 3000, "IndexedDB");
     }
 
     // Dateiname aus der aktuellen file://-URL ableiten.
@@ -3017,17 +3033,22 @@
         const h = await idbGet(handleStorageKey());
         if (h) {
           fileHandle = h;
-          const perm = await h.queryPermission({ mode: "readwrite" });
+          const perm = await withTimeout(h.queryPermission({ mode: "readwrite" }), 3000, "queryPermission");
           // Grün nur bei bestätigtem Schreibzugriff; bei "prompt"/"denied"
           // bleibt der Button orange, bis der Nutzer die Freigabe anklickt.
           htmlFileStatus = perm === "granted" ? "on" : "perm";
           // Mit Schreibrecht sofort prüfen, ob der Zugriff zu dieser Datei gehört; sonst verwerfen.
-          if (perm === "granted" && !(await handleBelongsToThisDocument(h))) await forgetFileHandle();
+          if (perm === "granted" && !(await withTimeout(handleBelongsToThisDocument(h), 5000, "Dateiprüfung"))) await forgetFileHandle();
         } else {
           fileHandle = null;
           htmlFileStatus = "off";
         }
-      } catch (e) { console.error(e); }
+      } catch (e) {
+        console.error(e);
+        // Gemerkter Zugriff unbrauchbar: Button bleibt bedienbar (Zustand "off"), Auswahl-Dialog folgt beim Klick.
+        fileHandle = null;
+        htmlFileStatus = "off";
+      }
       updateFileStatusUI();
     }
 
@@ -3041,31 +3062,48 @@
         return h;
       } catch (err) {
         if (err && err.name === "AbortError") throw err;
-        const [h] = await window.showOpenFilePicker({ multiple: false, types });
-        return h;
+        console.warn("KryptoNetView: Dateidialog mit Optionen fehlgeschlagen, versuche einfache Variante", err);
+        try {
+          const [h] = await window.showOpenFilePicker({ multiple: false, types });
+          return h;
+        } catch (err2) {
+          if (err2 && err2.name === "AbortError") throw err2;
+          const [h] = await window.showOpenFilePicker({ multiple: false });
+          return h;
+        }
       }
     }
 
     async function forgetFileHandle() {
       fileHandle = null;
       htmlFileStatus = "off";
-      try { await idbSet(handleStorageKey(), null); } catch (e) {}
+      idbSet(handleStorageKey(), null).catch(() => {});
       updateFileStatusUI();
     }
 
     // Klick auf den Datei-Button: verbinden bzw. Schreibzugriff erneut freigeben; prüft mit einem Schreibtest.
+    let fileLinkBusy = false;
     async function handleFileLinkClick() {
       if (htmlFileStatus === "unsupported") {
         if (isLoggedIn && activeCryptoKey) downloadUpdatedHtml(); else openAuthModal();
         return;
       }
+      if (fileLinkBusy) return;
+      fileLinkBusy = true;
+      try {
+        await handleFileLinkClickInner();
+      } finally {
+        fileLinkBusy = false;
+      }
+    }
+    async function handleFileLinkClickInner() {
       try {
         // Bereits gemerkte Datei: Schreibzugriff bestätigen und per Schreibtest prüfen
         if (fileHandle) {
           let reason = "";
           try {
-            const perm = await fileHandle.requestPermission({ mode: "readwrite" });
-            if (perm === "granted" && !(await handleBelongsToThisDocument(fileHandle))) {
+            const perm = await withTimeout(fileHandle.requestPermission({ mode: "readwrite" }), 15000, "requestPermission");
+            if (perm === "granted" && !(await withTimeout(handleBelongsToThisDocument(fileHandle), 5000, "Dateiprüfung"))) {
               // Gemerkte Datei ist eine andere als die geöffnete: verwerfen und neu auswählen lassen.
               await forgetFileHandle();
               showNotification(t("notif_file_other"), true);
@@ -3089,6 +3127,7 @@
           // Handle verwerfen. Beim nächsten Klick wird die Dateiauswahl neu geöffnet;
           // so bleibt Edge nicht in einer Schleife mit einem unbrauchbaren Handle.
           await forgetFileHandle();
+          console.warn("KryptoNetView: gemerkter Dateizugriff verworfen:", reason);
           showNotification(tf("file_access_failed", { r: reason }), true);
           return;
         }
@@ -3099,7 +3138,7 @@
           showNotification(tf("file_pick_exact", { n: expectedName }), true);
           return;
         }
-        const perm = await h.requestPermission({ mode: "readwrite" });
+        const perm = await withTimeout(h.requestPermission({ mode: "readwrite" }), 15000, "requestPermission");
         if (perm !== "granted") {
           showNotification(tf("file_write_denied", { p: perm }), true);
           return;
@@ -3116,9 +3155,10 @@
         fileHandle = h;
         htmlFileStatus = "on";
         if (await writeStateToHtmlFile()) {
-          try { await idbSet(handleStorageKey(), h); } catch (e) { console.warn(e); }
           updateFileStatusUI();
           showNotification(t("notif_file_linked"));
+          // Merken im Hintergrund – ein hängendes IndexedDB darf das Verbinden nicht blockieren.
+          idbSet(handleStorageKey(), h).catch(e => console.warn("KryptoNetView: Dateizugriff konnte nicht gemerkt werden", e));
         } else {
           const reason = lastFileError;
           await forgetFileHandle();
@@ -3140,7 +3180,7 @@
     // Aufrufe werden hintereinander abgearbeitet (fileSaveChain), damit sich Schreibvorgänge nicht überholen.
     let lastFileError = "";
     function writeStateToHtmlFile() {
-      const job = fileSaveChain.then(async () => {
+      const job = withTimeout(fileSaveChain, 4000, "vorheriger Schreibvorgang").catch(() => {}).then(async () => {
         if (!fileHandle) { lastFileError = "keine Datei verbunden"; return false; }
         const salt = localStorage.getItem("kryptonetview_crypto_salt");
         const ver = localStorage.getItem("kryptonetview_crypto_verifier");
