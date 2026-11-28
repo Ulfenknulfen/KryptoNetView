@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  KryptoNetView – Heimnetzwerk-Topologie (leere Vorlage) V:2.0.6
+  KryptoNetView – Heimnetzwerk-Topologie (leere Vorlage) V:2.0.8
   ============================================================================
   Erste Schritte
     1. Anmelden (Standard-Master-Passwort: admin) und sofort ändern.
@@ -10,13 +10,13 @@
     4. "Mit Datei verbinden" wählen, damit alles in der Datei gespeichert wird.
 
   Aufbau dieser Datei
-    1. <head>      Meta, Bibliotheken, Tailwind-Konfiguration
+    1. <head>      Meta, Bibliotheken, eingebettetes Tailwind-CSS
     2. <style>     Basis, Knoten/Rahmen, Hell-Modus, Mobil/Tablet, Druck
     3. <body>      Kopfzeile, Seitenleiste, Grafik, Dialoge (Modals)
     4. <script>    Übersetzungen, Verschlüsselung, Datei-Speicherung,
                    Layout-Algorithmen, Rendering, Import/Export, Druck
 
-    Bitte beachten Sie die Lizensbestimmungen auf Github
+    Bitte beachten Sie die Lizenzbestimmungen auf Github
     Please check license on Github
 
     contact: Ulfenknulfen@protonmail.com
@@ -52,7 +52,7 @@
 .fa-stethoscope:before{content:"\f0f1"}.fa-angles-down:before{content:"\f103"}.fa-laptop:before{content:"\f109"}.fa-tablet-screen-button:before{content:"\f3fa"}.fa-circle-exclamation:before{content:"\f06a"}.fa-sitemap:before{content:"\f0e8"}.fa-list:before{content:"\f03a"}.fa-gamepad:before{content:"\f11b"}.fa-lock:before{content:"\f023"}.fa-pen-to-square:before{content:"\f044"}.fa-eye-slash:before{content:"\f070"}.fa-chevron-up:before{content:"\f077"}.fa-wand-magic-sparkles:before{content:"\e2ca"}.fa-key:before{content:"\f084"}.fa-globe:before{content:"\f0ac"}.fa-charging-station:before{content:"\f5e7"}.fa-server:before{content:"\f233"}.fa-microchip:before{content:"\f2db"}.fa-unlock:before{content:"\f09c"}.fa-wifi:before{content:"\f1eb"}.fa-rotate-left:before{content:"\f2ea"}.fa-check-circle:before,.fa-circle-check:before{content:"\f058"}.fa-file-import:before{content:"\f56f"}.fa-palette:before{content:"\f53f"}.fa-shield-halved:before{content:"\f3ed"}.fa-layer-group:before{content:"\f5fd"}.fa-vector-square:before{content:"\f5cb"}.fa-up-down-left-right:before{content:"\f0b2"}.fa-arrow-right:before{content:"\f061"}.fa-solar-panel:before{content:"\f5ba"}.fa-lock-open:before{content:"\f3c1"}.fa-satellite-dish:before{content:"\f7c0"}.fa-mobile-screen-button:before{content:"\f3cd"}.fa-clipboard-check:before{content:"\f46c"}.fa-phone-flip:before{content:"\f879"}.fa-tags:before{content:"\f02c"}.fa-house-signal:before{content:"\e012"}.fa-eye:before{content:"\f06e"}.fa-floppy-disk:before{content:"\f0c7"}.fa-hand-pointer:before{content:"\f25a"}.fa-trash:before{content:"\f1f8"}.fa-arrow-left:before{content:"\f060"}.fa-tag:before{content:"\f02b"}.fa-crosshairs:before{content:"\f05b"}.fa-minus:before{content:"\f068"}.fa-sliders:before{content:"\f1de"}.fa-network-wired:before{content:"\f6ff"}.fa-diagram-next:before{content:"\e476"}.fa-rotate-right:before{content:"\f2f9"}.fa-tower-broadcast:before{content:"\f519"}.fa-bolt:before{content:"\f0e7"}.fa-sun:before{content:"\f185"}.fa-arrow-down:before{content:"\f063"}.fa-gauge-high:before{content:"\f625"}.fa-link:before{content:"\f0c1"}.fa-magnifying-glass:before{content:"\f002"}.fa-chevron-down:before{content:"\f078"}.fa-tv:before{content:"\f26c"}.fa-user-shield:before{content:"\f505"}.fa-diagram-project:before{content:"\f542"}.fa-copy:before{content:"\f0c5"}.fa-plus:before{content:"\2b"}.fa-rotate:before{content:"\f2f1"}.fa-file-export:before{content:"\f56e"}.fa-moon:before{content:"\f186"}.fa-music:before{content:"\f001"}.fa-plus-circle:before{content:"\f055"}.fa-link-slash:before{content:"\f127"}.fa-draw-polygon:before{content:"\f5ee"}.fa-desktop:before{content:"\f390"}.fa-table-list:before{content:"\f00b"}.fa-check:before{content:"\f00c"}.fa-triangle-exclamation:before{content:"\f071"}.fa-database:before{content:"\f1c0"}.fa-print:before{content:"\f02f"}.fa-video:before{content:"\f03d"}
 .fa-sr-only,.fa-sr-only-focusable:not(:focus),.sr-only,.sr-only-focusable:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}:host,:root{--fa-style-family-brands:"Font Awesome 6 Brands";--fa-font-brands:normal 400 1em/1 "Font Awesome 6 Brands"}.fa-brands,.fab{font-weight:400}.fa-github:before{content:"\f09b"}:host,:root{--fa-font-regular:normal 400 1em/1 "Font Awesome 6 Free"}.fa-regular,.far{font-weight:400}:host,:root{--fa-style-family-classic:"Font Awesome 6 Free";--fa-font-solid:normal 900 1em/1 "Font Awesome 6 Free"}.fa-solid,.fas{font-weight:900}</style>
 
-  <!-- Tailwind-Konfiguration: Dark-Mode per Klasse "dark" und die eigenen Farbnamen -->
+  <!-- Tailwind: vorkompiliertes CSS (offline eingebettet), Dark-Mode per Klasse "dark" -->
 
   <style>
     /* =====================================================================
@@ -451,6 +451,14 @@
         <i class="fa-solid fa-plus"></i> <span data-i18n="btn_new_device">Neues Gerät</span>
       </button>
 
+      <!-- Rückgängig / Wiederholen (nur im Editiermodus sichtbar; Strg+Z / Strg+Y) -->
+      <button id="btn-undo" style="opacity:.35;filter:grayscale(1);cursor:not-allowed;pointer-events:none" class="hidden bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-2.5 py-1 rounded-lg border border-zinc-700 transition items-center gap-1.5 shadow-md" title="Rückgängig (Strg+Z)" data-i18n-title="tip_undo" disabled>
+        <i class="fa-solid fa-rotate-left"></i>
+      </button>
+      <button id="btn-redo" style="opacity:.35;filter:grayscale(1);cursor:not-allowed;pointer-events:none" class="hidden bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-2.5 py-1 rounded-lg border border-zinc-700 transition items-center gap-1.5 shadow-md" title="Wiederholen (Strg+Y)" data-i18n-title="tip_redo" disabled>
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+
 
       <!-- Speichern in die Datei, CSV-Export und CSV-Import -->
       <button id="btn-save-direct-file" class="bg-zinc-800/50 text-zinc-500 px-2.5 py-1 rounded-lg border border-zinc-800 transition flex items-center gap-1.5 shadow-md cursor-not-allowed" title="Direkt in die lokale Datei speichern (File System API)" data-i18n-title="tip_save_direct_fs" disabled>
@@ -569,7 +577,7 @@
           <a href="https://github.com/ulfenknulfen/kryptonetview" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-zinc-400 hover:text-ciscocyan transition flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="GitHub Repository">
             <i class="fa-brands fa-github text-sm"></i> github.com/ulfenknulfen/kryptonetview
           </a>
-          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.0.6</span>
+          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.0.8</span>
         </div>
       </div>
     </main>
@@ -653,7 +661,7 @@
         </select>
       </div>
 
-      <p class="text-[11px] text-zinc-500 mt-3 leading-relaxed"><i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i><span data-i18n="print_note">Zugangsdaten und WLAN-Passwörter werden nie mitgedruckt. Gedruckt wird immer im hellen Layout.</span></p>
+      <p class="text-[11px] text-zinc-500 mt-3 leading-relaxed"><i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i><span data-i18n="print_note">Zugangsdaten werden nur über die separate Passwort-Druckoption ausgegeben. Gedruckt wird immer im hellen Layout.</span></p>
 
       <div class="pt-4 flex gap-2">
         <button id="btn-cancel-print" class="w-1/2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 py-2.5 rounded-lg text-xs font-semibold transition" data-i18n="btn_cancel">Abbrechen</button>
@@ -983,6 +991,19 @@
             <label class="block text-xs font-semibold text-zinc-400 mb-1" data-i18n="settings_label_switchip">Switch IP-Adresse</label>
             <input type="text" id="setting-switch-ip-input" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-xs font-mono text-ciscocyan focus:outline-none focus:border-ciscocyan">
           </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1" for="setting-autolock-input" data-i18n="settings_label_autolock">Automatische Sperre bei Inaktivität</label>
+          <select id="setting-autolock-input" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-ciscocyan">
+            <option value="0" data-i18n="autolock_off">Aus</option>
+            <option value="1">1 min</option>
+            <option value="5">5 min</option>
+            <option value="10">10 min</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="60">60 min</option>
+          </select>
         </div>
 
         <div class="pt-3 flex gap-2">
@@ -1388,6 +1409,16 @@
         tip_zoom_out: "Verkleinern",
         tip_center_view: "Ansicht zentrieren",
         ph_gateway: "z.B. 192.168.1.1",
+        ph_vlan: "z.B. 10",
+        tip_undo: "Rückgängig (Strg+Z)",
+        tip_redo: "Wiederholen (Strg+Y)",
+        undo_none: "Nichts zum Rückgängigmachen.",
+        redo_none: "Nichts zum Wiederholen.",
+        notif_undone: "Änderung rückgängig gemacht.",
+        notif_redone: "Änderung wiederholt.",
+        notif_autolock: "Wegen Inaktivität automatisch gesperrt.",
+        settings_label_autolock: "Automatische Sperre bei Inaktivität",
+        autolock_off: "Aus",
         ph_cat_id: "z.B. router",
         ph_cat_name: "z.B. Router",
         tip_pw_toggle: "Passwort anzeigen/verbergen",
@@ -1781,6 +1812,16 @@
         tip_zoom_out: "Zoom out",
         tip_center_view: "Center view",
         ph_gateway: "e.g. 192.168.1.1",
+        ph_vlan: "e.g. 10",
+        tip_undo: "Undo (Ctrl+Z)",
+        tip_redo: "Redo (Ctrl+Y)",
+        undo_none: "Nothing to undo.",
+        redo_none: "Nothing to redo.",
+        notif_undone: "Change undone.",
+        notif_redone: "Change redone.",
+        notif_autolock: "Locked automatically due to inactivity.",
+        settings_label_autolock: "Auto-lock after inactivity",
+        autolock_off: "Off",
         ph_cat_id: "e.g. router",
         ph_cat_name: "e.g. Router",
         tip_pw_toggle: "Show/hide password",
@@ -3310,6 +3351,7 @@
       localStorage.setItem("kryptonetview_frames", JSON.stringify(frames));
       localStorage.setItem("kryptonetview_devices", JSON.stringify(serializableDevices()));
       localStorage.setItem("kryptonetview_savedAt", String(Date.now()));
+      undoRecord();
       scheduleFileSave();
     }
 
@@ -3654,6 +3696,156 @@
       }
     }
 
+    // Login-Bremse: Fehlversuche und Sperrzeit liegen im localStorage und überstehen so Neuladen/Tab-Wechsel.
+    // Hinweis: Das ist eine reine Client-Bremse (ohne Server). Wer den Speicher löscht oder die Datei kopiert,
+    // umgeht sie; den eigentlichen Schutz liefert die teure Schlüsselableitung (PBKDF2, 600.000 Runden).
+    (function initLoginThrottle() {
+      const KEY_FAILS = "kryptonetview_loginFails", KEY_LOCK = "kryptonetview_loginLockUntil";
+      const read = (k) => { try { const n = Number(localStorage.getItem(k)); return Number.isFinite(n) && n > 0 ? n : 0; } catch (e) { return 0; } };
+      const write = (k, v) => { try { v ? localStorage.setItem(k, String(v)) : localStorage.removeItem(k); } catch (e) {} };
+      let fails = read(KEY_FAILS), lockUntil = read(KEY_LOCK);
+      // Eine Sperre, die weiter in der Zukunft liegt als das Maximum, stammt von einer verstellten Uhr: kappen.
+      if (lockUntil - Date.now() > 300000) { lockUntil = Date.now() + 300000; write(KEY_LOCK, lockUntil); }
+      Object.defineProperty(window, "__loginFails", { get: () => fails, set: (v) => { fails = v; write(KEY_FAILS, v); }, configurable: true });
+      Object.defineProperty(window, "__loginLockUntil", { get: () => lockUntil, set: (v) => { lockUntil = v; write(KEY_LOCK, v); }, configurable: true });
+      // Nach 3 Fehlversuchen steigt die Wartezeit exponentiell (1 s, 2 s, 4 s ... bis 5 min).
+      window.registerLoginFailure = function () {
+        window.__loginFails = window.__loginFails + 1;
+        if (window.__loginFails >= 3) {
+          window.__loginLockUntil = Date.now() + Math.min(300000, 1000 * Math.pow(2, window.__loginFails - 3));
+        }
+      };
+    })();
+
+    // ---------------------------------------------------------------------
+    // Rückgängig/Wiederholen: Schnappschüsse (nur im Arbeitsspeicher, nie gespeichert) von Geräten, Rahmen,
+    // Kategorien und Einstellungen. Aufgezeichnet wird zentral in saveToLocalStorage(). Beim An-/Abmelden und
+    // beim Passwortwechsel wird der Verlauf verworfen, weil die Verschlüsselung dann nicht mehr passt.
+    // ---------------------------------------------------------------------
+    const undoStack = [], redoStack = [];
+    const UNDO_MAX = 50;
+    let undoCurrent = null, undoApplying = false;
+
+    function undoSnapshot() { return JSON.stringify({ devices, frames, categories, globalConfig }); }
+
+    function undoReset() {
+      undoStack.length = 0; redoStack.length = 0;
+      undoCurrent = isLoggedIn ? undoSnapshot() : null;
+      updateUndoUI();
+    }
+
+    function undoRecord() {
+      // Darf das Speichern unter keinen Umständen stören: Fehler hier werden nur protokolliert.
+      try { undoRecordInner(); } catch (err) { console.warn("KryptoNetView: Verlauf nicht aufgezeichnet", err); }
+    }
+    function undoRecordInner() {
+      if (undoApplying || !isLoggedIn || undoCurrent === null) return;
+      const s = undoSnapshot();
+      if (s === undoCurrent) return;
+      undoStack.push(undoCurrent);
+      if (undoStack.length > UNDO_MAX) undoStack.shift();
+      redoStack.length = 0;
+      undoCurrent = s;
+      updateUndoUI();
+    }
+
+    function updateUndoUI() {
+      const show = isLoggedIn && isEditMode;
+      [["btn-undo", undoStack.length], ["btn-redo", redoStack.length]].forEach(([id, n]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.classList.toggle("hidden", !show);
+        b.disabled = n === 0;
+        // Inline-Stile, weil das vorkompilierte Tailwind-CSS nicht jede Klasse (z.B. opacity-40) enthält.
+        b.style.opacity = n === 0 ? "0.35" : "";
+        b.style.cursor = n === 0 ? "not-allowed" : "";
+        b.style.filter = n === 0 ? "grayscale(1)" : "";
+        b.style.pointerEvents = n === 0 ? "none" : "";
+      });
+    }
+
+    function anyModalOpen() { return !!document.querySelector('[id$="-modal"].opacity-100'); }
+
+    function undoStep(dir) {
+      if (!isLoggedIn || undoApplying) return;
+      const from = dir < 0 ? undoStack : redoStack, to = dir < 0 ? redoStack : undoStack;
+      if (!from.length) { showNotification(t(dir < 0 ? "undo_none" : "redo_none"), true); return; }
+      to.push(undoCurrent);
+      const snap = from.pop();
+      const s = JSON.parse(snap);
+      devices = s.devices; frames = s.frames; categories = s.categories; globalConfig = s.globalConfig;
+      activeDevice = null;
+      undoApplying = true;
+      try {
+        renderHeaderSettings();
+        renderCategoryFiltersUI();
+        renderDeviceList();
+        renderTopologySVG();
+        saveToLocalStorage();
+      } catch (err) { console.error(err); }
+      finally { undoApplying = false; }
+      undoCurrent = snap;
+      updateUndoUI();
+      showNotification(t(dir < 0 ? "notif_undone" : "notif_redone"));
+    }
+
+    document.addEventListener("keydown", (ev) => {
+      if (!isLoggedIn || !(ev.ctrlKey || ev.metaKey) || ev.altKey) return;
+      const k = ev.key.toLowerCase();
+      const tg = ev.target;
+      if (tg && (/^(input|textarea|select)$/i.test(tg.tagName) || tg.isContentEditable)) return;
+      if (anyModalOpen()) return;
+      if (k === "z" && !ev.shiftKey) { ev.preventDefault(); undoStep(-1); }
+      else if (k === "y" || (k === "z" && ev.shiftKey)) { ev.preventDefault(); undoStep(1); }
+    });
+
+    // ---------------------------------------------------------------------
+    // Automatische Sperre: nach Inaktivität wird abgemeldet, der Schlüssel verworfen und alle entschlüsselten
+    // Werte (Passwörter, WLAN-Keys) aus dem Arbeitsspeicher und den Eingabefeldern entfernt.
+    // Dauer in Minuten: globalConfig.autoLockMin (Standard 10, 0 = aus).
+    // ---------------------------------------------------------------------
+    function autoLockMinutes() {
+      const m = Number(globalConfig && globalConfig.autoLockMin);
+      return Number.isFinite(m) && m >= 0 ? m : 10;
+    }
+
+    function lockApp(auto) {
+      if (!isLoggedIn) return;
+      isLoggedIn = false;
+      isEditMode = false;
+      activeCryptoKey = null;
+      devices.forEach(d => Object.keys(d).forEach(k => { if (k.startsWith("_")) delete d[k]; }));
+      activeDevice = null;
+      isPasswordVisible = false; wlanVisible = {}; loginVisible = {};
+      // Offene Dialoge schließen und Klartext aus Eingabefeldern entfernen.
+      document.querySelectorAll('[id$="-modal"].opacity-100').forEach(m => {
+        m.classList.remove("opacity-100");
+        m.classList.add("opacity-0", "pointer-events-none");
+      });
+      ["edit-username", "edit-password"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+      document.querySelectorAll("#edit-wlan-list input, #edit-login-list input").forEach(el => { el.value = ""; });
+      undoReset();
+      try {
+        updateAuthUIState();
+        renderDeviceList();
+        renderTopologySVG();
+      } catch (err) { console.error(err); }
+      showNotification(t(auto ? "notif_autolock" : "notif_logout"));
+    }
+
+    (function initAutoLock() {
+      let lastActivity = Date.now();
+      const bump = () => { lastActivity = Date.now(); };
+      ["mousedown", "mousemove", "keydown", "wheel", "touchstart", "scroll"].forEach(e =>
+        window.addEventListener(e, bump, { passive: true, capture: true }));
+      const check = () => {
+        const min = autoLockMinutes();
+        if (isLoggedIn && min > 0 && Date.now() - lastActivity > min * 60000) lockApp(true);
+      };
+      setInterval(check, 15000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+    })();
+
     // Live-Countdown der Sperre: aktualisiert den Text jede halbe Sekunde, blendet ihn nach Ablauf aus
     // und sperrt währenddessen die Buttons. Ein neuer Aufruf ersetzt den laufenden Countdown.
     function showLockCountdown(errEl, textEl, btnIds) {
@@ -3682,7 +3874,7 @@
       const errorMsg = document.getElementById("auth-error-msg");
 
       if (!inputPw) return;
-      // Bremse gegen automatisches Durchprobieren: nach 3 Fehlversuchen steigt die Wartezeit (bis 30 s).
+      // Bremse gegen automatisches Durchprobieren: nach 3 Fehlversuchen steigt die Wartezeit (bis 5 min, bleibt nach Neuladen erhalten).
       const waitMs = (window.__loginLockUntil || 0) - Date.now();
       if (waitMs > 0) {
         showLockCountdown(errorMsg, errorMsg.querySelector("span"), ["btn-login-submit"]);
@@ -3719,10 +3911,7 @@
       }
 
       if (!ok) {
-        window.__loginFails = (window.__loginFails || 0) + 1;
-        if (window.__loginFails >= 3) {
-          window.__loginLockUntil = Date.now() + Math.min(30000, 1000 * Math.pow(2, window.__loginFails - 3));
-        }
+        registerLoginFailure();
         window.__loginBusy = false;
         if ((window.__loginLockUntil || 0) > Date.now()) {
           showLockCountdown(errorMsg, errorMsg.querySelector("span"), ["btn-login-submit"]);
@@ -3738,6 +3927,7 @@
 
       isLoggedIn = true;
       isEditMode = false;
+      undoReset();
       document.getElementById("auth-password-input").value = "";
       closeAuthModal();
       window.__loginBusy = false;
@@ -3793,6 +3983,7 @@
     // Hinweisleiste und Fußzeile umschalten.
     function updateAuthUIState() {
       updateCsvButtonsState();
+      updateUndoUI();
       const printCredentialsOption = document.getElementById("print-credentials-option");
       if (printCredentialsOption) {
         printCredentialsOption.style.display = isLoggedIn ? "flex" : "none";
@@ -3992,10 +4183,7 @@
 
       const derivedOld = await deriveKeyAndVerifier(oldPw, cryptoSalt, cryptoVersion);
       if (!verifiersEqual(derivedOld.verifier, authVerifierHash)) {
-        window.__loginFails = (window.__loginFails || 0) + 1;
-        if (window.__loginFails >= 3) {
-          window.__loginLockUntil = Date.now() + Math.min(30000, 1000 * Math.pow(2, window.__loginFails - 3));
-        }
+        registerLoginFailure();
         if ((window.__loginLockUntil || 0) > Date.now()) return showLockCountdown(errorMsg, errorText, ["btn-submit-change-pw"]);
         return fail(currentLang === 'de' ? "Aktuelles Passwort ist falsch." : "Current password is incorrect.");
       }
@@ -4070,6 +4258,7 @@
       isEditMode = false;
       activeCryptoKey = null;
       devices.forEach(d => Object.keys(d).forEach(k => { if (k.startsWith("_")) delete d[k]; }));
+      undoReset();
       try {
         updateAuthUIState();
         renderDeviceList();
@@ -4135,6 +4324,8 @@
       document.getElementById("setting-subnet-input").value = globalConfig.subnet;
       document.getElementById("setting-switch-model-input").value = globalConfig.switchModel;
       document.getElementById("setting-switch-ip-input").value = globalConfig.switchIp;
+      const alSel = document.getElementById("setting-autolock-input");
+      if (alSel) alSel.value = String(autoLockMinutes());
       fillNetColorInputs();
 
       const modal = document.getElementById("header-settings-modal");
@@ -4154,6 +4345,8 @@
       globalConfig.subnet = document.getElementById("setting-subnet-input").value || DEFAULT_CONFIG.subnet;
       globalConfig.switchModel = document.getElementById("setting-switch-model-input").value || DEFAULT_CONFIG.switchModel;
       globalConfig.switchIp = document.getElementById("setting-switch-ip-input").value || DEFAULT_CONFIG.switchIp;
+      const alSel = document.getElementById("setting-autolock-input");
+      if (alSel) globalConfig.autoLockMin = Number(alSel.value);
       readNetColorInputs();
 
       saveToLocalStorage();
@@ -8047,6 +8240,8 @@
       document.getElementById("btn-toggle-edit").onclick = toggleEditMode;
       document.getElementById("btn-draw-frame-mode").onclick = toggleDrawFrameMode;
       document.getElementById("btn-add-device").onclick = addNewDevice;
+      document.getElementById("btn-undo").onclick = () => undoStep(-1);
+      document.getElementById("btn-redo").onclick = () => undoStep(1);
       
       document.getElementById("btn-save-direct-file").onclick = handleDirectSaveFile;
       document.getElementById("btn-file-link").onclick = handleFileLinkClick;
@@ -8144,13 +8339,7 @@
 
       document.getElementById("btn-auth-toggle").onclick = () => {
         if (isLoggedIn) {
-          isLoggedIn = false;
-          isEditMode = false;
-          activeCryptoKey = null;
-          updateAuthUIState();
-          renderDeviceList();
-          renderTopologySVG();
-          showNotification(t("notif_logout"));
+          lockApp(false);
         } else {
           openAuthModal();
         }
