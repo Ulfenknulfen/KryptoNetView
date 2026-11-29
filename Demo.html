@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  KryptoNetView – Heimnetzwerk-Topologie (Demo) V:2.0.9
+  KryptoNetView – Heimnetzwerk-Topologie (Demo) V:2.1.0
   ============================================================================
   Erste Schritte
     1. Anmelden (Standard-Master-Passwort: admin) und sofort ändern.
@@ -339,7 +339,7 @@
     Gespeicherter Zustand (Geräte, Rahmen, Kategorien, Ansichten, Passwort-Prüfwert).
     Der Block wird beim Speichern automatisch überschrieben. "null" = leere Vorlage.
   -->
-  <script id="embedded-state" type="application/json">{"format":"kryptonetview-embedded-v1","savedAt":1795883968202,"config":{"title":"Ulfenknulfen - GBit LAN","subnet":"192.168.178.0/24","switchModel":"Cisco WS-C2960S-48LPS-L","switchIp":"192.168.178.8","netColors":{"lan":"#71717a","ethernet":"#00bcef","wlan":"#3b82f6","guest":"#f59e0b"},"netTypes":[{"id":"lan","builtin":true,"name":"","color":"#71717a","dash":"0"},{"id":"ethernet","builtin":true,"name":"","color":"#00bcef","dash":"0"},{"id":"wlan","builtin":true,"name":"","color":"#3b82f6","dash":"3 3"},{"id":"guest","builtin":true,"name":"","color":"#f59e0b","dash":"4 3"}]},"categories":[{"id":"router","nameKey":"cat_label_router","name":"Router","icon":"fa-network-wired","color":"#00bcef"},{"id":"gateways","nameKey":"cat_label_gateways","name":"Gateways","icon":"fa-tower-broadcast","color":"#f59e0b"},{"id":"wlan_ap","nameKey":"cat_label_wlanap","name":"WLAN Access Point","icon":"fa-wifi","color":"#38bdf8"},{"id":"switch","nameKey":"cat_label_switch","name":"Switch","icon":"fa-sitemap","color":"#00bcef"},{"id":"server","nameKey":"cat_label_server","name":"Server","icon":"fa-server","color":"#818cf8"},{"id":"endgeraet","nameKey":"cat_label_endgeraet","name":"Endgerät","icon":"fa-laptop","color":"#06b6d4"},{"id":"infrastructure","nameKey":"cat_label_infra","name":"Infrastruktur","icon":"fa-sitemap","color":"#38bdf8"},{"id":"sensors","nameKey":"cat_label_sensors","name":"Sensoren","icon":"fa-gauge-high","color":"#10b981"},{"id":"voice","nameKey":"cat_label_voice","name":"VoIP Phones","icon":"fa-phone-flip","color":"#34d399"},{"id":"cameras","nameKey":"cat_label_cameras","name":"Smart IoT & Cam","icon":"fa-video","color":"#c084fc"},{"id":"printers","nameKey":"cat_label_printers","name":"Drucker","icon":"fa-print","color":"#f472b6"},{"id":"guest","nameKey":"cat_label_guest","name":"Gastnetz","icon":"fa-shield-halved","color":"#f59e0b"},{"id":"smarttv","nameKey":"cat_label_smarttv","name":"Smart TVs & Streaming","icon":"fa-tv","color":"#38bdf8"},{"id":"gaming","nameKey":"cat_label_gaming","name":"Gaming & Konsolen","icon":"fa-gamepad","color":"#ec4899"},{"id":"smarthome","nameKey":"cat_label_smarthome","name":"Smart Home Hubs","icon":"fa-house-signal","color":"#f59e0b"},{"id":"nas","nameKey":"cat_label_nas","name":"NAS & Backup-Speicher","icon":"fa-database","color":"#6366f1"},{"id":"firewall","nameKey":"cat_label_firewall","name":"Firewall & Security","icon":"fa-shield-halved","color":"#ef4444"},{"id":"solar","nameKey":"cat_label_solar","name":"Solar & Photovoltaik","icon":"fa-solar-panel","color":"#eab308"},{"id":"wallbox","nameKey":"cat_label_wallbox","name":"Wallbox & E-Mobilität","icon":"fa-charging-station","color":"#10b981"},{"id":"audio","nameKey":"cat_label_audio","name":"Audio & Multiroom","icon":"fa-music","color":"#a855f7"}],"frames":[{"id":"frame_apeg","title":"📡 AP-EG WLAN Hub (Xiaomi / Android / Sensoren)","x":1056,"y":-13,"width":346,"height":777,"strokeColor":"#00bcef","strokeDash":"5 3","headerBg":"#083344","textColor":"#38bdf8"},{"id":"frame_guest","title":"🛡️ GASTNETZ (VPN / VLAN 192.168.179.x)","x":711,"y":338,"width":330,"height":425,"strokeColor":"#f59e0b","strokeDash":"6 4","headerBg":"#78350f","textColor":"#fbbf24"}],"devices":[{"id":"gateway_main","parentId":"switch","name":"Fritz!Box 7590","ip":"192.168.178.1","cat":"router","icon":"fa-network-wired","color":"#f59e0b","desc":"Haupt-Internet Gateway & VDSL-Router an Cisco Switch.","poe":false,"loginUser":"{\"iv\":\"Fj6QRb524XnwMRb4\",\"ciphertext\":\"NjmV2wI67tORGAY/jQVjcsfFoWf/\"}","loginPass":"{\"iv\":\"VKxK4Ug+McRnG+Iz\",\"ciphertext\":\"C7wJ9+ER+6Kbm09BoaZQyMr/Ids7IKX0PgZeaZ9G9tb+\"}","hostname":"fritz.box","mac":"E0:28:00:00:00:00","vendor":"AVM Audiovisuelles Marketing und Computersysteme GmbH","scanType":"Router/DNS","ports":"53, 80, 443","pos":{"x":516,"y":5},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"fmFc7xAfmsEF1yv0\",\"ciphertext\":\"f8ca+4uPnmLDMc+tjhweTX8X\"}","loginSets":"{\"iv\":\"BGK9jjmiRRX2f27M\",\"ciphertext\":\"ww5G6cPXYrgMCYAI2Et7ByP+\"}"},{"id":"router_core","parentId":"gateway_main","name":"Core Router","ip":"192.168.178.2","cat":"router","icon":"fa-network-wired","color":"#00bcef","desc":"Zentraler Core Router zur internen Subnetz-Verteilung.","poe":false,"loginUser":"{\"iv\":\"oUcHUY9uNDSDtpVx\",\"ciphertext\":\"WetHUXajdihYF3K+1JzMBGfkcWmI\"}","loginPass":"{\"iv\":\"tHCgCY2K8QE7FkEN\",\"ciphertext\":\"ReEUVDQnvCst4+q7+mBWP1ZYfr9zo80/0N1+VUPZHhI=\"}","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":296,"y":7},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"H6DigFAIbx/RKl+m\",\"ciphertext\":\"JobB2YC5+Zsd08a27IVq0Q4dM0I+wZrBWXhUowCGEWjLJeGPigFHkzVsobGU++GlK857UyUQJO8nnRL4m/PtaQ==\"}","loginSets":"{\"iv\":\"YGvBzdmtx562qxo+\",\"ciphertext\":\"o2l0XMVsFpBxBlHqgH72kw60\"}"},{"id":"switch","parentId":null,"name":"Cisco WS-C2960S-48LPS-L","ip":"192.168.178.8","cat":"switch","icon":"fa-sitemap","color":"#00bcef","desc":"Zentraler Gigabit 48-Port PoE+ Managed Switch\n","poe":true,"loginUser":"{\"iv\":\"sJ69fDN+pHpN7f7s\",\"ciphertext\":\"G/pR4ehvY+6oo8QxqmdQi1SIytur\"}","loginPass":"{\"iv\":\"+c1aIyTeSvz49rZs\",\"ciphertext\":\"mllAjEXIJCPYfCymveenMxR/G6tZ\"}","hostname":"","mac":"E8:ED:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":464,"y":305},"linkColor":"","netType":"ethernet","vlan":"","wlanNets":"{\"iv\":\"yXmFE4Rm0pRzKRJZ\",\"ciphertext\":\"zFbJNcv6MLhslZYn6tuUfFJW\"}","loginSets":"{\"iv\":\"+0HcLK0UgkVkHY1V\",\"ciphertext\":\"mbeJqFv50XKpQdNbbUQl9C6b\"}"},{"id":"server_main","parentId":"switch","name":"Hauptserver","ip":"192.168.178.10","cat":"server","icon":"fa-server","color":"#818cf8","desc":"Zentraler Server & Speichersystem","poe":false,"loginUser":"{\"iv\":\"UFgvdEhSsat6Nik6\",\"ciphertext\":\"iAQgxpoHQuNDyHxc04Mh+ogI/Tg=\"}","loginPass":"{\"iv\":\"aUA2Et5Q202r7fad\",\"ciphertext\":\"VopQlmAnWJqhxwqG8uKdMYIUuytO/GIVAuL148k=\"}","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":95,"y":199},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"t4m+91t1AD/DL9F2\",\"ciphertext\":\"qVuJFlE2AgOwQPu6k90wNMPQ\"}","loginSets":"{\"iv\":\"JgiRUAqkA5Na9CTj\",\"ciphertext\":\"X6naid5J7LXoMPSO2aAIyauA\"}"},{"id":"dev_1793258588876_2","parentId":"switch","name":"Power Schalter - Aussen","ip":"192.168.178.11","cat":"endgeraet","icon":"fa-bolt","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"00:10:00:00:00:00","vendor":"RITTAL-WERK RUDOLF LOH GmbH & Co.","scanType":"Web Device","ports":"21, 80","pos":{"x":96,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"AZvFweeB1gVQeeVE\",\"ciphertext\":\"Ufoxcecax6OmH18ODSyUeiyG\"}","loginSets":"{\"iv\":\"8NRUa/QaRCDt0nRY\",\"ciphertext\":\"b3ML6Qe0/HDnlYwV8aFMQi12\"}"},{"id":"dev_1793258588877_3","parentId":"switch","name":"Power Schalter - Innen","ip":"192.168.178.12","cat":"endgeraet","icon":"fa-bolt","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"00:10:00:00:00:00","vendor":"RITTAL-WERK RUDOLF LOH GmbH & Co.","scanType":"Web Device","ports":"21, 80","pos":{"x":96,"y":95},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"u1gfVe5/GcWqepiZ\",\"ciphertext\":\"p774rrOHgbVFl+YIngSDoFFk\"}","loginSets":"{\"iv\":\"U8bLawehSJxFosGB\",\"ciphertext\":\"xlvSwZ/fziZQ2IT0Z8UifHh7\"}"},{"id":"server_ipmi","parentId":"switch","name":"IPMI Remote Mgmt","ip":"192.168.178.15","cat":"server","icon":"fa-server","color":"#818cf8","desc":"Out-of-Band Remote Management Controller.","poe":false,"loginUser":"{\"iv\":\"sHYpRqrxK5PTbs/h\",\"ciphertext\":\"TOslqUybMOm1V0WcPWeMJOwOZgaP\"}","loginPass":"{\"iv\":\"3osnTvfKgjbrjEyx\",\"ciphertext\":\"DddSKNqQxiBomuIMgpLnYPaN/a8qRV+G3Al97CtaCrw=\"}","hostname":"IPMI-Server.fritz.box","mac":"00:30:00:00:00:00","vendor":"Super Micro Computer, Inc.","scanType":"Linux/SSH","ports":"22, 80","pos":{"x":294,"y":143},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"Hlw99X44r7eet6w9\",\"ciphertext\":\"qlPfmNyleBk6Xzxfuq62XScf\"}","loginSets":"{\"iv\":\"AkMg5++J3DBr85F5\",\"ciphertext\":\"M2kpHrXr0oqIp4h72BhSgQKz\"}"},{"id":"dev_1793258588877_5","parentId":"switch","name":"Oneac Corporation .16","ip":"192.168.178.16","cat":"endgeraet","icon":"fa-laptop","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"00:20:00:00:00:00","vendor":"Oneac Corporation","scanType":"Web Device","ports":"80","pos":{"x":494,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"bo7adrEsle+huIdi\",\"ciphertext\":\"dRWGO/IkPpZpg00ySRNr90K+\"}","loginSets":"{\"iv\":\"+A9f/7thSLg8/1u5\",\"ciphertext\":\"NGUODudwtiX0uesyAbdn8/iM\"}"},{"id":"cam_door","parentId":"switch","name":"Haustuer","ip":"192.168.178.20","cat":"cameras","icon":"fa-gauge-high","color":"#c084fc","desc":"IP-Kamera Haustür (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"QHkdI8v5kr/EaHiT\",\"ciphertext\":\"cEIt9168PiLGdGvPf6eDiebbeWJo\"}","loginPass":"{\"iv\":\"iIf1reZYsOHhwEDf\",\"ciphertext\":\"E/NL0B7RN6xJAm0WASYtsr75UiAbl65LzE8=\"}","hostname":"Cam-Haustuer.fritz.box","mac":"00:03:00:00:00:00","vendor":"Mobotix AG","scanType":"Web Device","ports":"80, 443","pos":{"x":792,"y":193},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"MV4JuiiLSz6+EzRK\",\"ciphertext\":\"ylDLVPk4TFkeHcRnAYekpREm\"}","loginSets":"{\"iv\":\"TJDqSW5J0NUdm82I\",\"ciphertext\":\"MO0RTBHxy0zNFSbZVajMXLCs\"}"},{"id":"cam_yard","parentId":"switch","name":"Hof","ip":"192.168.178.21","cat":"cameras","icon":"fa-gauge-high","color":"#c084fc","desc":"IP-Kamera Hof (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"9GShhrr/L18KKMw2\",\"ciphertext\":\"ceL4aXQrjoDgluk4ymYydcf4A/Xw\"}","loginPass":"{\"iv\":\"OHwh4BLpwaklm2mA\",\"ciphertext\":\"bsiUGoAGVUULHDillfnT9kfITIw/hUaXmgU=\"}","hostname":"Cam-Hof.fritz.box","mac":"00:03:00:00:00:00","vendor":"Mobotix AG","scanType":"Web Device","ports":"80","pos":{"x":942,"y":190},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"LR13oEgts69DoUmi\",\"ciphertext\":\"4Br1Gw7tGrtkss74hep6y2E5\"}","loginSets":"{\"iv\":\"7BcKm+7Lk+zAHY5G\",\"ciphertext\":\"pols4mJTStspoUcOGirLLiKa\"}"},{"id":"cam_gh","parentId":"switch","name":"Gartenhaus","ip":"192.168.178.22","cat":"cameras","icon":"fa-video","color":"#c084fc","desc":"IP-Kamera Gartenhaus (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"I1t4hhF6Iz/moGYx\",\"ciphertext\":\"GNmYnMh9q5RvQOHjiHw4AEeAjq17\"}","loginPass":"{\"iv\":\"7gvoh8XwZEWx5wHB\",\"ciphertext\":\"+pS4iHelPlpg1qitv7CGl/CxYzc+lRhGzXI=\"}","hostname":"Cam-Gartenhaus.fritz.box","mac":"00:03:00:00:00:00","vendor":"Mobotix AG","scanType":"Web Device","ports":"80","pos":{"x":940,"y":267},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"LQAQpKQwCID1NUzP\",\"ciphertext\":\"N8b03i3ZgJ0wFJGTGv30xLlk\"}","loginSets":"{\"iv\":\"phBgr/M1xU0auIxE\",\"ciphertext\":\"+LgG8bsk+YDUxFTUy7bRiMtH\"}"},{"id":"print_hp","parentId":"switch","name":"Drucker hp p3015","ip":"192.168.178.30","cat":"printers","icon":"fa-print","color":"#f472b6","desc":"HP LaserJet P3015 Netzdrucker.","poe":false,"loginUser":"","loginPass":"","hostname":"hpp3015drucker.fritz.box","mac":"9C:B6:00:00:00:00","vendor":"Hewlett Packard","scanType":"Printer","ports":"21, 23, 80, 443, 515, 631, 9100","pos":{"x":89,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"r/EvOiTGD7mXviSq\",\"ciphertext\":\"+E8WrxWI0Umbbirw1/e05gqc\"}","loginSets":"{\"iv\":\"ILbie1RaOnz5Gast\",\"ciphertext\":\"/xNSBSVjeon1lXzUBdA3rHAB\"}"},{"id":"print_ricoh","parentId":"switch","name":"Drucker-Ricoh","ip":"192.168.178.31","cat":"printers","icon":"fa-print","color":"#f472b6","desc":"Ricoh Multifunktionsdrucker.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":219,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"FgE8felfe5w+VfvM\",\"ciphertext\":\"1+YVnknhK+kmEd+DOVzGElxt\"}","loginSets":"{\"iv\":\"Zfe5dSM7+AWBNFDG\",\"ciphertext\":\"INFWWOjr+pjkDfde2wcfaQMf\"}"},{"id":"print_brother","parentId":"switch","name":"Drucker-BROTHER","ip":"192.168.178.32","cat":"printers","icon":"fa-print","color":"#f472b6","desc":"Brother Netzdrucker.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":349,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"CVsNgAD6BIWWUcia\",\"ciphertext\":\"D2l8J67Of5ynGEwEiVrrLmnV\"}","loginSets":"{\"iv\":\"1kOUUkM5o74hLshp\",\"ciphertext\":\"A5SSNeEM8ph7HifbR4lPMb+L\"}"},{"id":"phone_gh","parentId":"switch","name":"Cisco Phone GH","ip":"192.168.178.80","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Gartenhaus (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-GH.fritz.box","mac":"64:A0:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":89,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"nFrEeRl9fhmt/t3s\",\"ciphertext\":\"suPsBeWy53HPZomSLhR6kfqn\"}","loginSets":"{\"iv\":\"uhopBgUKe5GFvVE1\",\"ciphertext\":\"vQ5+5S5NGyExWjkZzjtjvL/S\"}"},{"id":"phone_sz","parentId":"switch","name":"Cisco Phone SZ","ip":"192.168.178.81","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Schlafzimmer (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-SZ.fritz.box","mac":"C8:F9:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":219,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"9GsDQPbHqE0g1V1+\",\"ciphertext\":\"HCeqo7h7xT0fAIyGzj2yfZUX\"}","loginSets":"{\"iv\":\"mYEV1PK22mbpT+Zw\",\"ciphertext\":\"hBYbkoW1rym2d8PXXoUOVlRT\"}"},{"id":"phone_wz2","parentId":"switch","name":"Cisco Phone WZ2","ip":"192.168.178.82","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Wohnzimmer 2 (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-WZ2.fritz.box","mac":"C8:F9:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":349,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"jJkbCmSLTww3VwFF\",\"ciphertext\":\"O7nutkatX0CZc0NJbi/zzRjW\"}","loginSets":"{\"iv\":\"WXlqaUcxCkLSRH40\",\"ciphertext\":\"2raDabLAMnsPXJDh1Fwu/Zdy\"}"},{"id":"phone_wz1","parentId":"switch","name":"Cisco Phone WZ1","ip":"192.168.178.83","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Wohnzimmer 1 (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-WZ1.fritz.box","mac":"DC:A5:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80, 443","pos":{"x":479,"y":556},"linkColor":"","netType":"ethernet","vlan":"","wlanNets":"{\"iv\":\"F042Rtqw+BTX8+aR\",\"ciphertext\":\"1FlRIjX0ekiAFp5qHU4t7a6m\"}","loginSets":"{\"iv\":\"rmExCv57jtNORP6D\",\"ciphertext\":\"/b2ze6QbsSOFFr6WD4eHIwEL\"}"},{"id":"ap_og","parentId":"switch","name":"Cisco AP OG","ip":"192.168.178.90","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Cisco Access Point Obergeschoss (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"Hne84UjZBhL+OOHN\",\"ciphertext\":\"9laj8zJp29fVOL6GeROh25helvDu\"}","loginPass":"{\"iv\":\"LznQuKA3q/YNFtMY\",\"ciphertext\":\"JEcI1biFwReN2EJCB9EN3fd30izB+DOGATQ=\"}","hostname":"Cisco-AP-OG.fritz.box","mac":"84:B2:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80","pos":{"x":98,"y":317},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"lvOg7QkJ8OKUPIQw\",\"ciphertext\":\"/79v73kv1iDnPeg4E7+fYAd6hb9AIzGrI7BFn876widY2KUUCCrQ83aNvrxFa2LrdkvW4CY=\"}","loginSets":"{\"iv\":\"ngnscp1O3jxbM6o9\",\"ciphertext\":\"ZICFcyuG71EQeJRi+aOPvs6P\"}"},{"id":"ap_eg","parentId":"switch","name":"Cisco AP EG","ip":"192.168.178.92","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Cisco Access Point Erdgeschoss (Zentraler WLAN Hub).","poe":true,"loginUser":"{\"iv\":\"pmRoMo+IhUbl3N2A\",\"ciphertext\":\"GdkNcExVmip+P26gIXDgM9RQjXy0\"}","loginPass":"{\"iv\":\"0zW1/elbxoUluDKX\",\"ciphertext\":\"fhFRLMvKprx1xTL7zx9dvaik44ttfsnZx+o=\"}","hostname":"Cisco-AP-EG.fritz.box","mac":"84:B2:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80","pos":{"x":1218,"y":77},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"99flnZRNbo/nEcq1\",\"ciphertext\":\"8IZLB120lSBYO1picZ/pbw1Wly8O3191900WsaIZZtzhbdqY4axG9e3bbYnATv2NdgWkG+Q=\"}","loginSets":"{\"iv\":\"+gANMBmEOgt9ddWG\",\"ciphertext\":\"dvgG+jnpIJ0bshgC49b7we16\"}"},{"id":"ap_gh","parentId":"switch","name":"Cisco AP GH","ip":"192.168.178.94","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Cisco Access Point Gartenhaus (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"vIfhIhYKRGZHaSUA\",\"ciphertext\":\"mmN0P1NzUl82VUWyu/viZNwFrkpK\"}","loginPass":"{\"iv\":\"6aqhHu/N9kvQjt1w\",\"ciphertext\":\"SriVwQQceawfucVvr3m/C6UK5m4AOWgYE3w=\"}","hostname":"Cisco-AP-GH.fritz.box","mac":"84:B2:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80","pos":{"x":98,"y":392},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"ijU3iaGjPVLk9G48\",\"ciphertext\":\"EArZtbDZN7DoLOrOLrLe5IP/Bv4zst4oW2SsL2bHmnYLKzdDkN6K58GK7XOSXpkoKSYGFq5PqcOi\"}","loginSets":"{\"iv\":\"Z7+KI+MEzjHf/kzJ\",\"ciphertext\":\"YeoO9UDk8EwxX+LK4pAVcyFo\"}"},{"id":"gas_sensor","parentId":"ap_eg","name":"GasSensor","ip":"192.168.178.100","cat":"sensors","icon":"fa-gauge-high","color":"#84cc16","desc":"Sicherheits-GasSensor. Drahtlos angebunden an Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1149,"y":166},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"YQZNg94WZMCCqKT+\",\"ciphertext\":\"ZG0/VcI08oahWDmWPVa5twhV\"}","loginSets":"{\"iv\":\"rHBxajJ1teCwNg1g\",\"ciphertext\":\"E/RclIGQcCW1xP0hYa8XrEEp\"}"},{"id":"zisterne_sensor","parentId":"ap_eg","name":"Zisterne Sensor","ip":"192.168.178.101","cat":"sensors","icon":"fa-gauge-high","color":"#84cc16","desc":"Wasserstands-Zisterne Sensor. Drahtlos angebunden an Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1312,"y":164},"linkColor":"#84cc16","vlan":"","wlanNets":"{\"iv\":\"qOLysLc5N4xAg6Mh\",\"ciphertext\":\"iLFvkm7D/dncUo7RdoTPCBFA\"}","loginSets":"{\"iv\":\"W40Bid/rA2HV/5Wo\",\"ciphertext\":\"3S3Pq4tKS4HQiJysovQC6Aeo\"}"},{"id":"poco_x4","parentId":"ap_eg","name":"POCO X4 Pro 5G","ip":"192.168.178.154","cat":"endgeraet","icon":"fa-mobile-screen-button","color":"#06b6d4","desc":"POCO X4 Pro Smartphone. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1148,"y":276},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"FNlNwiqvWY6gG3Fy\",\"ciphertext\":\"GqdM92kJpvjIcFs4T8l7hz0f\"}","loginSets":"{\"iv\":\"PciO7mKUDUcNCMgp\",\"ciphertext\":\"/5UXiE+n0VpdcL+PWRt+Mkaw\"}"},{"id":"patrick_redmi9","parentId":"ap_eg","name":"Redmi 9","ip":"192.168.178.177","cat":"endgeraet","icon":"fa-mobile-screen-button","color":"#06b6d4","desc":"Patrick Redmi 9 Smartphone. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"patrickredmi-9.fritz.box","mac":"1E:DA:00:00:00:00","vendor":"(Randomized)","scanType":"Mobile","ports":"-","pos":{"x":1149,"y":384},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"2qPMkOY+JKxlvXeL\",\"ciphertext\":\"k+sZs53KzWVqGV6kjAfqYf1L\"}","loginSets":"{\"iv\":\"0assKR+DzGPYkd26\",\"ciphertext\":\"OTPhBnM5ep6PYquinwAhzx7s\"}"},{"id":"dev_1793258588877_20","parentId":"switch","name":"net-a1-115C","ip":"192.168.178.180","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"net-a1-115C.fritz.box","mac":"AC:93:00:00:00:00","vendor":"GD Midea Air-Conditioning Equipment Co.,Ltd.","scanType":"IoT","ports":"-","pos":{"x":722,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"Z07P36sJVZUVG40A\",\"ciphertext\":\"ukbBY4j59xuURhEMW5v7HJWm\"}","loginSets":"{\"iv\":\"V95BBN24XEJC2X4U\",\"ciphertext\":\"/2temIdQyVqNwGTKYa89J2Vh\"}"},{"id":"dev_1793258588877_21","parentId":"switch","name":"ESP-E3F2CB","ip":"192.168.178.181","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"ESP-E3F2CB.fritz.box","mac":"E8:DB:00:00:00:00","vendor":"Espressif Inc.","scanType":"IoT","ports":"-","pos":{"x":890,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"IrncQtx4hn8+r9+J\",\"ciphertext\":\"mru1o8QjRpg9Db1N/woLBLmz\"}","loginSets":"{\"iv\":\"hC+DglI+0ilR5uO2\",\"ciphertext\":\"4KxrkL55rGM+NYkzOreSfrQl\"}"},{"id":"dev_1793258588877_22","parentId":"switch","name":"I16Plus","ip":"192.168.178.188","cat":"endgeraet","icon":"fa-desktop","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"I16Plus.fritz.box","mac":"8C:E9:00:00:00:00","vendor":"Intel Corporate","scanType":"Windows","ports":"135, 445","pos":{"x":626,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"eKKY8ETaXw1M0ewj\",\"ciphertext\":\"RRFMrIdrmiAOvBni6+bwi4yL\"}","loginSets":"{\"iv\":\"87Qq6BJanZnQJp+B\",\"ciphertext\":\"5/zWeCWyIvfSUVHG4f4iqAa+\"}"},{"id":"andrea_nb_wlan","parentId":"ap_eg","name":"Notebook (WLAN)","ip":"192.168.178.190","cat":"endgeraet","icon":"fa-laptop","color":"#06b6d4","desc":"Andrea Notebook WLAN-Verbindung über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1153,"y":611},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"F0G4Fa6ZLOxg39oI\",\"ciphertext\":\"Je2p8sxLc5ILTwtgczRjCCIa\"}","loginSets":"{\"iv\":\"9VKLYgG5lX8TeMt/\",\"ciphertext\":\"HLm3i7DpenpBEzUAebN01quj\"}"},{"id":"dev_1793258588877_23","parentId":"switch","name":"hoymilessolar","ip":"192.168.178.201","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"hoymilessolar.fritz.box","mac":"A4:E5:00:00:00:00","vendor":"Espressif Inc.","scanType":"IoT","ports":"-","pos":{"x":791,"y":101},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"cvqbNHyPew/sARo3\",\"ciphertext\":\"m+/nPzPXmWxCcQyIAmJv3em6\"}","loginSets":"{\"iv\":\"zQdydZulU4jgvR/t\",\"ciphertext\":\"jEUoMgyiFov1jgVsjXINlChZ\"}"},{"id":"lee_pad","parentId":"ap_eg","name":"Redmi Pad 2 Pro","ip":"192.168.178.233","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Lee Redmi Pad 2 Pro Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1312,"y":277},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"TOtHrB2JW/cnVFYZ\",\"ciphertext\":\"f07ODf+wahAh3zxAFFEQuAHw\"}","loginSets":"{\"iv\":\"OlO5qVM1lgR5P94e\",\"ciphertext\":\"iVhWYbkSr49/9OJT2HJiCgBg\"}"},{"id":"andrea_pad","parentId":"ap_eg","name":"Redmi Pad 2 Pro","ip":"192.168.178.234","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Andrea Redmi Pad 2 Pro Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"andrearedmi-pad-2-pro.fritz.box","mac":"76:14:00:00:00:00","vendor":"(Randomized)","scanType":"Mobile","ports":"-","pos":{"x":1312,"y":386},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"pKwDV42QSwuEVb6i\",\"ciphertext\":\"M6Uh0f82XkjEhTx7etvdufaM\"}","loginSets":"{\"iv\":\"wI0zODXWBBbOVdC2\",\"ciphertext\":\"IraDaP95r6tbbMU82SuxlRAb\"}"},{"id":"redmi_pad_se","parentId":"ap_eg","name":"Redmi Pad SE","ip":"192.168.178.235","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Redmi Pad SE Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"Redmi-Pad-SE.fritz.box","mac":"D2:13:00:00:00:00","vendor":"(Randomized)","scanType":"Mobile","ports":"-","pos":{"x":1307,"y":497},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"8AI9hlNKLuxr8O0G\",\"ciphertext\":\"GbbhbTUgNfmICXh6YlSn0g5i\"}","loginSets":"{\"iv\":\"ocYjuUp0TkdwxOuy\",\"ciphertext\":\"4Vjpiymuf9xutWEZtu7A1fua\"}"},{"id":"andrea_pocof1","parentId":"ap_eg","name":"POCO F1","ip":"192.168.178.241","cat":"endgeraet","icon":"fa-mobile-screen-button","color":"#06b6d4","desc":"Andrea Poco F1 Smartphone. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"Andrea-PocoF1.fritz.box","mac":"A4:50:00:00:00:00","vendor":"Xiaomi Communications Co Ltd","scanType":"Android","ports":"-","pos":{"x":1145,"y":495},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"Ru0koYzcOUGzMpe+\",\"ciphertext\":\"Y8qzP7tFBiwHzxN0mMenOZjp\"}","loginSets":"{\"iv\":\"P6RW/mHb3JAjsHjT\",\"ciphertext\":\"g3qx4kxKTIZQLXOdCOwnrmR3\"}"},{"id":"dev_1793258588877_27","parentId":"switch","name":"xiaomismarttv","ip":"192.168.178.247","cat":"smarttv","icon":"fa-tv","color":"#38bdf8","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"xiaomismarttv.fritz.box","mac":"94:62:00:00:00:00","vendor":"Beijing Xiaomi Electronics Co.,Ltd","scanType":"Smart TV","ports":"-","pos":{"x":631,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"CUMYFj0jCQ4XvFan\",\"ciphertext\":\"KS4xoMAXYPCBluB43Go5Ata4\"}","loginSets":"{\"iv\":\"3+FApeUSWG04AulI\",\"ciphertext\":\"eA7XfeuP8vCDVHMQ4faR++kR\"}"},{"id":"dev_1793258588877_28","parentId":"switch","name":"buderusmx400","ip":"192.168.178.248","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"buderusmx400.fritz.box","mac":"F0:4A:00:00:00:00","vendor":"Bosch Thermotechnik GmbH","scanType":"IoT","ports":"-","pos":{"x":946,"y":103},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"IzYGRwHOyZz4TQsc\",\"ciphertext\":\"58674C0vRH/OIZxx7gbjb//n\"}","loginSets":"{\"iv\":\"+Uz36YoRIQ4JJ2Dz\",\"ciphertext\":\"xhMGqp1w+CF2wCSgyoKGmsnj\"}"},{"id":"redmi_pad_2pro","parentId":"ap_eg","name":"Redmi Pad 2 Pro","ip":"192.168.178.249","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Redmi Pad 2 Pro Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1306,"y":614},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"tBSsAVRbytkS7whW\",\"ciphertext\":\"k/b9s94G8Pk7jV/TLAqQOsVt\"}","loginSets":"{\"iv\":\"V0EP7AO/UnXz2P+i\",\"ciphertext\":\"Av8xrSfEtFbrVQzU8zvYAg2A\"}"},{"id":"gateway_guest","parentId":"switch","name":"Fritz!Box Gast-Gateway","ip":"192.168.179.1","cat":"gateways","icon":"fa-tower-broadcast","color":"#f59e0b","desc":"Fritz!Box Gastnetz (VPN / Subnetz 192.168.179.1).","poe":false,"loginUser":"{\"iv\":\"hDujxYKCJhmC09k8\",\"ciphertext\":\"QmXVJceKufYMDcXG1pzOSuFsBlCA\"}","loginPass":"{\"iv\":\"aiVHD0M7Bb8F7vnM\",\"ciphertext\":\"2nVy13trgU+0J9ENYbvjjaXA2FA2\"}","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":888,"y":443},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"uBT07vcewNyhRW8N\",\"ciphertext\":\"oPe7GZHzY5isFuOiWGgmTCro\"}","loginSets":"{\"iv\":\"aPi868tr9zKdOznF\",\"ciphertext\":\"WZR0jmb3KTfDfNmZv4/sc2gj\"}"},{"id":"ap_eg_guest","parentId":"gateway_guest","name":"Cisco AP EG (Gast-Trunk)","ip":"192.168.179.20","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Gast-VLAN Trunk vom Cisco Switch an Cisco EG.","poe":true,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":888,"y":550},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"PihHRd01xJQPcJYu\",\"ciphertext\":\"yvradhR+jhd6VUcWmWGJjFchN0YsSx2Ok2sCCG5hz1yjWhCQ9VWa0nnicNdSiA0gV3OwTIXGRf2/CjqyMHw2\"}","loginSets":"{\"iv\":\"ic8GW38UJepKpgc/\",\"ciphertext\":\"5X7azzs0rOB8cit/s/xkc4nm\"}"},{"id":"school_tab_1","parentId":"ap_eg_guest","name":"Schultablet 1","ip":"192.168.179.20","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Schultablet 1 im Gastnetzwerk.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":805,"y":692},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"V7rRHgb904Co5Tee\",\"ciphertext\":\"KdzjoiK8ekMNPSibMfK19Phe\"}","loginSets":"{\"iv\":\"K7zM5RH9NsvbYOlL\",\"ciphertext\":\"/7YlDCifl7NDbcl0uvVs0QyB\"}"},{"id":"school_tab_2","parentId":"ap_eg_guest","name":"Schultablet 2","ip":"192.168.179.21","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Schultablet 2 im Gastnetzwerk.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":967,"y":690},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"/cDTva+J34pynqMQ\",\"ciphertext\":\"x14iumeIZeUq2TYYEqIIalRW\"}","loginSets":"{\"iv\":\"WAd4FOswAyeqov6S\",\"ciphertext\":\"pdmv0R9AZ03PTLjDy/yiYjBN\"}"}],"viewState":{"net":{"view":{"x":-23.0352980894883,"y":-22.4223562469667,"w":1448.0000038146973,"h":1120.922355894201},"circleRadius":200,"n":41},"__meta":{"active":"net"},"circle":{"manualRadius":true,"circleRadius":430}},"crypto":{"salt":"eiNnfXEd7Cy11U/X5hqeEQ==","verifier":"fgPamuUsLLEVnoBIcW4Zcefhm8D/cE/2Mb7QIJAmxnM=","version":2}}</script>
+  <script id="embedded-state" type="application/json">{"format":"kryptonetview-embedded-v1","savedAt":1795952645100,"config":{"title":"Ulfenknulfen - GBit LAN","subnet":"192.168.178.0/24","switchModel":"Cisco WS-C2960S-48LPS-L","switchIp":"192.168.178.8","netColors":{"lan":"#71717a","ethernet":"#00bcef","wlan":"#3b82f6","guest":"#f59e0b"},"netTypes":[{"id":"lan","builtin":true,"name":"","color":"#71717a","dash":"0"},{"id":"ethernet","builtin":true,"name":"","color":"#00bcef","dash":"0"},{"id":"wlan","builtin":true,"name":"","color":"#3b82f6","dash":"3 3"},{"id":"guest","builtin":true,"name":"","color":"#f59e0b","dash":"4 3"}]},"categories":[{"id":"router","nameKey":"cat_label_router","name":"Router","icon":"fa-network-wired","color":"#00bcef"},{"id":"gateways","nameKey":"cat_label_gateways","name":"Gateways","icon":"fa-tower-broadcast","color":"#f59e0b"},{"id":"wlan_ap","nameKey":"cat_label_wlanap","name":"WLAN Access Point","icon":"fa-wifi","color":"#38bdf8"},{"id":"switch","nameKey":"cat_label_switch","name":"Switch","icon":"fa-sitemap","color":"#00bcef"},{"id":"server","nameKey":"cat_label_server","name":"Server","icon":"fa-server","color":"#818cf8"},{"id":"endgeraet","nameKey":"cat_label_endgeraet","name":"Endgerät","icon":"fa-laptop","color":"#06b6d4"},{"id":"infrastructure","nameKey":"cat_label_infra","name":"Infrastruktur","icon":"fa-sitemap","color":"#38bdf8"},{"id":"sensors","nameKey":"cat_label_sensors","name":"Sensoren","icon":"fa-gauge-high","color":"#10b981"},{"id":"voice","nameKey":"cat_label_voice","name":"VoIP Phones","icon":"fa-phone-flip","color":"#34d399"},{"id":"cameras","nameKey":"cat_label_cameras","name":"Smart IoT & Cam","icon":"fa-video","color":"#c084fc"},{"id":"printers","nameKey":"cat_label_printers","name":"Drucker","icon":"fa-print","color":"#f472b6"},{"id":"guest","nameKey":"cat_label_guest","name":"Gastnetz","icon":"fa-shield-halved","color":"#f59e0b"},{"id":"smarttv","nameKey":"cat_label_smarttv","name":"Smart TVs & Streaming","icon":"fa-tv","color":"#38bdf8"},{"id":"gaming","nameKey":"cat_label_gaming","name":"Gaming & Konsolen","icon":"fa-gamepad","color":"#ec4899"},{"id":"smarthome","nameKey":"cat_label_smarthome","name":"Smart Home Hubs","icon":"fa-house-signal","color":"#f59e0b"},{"id":"nas","nameKey":"cat_label_nas","name":"NAS & Backup-Speicher","icon":"fa-database","color":"#6366f1"},{"id":"firewall","nameKey":"cat_label_firewall","name":"Firewall & Security","icon":"fa-shield-halved","color":"#ef4444"},{"id":"solar","nameKey":"cat_label_solar","name":"Solar & Photovoltaik","icon":"fa-solar-panel","color":"#eab308"},{"id":"wallbox","nameKey":"cat_label_wallbox","name":"Wallbox & E-Mobilität","icon":"fa-charging-station","color":"#10b981"},{"id":"audio","nameKey":"cat_label_audio","name":"Audio & Multiroom","icon":"fa-music","color":"#a855f7"}],"frames":[{"id":"frame_apeg","title":"📡 AP-EG WLAN Hub (Xiaomi / Android / Sensoren)","x":1056,"y":-13,"width":346,"height":777,"strokeColor":"#00bcef","strokeDash":"5 3","headerBg":"#083344","textColor":"#38bdf8"},{"id":"frame_guest","title":"🛡️ GASTNETZ (VPN / VLAN 192.168.179.x)","x":711,"y":338,"width":330,"height":425,"strokeColor":"#f59e0b","strokeDash":"6 4","headerBg":"#78350f","textColor":"#fbbf24"}],"devices":[{"id":"dev_1793258588877_28","parentId":"switch","name":"buderusmx400","ip":"192.168.178.248","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"buderusmx400.fritz.box","mac":"F0:4A:00:00:00:00","vendor":"Bosch Thermotechnik GmbH","scanType":"IoT","ports":"-","pos":{"x":946,"y":103},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"y3a2F+SHvv9Q2IwU\",\"ciphertext\":\"evacjnO9NN/qR/GraHTqZVgO\"}","loginSets":"{\"iv\":\"IdLdtng+tF/dtwDY\",\"ciphertext\":\"llvRC/chSC+qCwA/MXeL0CoT\"}"},{"id":"ap_eg","parentId":"switch","name":"Cisco AP EG","ip":"192.168.178.92","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Cisco Access Point Erdgeschoss (Zentraler WLAN Hub).","poe":true,"loginUser":"{\"iv\":\"eabZJ1i0Oxc7odOz\",\"ciphertext\":\"7LsyLWHVwLCPz4WmR6tM3ObgZn7J\"}","loginPass":"{\"iv\":\"LLn9NrWqNH3PYOcz\",\"ciphertext\":\"ef3lODIiqzSPbQ/XmiY8xFOHqj31lg9crOA=\"}","hostname":"Cisco-AP-EG.fritz.box","mac":"84:B2:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80","pos":{"x":1232,"y":70},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"/4FVSgPRfTLYL869\",\"ciphertext\":\"RkJdHX62KlkQx1jgBwL/O+si2+yM3lz3xXPYTOHiS672uuOTYwSY7hMH4yKA5JsKhPE3XNA=\"}","loginSets":"{\"iv\":\"X76WnNzpbr4yJPJS\",\"ciphertext\":\"rYpGSJZaYV/fv+vL2zeq80eo\"}"},{"id":"ap_eg_guest","parentId":"gateway_guest","name":"Cisco AP EG (Gast-Trunk)","ip":"192.168.179.20","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Gast-VLAN Trunk vom Cisco Switch an Cisco EG.","poe":true,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":888,"y":550},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"61upkAbiRi45AZoT\",\"ciphertext\":\"FJw02LWlaQxFfd1CiJWFSwQlbZrcavHRyd6LWt2bzHT0Dj4z3T690S2PQ5PLc1TcEttQtakUbzuIQpyaKZfy\"}","loginSets":"{\"iv\":\"PsA4DFI+Fk1jhtdE\",\"ciphertext\":\"4p1b4rAft+a/t/d82l3ewpww\"}"},{"id":"ap_gh","parentId":"switch","name":"Cisco AP GH","ip":"192.168.178.94","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Cisco Access Point Gartenhaus (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"WKiR+u4E6RdJzzMN\",\"ciphertext\":\"Qn8cES8OBBisgxhEjBpbSVxDIOJt\"}","loginPass":"{\"iv\":\"4XsBIqs8L93KgcYm\",\"ciphertext\":\"Qugn0jLUF0rUUjkEUUPnvRyAXCmzRugFetk=\"}","hostname":"Cisco-AP-GH.fritz.box","mac":"84:B2:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80","pos":{"x":98,"y":392},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"wr0CQgzF+w0s78v6\",\"ciphertext\":\"9Obp4LTJ+ZN4BBUJmVNtq90IUHGCm4wN3TQPzNjtAoqZTimAV8qyGhobScNDGHFwFVLZqzs47FUc\"}","loginSets":"{\"iv\":\"vyvM3t3508qU2fj6\",\"ciphertext\":\"QwowPylnQLOyOfIr2CZuV6Q7\"}"},{"id":"ap_og","parentId":"switch","name":"Cisco AP OG","ip":"192.168.178.90","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Cisco Access Point Obergeschoss (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"JkURbHoYs2OYVJ+p\",\"ciphertext\":\"jD1p8GjFNMPzZzy0z+8mPIR/4tPy\"}","loginPass":"{\"iv\":\"0C5Ef2m1KmxiMPsm\",\"ciphertext\":\"TaJynCx67g99jMTJvVMygurtdA5EDBacmgQ=\"}","hostname":"Cisco-AP-OG.fritz.box","mac":"84:B2:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80","pos":{"x":98,"y":317},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"rtdnJ1Eob4btzHhl\",\"ciphertext\":\"8VR8xg0oDnlb/PzYoAjtN6oSPAal5QCsoQ2fk4MbDFrlKtQzVBmxYQpsXx/Kdw68laqBocA=\"}","loginSets":"{\"iv\":\"+pSrBvbasRv/UTIE\",\"ciphertext\":\"PYdF0q5pGk9mu6lTODZUy9KQ\"}"},{"id":"phone_gh","parentId":"switch","name":"Cisco Phone GH","ip":"192.168.178.80","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Gartenhaus (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-GH.fritz.box","mac":"64:A0:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":89,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"r3b5TBVmcCfOQUjZ\",\"ciphertext\":\"xmuNyHJzyA1RZw1bYJ72fDqU\"}","loginSets":"{\"iv\":\"846xs9YkHZcNtQis\",\"ciphertext\":\"cLHhIgQYU1tm1mxrhx6tlP0M\"}"},{"id":"phone_sz","parentId":"switch","name":"Cisco Phone SZ","ip":"192.168.178.81","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Schlafzimmer (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-SZ.fritz.box","mac":"C8:F9:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":219,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"k36Nhnk/+I+oxnMD\",\"ciphertext\":\"k8n5oprHOS906Wsr1RDKgSlt\"}","loginSets":"{\"iv\":\"lJxxzKoqzT38Xcj4\",\"ciphertext\":\"TrI0/YYi/wLNl3iE95p7e+h8\"}"},{"id":"phone_wz1","parentId":"switch","name":"Cisco Phone WZ1","ip":"192.168.178.83","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Wohnzimmer 1 (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-WZ1.fritz.box","mac":"DC:A5:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80, 443","pos":{"x":479,"y":556},"linkColor":"","netType":"ethernet","vlan":"","wlanNets":"{\"iv\":\"zx/X6v5SUMglPzD9\",\"ciphertext\":\"Pf4TUxhPWgwgNV7F8jsU6bNe\"}","loginSets":"{\"iv\":\"NDl4dIH/TEo4TTlr\",\"ciphertext\":\"yQM/8Mwki3/NpNxSKbJ7wgub\"}"},{"id":"phone_wz2","parentId":"switch","name":"Cisco Phone WZ2","ip":"192.168.178.82","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Wohnzimmer 2 (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-WZ2.fritz.box","mac":"C8:F9:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":349,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"7G1NmqA/hs0soxCi\",\"ciphertext\":\"ezv1Z/Lv46KsI67f6xehi8Jt\"}","loginSets":"{\"iv\":\"Y945XpBR7W+JRTN1\",\"ciphertext\":\"KbBhe4bMHaO6s/uu9D9K9fKG\"}"},{"id":"switch","parentId":null,"name":"Cisco WS-C2960S-48LPS-L","ip":"192.168.178.8","cat":"switch","icon":"fa-sitemap","color":"#00bcef","desc":"Zentraler Gigabit 48-Port PoE+ Managed Switch\n","poe":true,"loginUser":"{\"iv\":\"QIdsxmsOvqXtZStq\",\"ciphertext\":\"3frP1IKOQhcDymFmFzUUc01LnUCL\"}","loginPass":"{\"iv\":\"dM2gxtKKThHFZtsQ\",\"ciphertext\":\"IE1/TE1nQtDZcUEVusX3M7PaW//5\"}","hostname":"","mac":"E8:ED:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":464,"y":305},"linkColor":"","netType":"ethernet","vlan":"","wlanNets":"{\"iv\":\"GbCZQFW1TRUH5zAu\",\"ciphertext\":\"uzTaykhWQnS0+qvx0hTAyZz0\"}","loginSets":"{\"iv\":\"pYsunf81cJfdybHd\",\"ciphertext\":\"SRW2z4liC1yrkjtaUa3ZWFSP\"}"},{"id":"router_core","parentId":"gateway_main","name":"Core Router","ip":"192.168.178.2","cat":"router","icon":"fa-network-wired","color":"#00bcef","desc":"Zentraler Core Router zur internen Subnetz-Verteilung.","poe":false,"loginUser":"{\"iv\":\"6EddGFKj5kBB/VyD\",\"ciphertext\":\"0TZNG7MgYOMzTz4bf8ItxkK5WUof\"}","loginPass":"{\"iv\":\"XVjgGe36OBzNyrbS\",\"ciphertext\":\"A9iblYpiR4W6l1egt54GfMutWVhzrW+KjUV93RTFjv4=\"}","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":296,"y":7},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"ZMfRCN7lVBxrxDHP\",\"ciphertext\":\"Rb65BKplJ+aXEfGRkYRFUqN+1wmYkxnJzMTOoZn9nFD6nMYi1oQJu1MlGoHG6/Uf7Idl75ZJbknZkx19lG3F9g==\"}","loginSets":"{\"iv\":\"JysyMbdpZGhscgP3\",\"ciphertext\":\"A3KvHSzue94WrrV9dXEmXsqx\"}"},{"id":"print_hp","parentId":"switch","name":"Drucker hp p3015","ip":"192.168.178.30","cat":"printers","icon":"fa-print","color":"#f472b6","desc":"HP LaserJet P3015 Netzdrucker.","poe":false,"loginUser":"","loginPass":"","hostname":"hpp3015drucker.fritz.box","mac":"9C:B6:00:00:00:00","vendor":"Hewlett Packard","scanType":"Printer","ports":"21, 23, 80, 443, 515, 631, 9100","pos":{"x":89,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"NsmW4MQTFJmHvzr1\",\"ciphertext\":\"hqMr0Eqj8BZkLMgbWWs2DmYa\"}","loginSets":"{\"iv\":\"+UNR1jjDM0zm2cNI\",\"ciphertext\":\"Du2ygG6Rh6lE3jLE78NRyFNL\"}"},{"id":"print_brother","parentId":"switch","name":"Drucker-BROTHER","ip":"192.168.178.32","cat":"printers","icon":"fa-print","color":"#f472b6","desc":"Brother Netzdrucker.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":349,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"IDgPHkdzJMHyyg37\",\"ciphertext\":\"j8wo1TOm08AITfW56JUnb5oG\"}","loginSets":"{\"iv\":\"KE57lXFqncZKzKCp\",\"ciphertext\":\"bkELSLTH3ZPF5F31gm7Z/+2i\"}"},{"id":"print_ricoh","parentId":"switch","name":"Drucker-Ricoh","ip":"192.168.178.31","cat":"printers","icon":"fa-print","color":"#f472b6","desc":"Ricoh Multifunktionsdrucker.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":219,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"pVF/XPKviR2CQuJm\",\"ciphertext\":\"ZOUmsaJp6hlwRikaCnMkdIXf\"}","loginSets":"{\"iv\":\"GWcRiAJ6js5Qab19\",\"ciphertext\":\"Lu8ZVO1e3/XSMFp9EWXZPZAK\"}"},{"id":"dev_1793258588877_21","parentId":"switch","name":"ESP-E3F2CB","ip":"192.168.178.181","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"ESP-E3F2CB.fritz.box","mac":"E8:DB:00:00:00:00","vendor":"Espressif Inc.","scanType":"IoT","ports":"-","pos":{"x":890,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"TpjuQVXnAbEshAtX\",\"ciphertext\":\"3iIW/04rJJGV7qnl0JgURuoq\"}","loginSets":"{\"iv\":\"jNwQGYxk8YxtQumz\",\"ciphertext\":\"Nnyl0HskMAWNtJbUZW8dMA7t\"}"},{"id":"gateway_main","parentId":"switch","name":"Fritz!Box 7590","ip":"192.168.178.1","cat":"router","icon":"fa-network-wired","color":"#f59e0b","desc":"Haupt-Internet Gateway & VDSL-Router an Cisco Switch.","poe":false,"loginUser":"{\"iv\":\"nC9Nu2+vRN5bFffR\",\"ciphertext\":\"q40Qkd5sOO1xkmqlrRCeswXxI6na\"}","loginPass":"{\"iv\":\"jsAecCFO8ou/1WMG\",\"ciphertext\":\"i/kBg6c2nWeKwKPlqn1m1y0e8lBYKp2KHmvS8cMkU+q0\"}","hostname":"fritz.box","mac":"E0:28:00:00:00:00","vendor":"AVM Audiovisuelles Marketing und Computersysteme GmbH","scanType":"Router/DNS","ports":"53, 80, 443","pos":{"x":512,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"1W1xf+v8X3WmNyUv\",\"ciphertext\":\"+AwUh9RkJFWp4vHZ9IJe8OU4\"}","loginSets":"{\"iv\":\"j7Vg0fhlBdWg6Mqa\",\"ciphertext\":\"L7nHE99SxwxU5XGxnnet8aLv\"}"},{"id":"gateway_guest","parentId":"switch","name":"Fritz!Box Gast-Gateway","ip":"192.168.179.1","cat":"gateways","icon":"fa-tower-broadcast","color":"#f59e0b","desc":"Fritz!Box Gastnetz (VPN / Subnetz 192.168.179.1).","poe":false,"loginUser":"{\"iv\":\"THF5TvOhci5CkJkA\",\"ciphertext\":\"uTznNbWB6UclpI2st5kDbLq1s7LB\"}","loginPass":"{\"iv\":\"BMiE9D8JgZhLxLWd\",\"ciphertext\":\"fhN047o08G8ZnCAgviw2Fwuiuzw8\"}","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":888,"y":443},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"Iqo4JPNB1abhiKbM\",\"ciphertext\":\"62TAsPAl3JTxI/rAvAX/atVz\"}","loginSets":"{\"iv\":\"LiRLE125WXDE/pAe\",\"ciphertext\":\"+iiNip+GwIhXfC4n4/GHD8Bg\"}"},{"id":"cam_gh","parentId":"switch","name":"Gartenhaus","ip":"192.168.178.22","cat":"cameras","icon":"fa-video","color":"#c084fc","desc":"IP-Kamera Gartenhaus (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"nVr67zGC4neXOZFS\",\"ciphertext\":\"4QkszLO4ApA8P6srK5ZisIi1Deik\"}","loginPass":"{\"iv\":\"W7ImsUF17s9cE3JW\",\"ciphertext\":\"34FZMwtV0V5/cTAO8XMRbvWJq9UHwVy9UYQ=\"}","hostname":"Cam-Gartenhaus.fritz.box","mac":"00:03:00:00:00:00","vendor":"Mobotix AG","scanType":"Web Device","ports":"80","pos":{"x":940,"y":267},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"LtzFWsQYmC+yd0y+\",\"ciphertext\":\"7tvw6Kkeip4wJxG6Yp1Hgq6a\"}","loginSets":"{\"iv\":\"i62aEK2TPfSvdUSa\",\"ciphertext\":\"XRbAuMbNP2jebJa8uLAWgqRH\"}"},{"id":"gas_sensor","parentId":"ap_eg","name":"GasSensor","ip":"192.168.178.100","cat":"sensors","icon":"fa-gauge-high","color":"#84cc16","desc":"Sicherheits-GasSensor. Drahtlos angebunden an Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1149,"y":166},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"c8OFVVaadc0STuBy\",\"ciphertext\":\"edoZ1U23hLozdDUXuTwQA1mY\"}","loginSets":"{\"iv\":\"EEF7XyiSdeWomSJr\",\"ciphertext\":\"5NfeSncrlM4kWs6hNGsFTGyX\"}"},{"id":"server_main","parentId":"switch","name":"Hauptserver","ip":"192.168.178.10","cat":"server","icon":"fa-server","color":"#818cf8","desc":"Zentraler Server & Speichersystem","poe":false,"loginUser":"{\"iv\":\"5hCHG7yRsSG7zN5q\",\"ciphertext\":\"sBnx17QyckBcGJKAhE7RluCYmac=\"}","loginPass":"{\"iv\":\"scmkdaZWjWuUVnVE\",\"ciphertext\":\"xnY7Amne6yjf7wMQxhTUKwi7pQXOQiMj70KdZls=\"}","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":95,"y":199},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"edeHGPU3UiRdq+xC\",\"ciphertext\":\"NWIt75dxrPvaMclN0NfcFX3R\"}","loginSets":"{\"iv\":\"q8/A1rhJGu9l3Mz6\",\"ciphertext\":\"NpCYLLZ/SnLGnPS/oSEo/kPq\"}"},{"id":"cam_door","parentId":"switch","name":"Haustuer","ip":"192.168.178.20","cat":"cameras","icon":"fa-gauge-high","color":"#c084fc","desc":"IP-Kamera Haustür (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"gJ2szXosJbAQdiFo\",\"ciphertext\":\"TDgIzhiKWz8heZSGNkawndIbErf1\"}","loginPass":"{\"iv\":\"Zvy1e10FLSCRuTv/\",\"ciphertext\":\"7yQpsUghi/YWNyXihICmLppZqVgsH7mSpxA=\"}","hostname":"Cam-Haustuer.fritz.box","mac":"00:03:00:00:00:00","vendor":"Mobotix AG","scanType":"Web Device","ports":"80, 443","pos":{"x":792,"y":193},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"cuQ+pR1XrL3a88rN\",\"ciphertext\":\"4H4OGw4EhsNmKegdG/sp5rqF\"}","loginSets":"{\"iv\":\"Bf949lDEtuFs3EBA\",\"ciphertext\":\"Bl8EKqV4NWzU9zxx9Hab39/k\"}"},{"id":"cam_yard","parentId":"switch","name":"Hof","ip":"192.168.178.21","cat":"cameras","icon":"fa-gauge-high","color":"#c084fc","desc":"IP-Kamera Hof (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"LaJisrlPR13g+FqX\",\"ciphertext\":\"HOIOjfZtmnK/OXm9GO8lXzaRmdls\"}","loginPass":"{\"iv\":\"M3IkiIYP+foeP2XP\",\"ciphertext\":\"pmfRuHg8qALQfzi9RX9iG0HrpEueO8L+ZSk=\"}","hostname":"Cam-Hof.fritz.box","mac":"00:03:00:00:00:00","vendor":"Mobotix AG","scanType":"Web Device","ports":"80","pos":{"x":942,"y":190},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"oUw0EWZwCRdxHwa3\",\"ciphertext\":\"+v0tK9gDKRitEnyPd+teM3hD\"}","loginSets":"{\"iv\":\"O7kCACfXjy2e5wv6\",\"ciphertext\":\"FZCiHtxr9NATDrpX2hZwtbPP\"}"},{"id":"dev_1793258588877_23","parentId":"switch","name":"hoymilessolar","ip":"192.168.178.201","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"hoymilessolar.fritz.box","mac":"A4:E5:00:00:00:00","vendor":"Espressif Inc.","scanType":"IoT","ports":"-","pos":{"x":791,"y":101},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"ZPPUaiMe94PaXb+z\",\"ciphertext\":\"66aLJrET4aDKr0QWpAM8ugf1\"}","loginSets":"{\"iv\":\"XF/aeyd0HKCHeCbz\",\"ciphertext\":\"uylrTGAbMGpLNX1KuGyUaFxj\"}"},{"id":"dev_1793258588877_22","parentId":"switch","name":"I16Plus","ip":"192.168.178.188","cat":"endgeraet","icon":"fa-desktop","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"I16Plus.fritz.box","mac":"8C:E9:00:00:00:00","vendor":"Intel Corporate","scanType":"Windows","ports":"135, 445","pos":{"x":626,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"W/n/3ecB+Yn0fN5v\",\"ciphertext\":\"794U09Kdlayxkz4P69W9xquE\"}","loginSets":"{\"iv\":\"oAwWmxhHqmNjQIHS\",\"ciphertext\":\"Le4sy4vKAieRv0SI7cRl7DGn\"}"},{"id":"server_ipmi","parentId":"switch","name":"IPMI Remote Mgmt","ip":"192.168.178.15","cat":"server","icon":"fa-server","color":"#818cf8","desc":"Out-of-Band Remote Management Controller.","poe":false,"loginUser":"{\"iv\":\"9o+XIIlUYdimSdwK\",\"ciphertext\":\"pT6dAmxuQCDQOaRpvGRwvT+/+TiT\"}","loginPass":"{\"iv\":\"vINPVawu3dIFTFKO\",\"ciphertext\":\"AZ1UHBgNpkerutk6gj4BHEYNnkSkUWr8/oG1/wOaS/8=\"}","hostname":"IPMI-Server.fritz.box","mac":"00:30:00:00:00:00","vendor":"Super Micro Computer, Inc.","scanType":"Linux/SSH","ports":"22, 80","pos":{"x":294,"y":143},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"EmHmsOqjSRKUBJ36\",\"ciphertext\":\"qF9Y4GpoivnbjxfZyOpTKl85\"}","loginSets":"{\"iv\":\"8W2F7I+gqmIKtOC/\",\"ciphertext\":\"ZA03ViqGxxMTJTiTSLVzHvEC\"}"},{"id":"dev_1793258588877_20","parentId":"switch","name":"net-a1-115C","ip":"192.168.178.180","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"net-a1-115C.fritz.box","mac":"AC:93:00:00:00:00","vendor":"GD Midea Air-Conditioning Equipment Co.,Ltd.","scanType":"IoT","ports":"-","pos":{"x":722,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"VKXM2LpObocuGEGe\",\"ciphertext\":\"4gldriC4tGXgLEnSRXGtoMWx\"}","loginSets":"{\"iv\":\"jX0Sy9iwktRD9TLJ\",\"ciphertext\":\"PDe7//gh05/jg+wFn54izDtx\"}"},{"id":"andrea_nb_wlan","parentId":"ap_eg","name":"Notebook (WLAN)","ip":"192.168.178.190","cat":"endgeraet","icon":"fa-laptop","color":"#06b6d4","desc":"Andrea Notebook WLAN-Verbindung über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1153,"y":611},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"rLmnWc7LVtHf+5e/\",\"ciphertext\":\"x68J1wurj+W1+0A4mvtRaQLc\"}","loginSets":"{\"iv\":\"B701jhAPwvZxiRcE\",\"ciphertext\":\"AmsAxU+iBWGfYa11PJhKTOuH\"}"},{"id":"dev_1793258588877_5","parentId":"switch","name":"Oneac Corporation .16","ip":"192.168.178.16","cat":"endgeraet","icon":"fa-laptop","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"00:20:00:00:00:00","vendor":"Oneac Corporation","scanType":"Web Device","ports":"80","pos":{"x":494,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"Czkh/0haDgCogsiL\",\"ciphertext\":\"pXX+eiXnOZm4kv7ggGoatCc4\"}","loginSets":"{\"iv\":\"vmWDlU2EsybptdRp\",\"ciphertext\":\"2Plqhto3jc4uNwGTrPfdmY/A\"}"},{"id":"andrea_pocof1","parentId":"ap_eg","name":"POCO F1","ip":"192.168.178.241","cat":"endgeraet","icon":"fa-mobile-screen-button","color":"#06b6d4","desc":"Andrea Poco F1 Smartphone. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"Andrea-PocoF1.fritz.box","mac":"A4:50:00:00:00:00","vendor":"Xiaomi Communications Co Ltd","scanType":"Android","ports":"-","pos":{"x":1145,"y":495},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"RZRlmsdZbpQUxgQ0\",\"ciphertext\":\"vGrNE4iwrERj/kHoeD+GwZTz\"}","loginSets":"{\"iv\":\"KcSG8WcCxrrKFma1\",\"ciphertext\":\"yy+U3nloUhwzzbdNcqjhDrJc\"}"},{"id":"poco_x4","parentId":"ap_eg","name":"POCO X4 Pro 5G","ip":"192.168.178.154","cat":"endgeraet","icon":"fa-mobile-screen-button","color":"#06b6d4","desc":"POCO X4 Pro Smartphone. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1148,"y":276},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"ksIAhK7SalEXn8Re\",\"ciphertext\":\"2G8jSvGTSHjrigdsKv5l0A0+\"}","loginSets":"{\"iv\":\"dW1BtbjF1tjmDCp/\",\"ciphertext\":\"/w3NGOyeZqOHhI1ZcQQb7wHW\"}"},{"id":"dev_1793258588876_2","parentId":"switch","name":"Power Schalter - Aussen","ip":"192.168.178.11","cat":"endgeraet","icon":"fa-bolt","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"00:10:00:00:00:00","vendor":"RITTAL-WERK RUDOLF LOH GmbH & Co.","scanType":"Web Device","ports":"21, 80","pos":{"x":96,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"cz/vYIy9dm5PK4sP\",\"ciphertext\":\"nWNpOLvFYi00dP22Hd8zH+S/\"}","loginSets":"{\"iv\":\"cGnrG+d6GGUZjy++\",\"ciphertext\":\"1SkfJp/rl32Hf2tIgwAk9G5g\"}"},{"id":"dev_1793258588877_3","parentId":"switch","name":"Power Schalter - Innen","ip":"192.168.178.12","cat":"endgeraet","icon":"fa-bolt","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"00:10:00:00:00:00","vendor":"RITTAL-WERK RUDOLF LOH GmbH & Co.","scanType":"Web Device","ports":"21, 80","pos":{"x":96,"y":95},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"GRvzPHjagYpUFWmI\",\"ciphertext\":\"PPCGRfQvvpQ5lk+DuMT26AGL\"}","loginSets":"{\"iv\":\"TiNYB2xW3mfuvmgd\",\"ciphertext\":\"Rh+/SthVbU2PS3jnV2gP/Y2U\"}"},{"id":"patrick_redmi9","parentId":"ap_eg","name":"Redmi 9","ip":"192.168.178.177","cat":"endgeraet","icon":"fa-mobile-screen-button","color":"#06b6d4","desc":"Patrick Redmi 9 Smartphone. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"patrickredmi-9.fritz.box","mac":"1E:DA:00:00:00:00","vendor":"(Randomized)","scanType":"Mobile","ports":"-","pos":{"x":1149,"y":384},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"2dtFMLLodJgys1pN\",\"ciphertext\":\"a1re8oyivYHziEGJG0KIOjh8\"}","loginSets":"{\"iv\":\"1EkyT6FcrVMz/qmU\",\"ciphertext\":\"6xMuLz5qE2ndoRnezmWyX2cf\"}"},{"id":"lee_pad","parentId":"ap_eg","name":"Redmi Pad 2 Pro","ip":"192.168.178.233","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Lee Redmi Pad 2 Pro Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1312,"y":277},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"yKPyJdrzcPSOC1ZZ\",\"ciphertext\":\"w0aaggV+gcFSUvWDLYZDHecf\"}","loginSets":"{\"iv\":\"sHelo8eoIxpqXVwM\",\"ciphertext\":\"vFUKQtwmzm/hQkMEcvp4Jxd5\"}"},{"id":"andrea_pad","parentId":"ap_eg","name":"Redmi Pad 2 Pro","ip":"192.168.178.234","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Andrea Redmi Pad 2 Pro Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"andrearedmi-pad-2-pro.fritz.box","mac":"76:14:00:00:00:00","vendor":"(Randomized)","scanType":"Mobile","ports":"-","pos":{"x":1312,"y":386},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"eGtSm6Pfweauj527\",\"ciphertext\":\"ew9OJe2PqAY8sbP/cfzSOLSo\"}","loginSets":"{\"iv\":\"Ek8F1ZYqnNxAu/YV\",\"ciphertext\":\"r3BhKWuxirNoPZLSkpVxkcYC\"}"},{"id":"redmi_pad_2pro","parentId":"ap_eg","name":"Redmi Pad 2 Pro","ip":"192.168.178.249","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Redmi Pad 2 Pro Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1306,"y":614},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"NO6H1zUAo9XNVCLj\",\"ciphertext\":\"5hxO5q09400ZtZCfmu1uW1Fk\"}","loginSets":"{\"iv\":\"mhyGG95WyaYVNFlv\",\"ciphertext\":\"bp8NDV+IdSsbgBPSq75lLytG\"}"},{"id":"redmi_pad_se","parentId":"ap_eg","name":"Redmi Pad SE","ip":"192.168.178.235","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Redmi Pad SE Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"Redmi-Pad-SE.fritz.box","mac":"D2:13:00:00:00:00","vendor":"(Randomized)","scanType":"Mobile","ports":"-","pos":{"x":1307,"y":497},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"lPzEFQ/3o4N8k3uw\",\"ciphertext\":\"XQnYyOiSkaaWVPOj5u8rCWWI\"}","loginSets":"{\"iv\":\"WsPvujRgpWK1nPPg\",\"ciphertext\":\"FNdilWzX6BK6lHEr+kgVf+db\"}"},{"id":"school_tab_1","parentId":"ap_eg_guest","name":"Schultablet 1","ip":"192.168.179.20","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Schultablet 1 im Gastnetzwerk.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":805,"y":692},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"rGsfeQRppgbfHbMK\",\"ciphertext\":\"VJ0Ae9FGlv5nu+xQi1uw7EKM\"}","loginSets":"{\"iv\":\"yQdEUapNWXBEiYi0\",\"ciphertext\":\"QLTOhbwCHUrxzZYcsJRfTMsB\"}"},{"id":"school_tab_2","parentId":"ap_eg_guest","name":"Schultablet 2","ip":"192.168.179.21","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Schultablet 2 im Gastnetzwerk.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":967,"y":690},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"bPk9uBadgG1s0ImG\",\"ciphertext\":\"2Q9c/kgT6pADo6s8kLynevOO\"}","loginSets":"{\"iv\":\"cQWmaXDgHQmlA+RH\",\"ciphertext\":\"zVuN3c7aLYbpHY8aYSHCkOEv\"}"},{"id":"dev_1793258588877_27","parentId":"switch","name":"xiaomismarttv","ip":"192.168.178.247","cat":"smarttv","icon":"fa-tv","color":"#38bdf8","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"xiaomismarttv.fritz.box","mac":"94:62:00:00:00:00","vendor":"Beijing Xiaomi Electronics Co.,Ltd","scanType":"Smart TV","ports":"-","pos":{"x":631,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"VxMAdrQJZ4AcXZtM\",\"ciphertext\":\"sAia/F0utFpmh/z5NUZZcTKn\"}","loginSets":"{\"iv\":\"XJiUaYuKCasYK8op\",\"ciphertext\":\"gqP+7xP/FsgnDzI1eZEBPgR7\"}"},{"id":"zisterne_sensor","parentId":"ap_eg","name":"Zisterne Sensor","ip":"192.168.178.101","cat":"sensors","icon":"fa-gauge-high","color":"#84cc16","desc":"Wasserstands-Zisterne Sensor. Drahtlos angebunden an Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1312,"y":164},"linkColor":"#84cc16","vlan":"","wlanNets":"{\"iv\":\"V6i/n37v0aBMjUeO\",\"ciphertext\":\"sFH8jn2nHqGIxzJwfB/gesa3\"}","loginSets":"{\"iv\":\"m1IPBsnlVnNlzmZS\",\"ciphertext\":\"zY4IBfWX6DQKahArfigOBvub\"}"}],"viewState":{"net":{"view":{"x":-32.79765640219978,"y":-31.354676521404123,"w":1598.754537010655,"h":1036.9434557927545},"circleRadius":200,"n":41},"__meta":{"active":"net"},"circle":{"manualRadius":true,"circleRadius":479.89519773415975,"view":{"x":-102.14100217994951,"y":-191.56039364323237,"w":2219.682911213249,"h":1439.7903954683197},"n":41,"positions":{}}},"crypto":{"salt":"eiNnfXEd7Cy11U/X5hqeEQ==","verifier":"fgPamuUsLLEVnoBIcW4Zcefhm8D/cE/2Mb7QIJAmxnM=","version":2}}</script>
 
   <style id="hide-native-password-reveal">
     /* Browser-eigenes, erst bei Eingabe erscheinendes Passwort-Auge ausblenden.
@@ -469,7 +469,7 @@
       </button>
       <label id="btn-import-csv-label" class="bg-zinc-800/50 text-zinc-500 px-2 py-1 rounded-lg border border-zinc-800 transition cursor-not-allowed flex items-center gap-1" title="Erfordert Administrator-Anmeldung" data-i18n-title="tip_admin_required">
         <i class="fa-solid fa-file-import"></i> <span data-i18n="btn_load">Laden</span>
-        <input type="file" id="input-import-csv" accept=".csv,.txt" class="hidden" disabled>
+        <input type="file" id="input-import-csv" accept=".csv,.tsv,.txt,.json,.xml,.log,.leases,.lease,.rsc,.gnmap,.nmap" class="hidden" disabled>
       </label>
 
     </div>
@@ -577,7 +577,7 @@
           <a href="https://github.com/ulfenknulfen/kryptonetview" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-zinc-400 hover:text-ciscocyan transition flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="GitHub Repository">
             <i class="fa-brands fa-github text-sm"></i> github.com/ulfenknulfen/kryptonetview
           </a>
-          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.0.9</span>
+          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.1.0</span>
         </div>
       </div>
     </main>
@@ -1581,9 +1581,11 @@
         export_warn_title: "Sicherheitswarnung: CSV-Export",
         export_warn_text: "Die exportierte CSV-Datei enthält sämtliche Geräte-Zugangsdaten (Benutzername und Passwörter) im <strong>Klartext</strong>! Bitte bewahren Sie diese Datei an einem sicheren Ort auf und geben Sie sie nicht ungeschützt weiter.",
         btn_cancel: "Abbrechen",
-        import_modal_title: "CSV importieren",
+        import_modal_title: "Datei importieren",
         import_detect_full: "Erkannt: vollständiger Export · {n} Geräte",
         import_detect_scan: "Erkannt: Scan-Liste · {n} Einträge mit IP",
+        import_detect_source: "Format: {f}",
+        import_err_too_large: "Die Datei ist zu groß (maximal {mb} MB).",
         import_opt_merge: "Zu bestehenden Daten ergänzen",
         import_opt_merge_hint: "Vorhandene Geräte bleiben, neue Geräte aus der Datei werden hinzugefügt.",
         import_opt_replace: "Leer beginnen",
@@ -1756,7 +1758,7 @@
         field_scantype: "Gerätetyp (Scan)",
         field_ports: "Offene Ports",
         field_vlan: "VLAN",
-        csv_err_format: "Unbekanntes CSV-Format: Spalte „IP Address“ fehlt.",
+        csv_err_format: "Unbekanntes Format: keine IP-Adressen gefunden. Unterstützt: CSV/TSV, JSON, nmap (XML/grepable), DHCP-Leases, arp-/ip-neigh-Ausgaben.",
         csv_err_empty: "Die CSV-Datei enthält keine Geräte.",
         csv_import_full: "CSV geladen: {d} Geräte, {c} Kategorien, {f} Rahmen.",
         csv_import_scan: "Scan importiert: {u} Geräte aktualisiert, {a} neu hinzugefügt, {s} übersprungen.",
@@ -1984,9 +1986,11 @@
         export_warn_title: "Security Warning: CSV Export",
         export_warn_text: "The exported CSV file contains all device credentials (usernames and passwords) in <strong>plain text</strong>! Please store this file securely and do not share it unprotected.",
         btn_cancel: "Cancel",
-        import_modal_title: "Import CSV",
+        import_modal_title: "Import file",
         import_detect_full: "Detected: full export · {n} devices",
         import_detect_scan: "Detected: scan list · {n} entries with IP",
+        import_detect_source: "Format: {f}",
+        import_err_too_large: "The file is too large (maximum {mb} MB).",
         import_opt_merge: "Add to existing data",
         import_opt_merge_hint: "Existing devices stay, new devices from the file are added.",
         import_opt_replace: "Start empty",
@@ -2159,7 +2163,7 @@
         field_scantype: "Device type (scan)",
         field_ports: "Open ports",
         field_vlan: "VLAN",
-        csv_err_format: "Unknown CSV format: column \"IP Address\" is missing.",
+        csv_err_format: "Unknown format: no IP addresses found. Supported: CSV/TSV, JSON, nmap (XML/grepable), DHCP leases, arp / ip neigh output.",
         csv_err_empty: "The CSV file contains no devices.",
         csv_import_full: "CSV loaded: {d} devices, {c} categories, {f} frames.",
         csv_import_scan: "Scan imported: {u} devices updated, {a} newly added, {s} skipped.",
@@ -4638,8 +4642,7 @@
 
     // Knoten in der Grafik hervorheben, solange die Maus über seinem Listeneintrag steht.
     function setDeviceListHighlight(deviceId, highlighted) {
-      const node = Array.from(document.querySelectorAll("#nodes-layer .node-element"))
-        .find(el => el.getAttribute("data-device-id") === String(deviceId));
+      const node = nodeElFor(deviceId);
       if (node) node.classList.toggle("list-highlight", highlighted);
     }
 
@@ -5176,7 +5179,32 @@
     // Zeichnet Rahmen, Linien und Knoten komplett neu. Reihenfolge: Rahmen (hinten), Linien, Knoten (vorn).
     // =====================================================================
     // Gesamte Grafik neu zeichnen – berücksichtigt Ansicht, Filter, Suche, Theme und Editiermodus.
+    // Index über die gezeichneten Knoten und Linien. Damit lassen sich beim Ziehen einzelne Elemente
+    // direkt ansprechen, statt bei jeder Mausbewegung den kompletten SVG-Baum neu aufzubauen.
+    let domIdx = null;
+    function rebuildDomIndex() {
+      const nodes = new Map(), lines = new Map();
+      document.querySelectorAll("#nodes-layer .node-element").forEach(el => nodes.set(el.getAttribute("data-device-id"), el));
+      const addLine = (id, line, isParent) => {
+        if (id === null) return;
+        if (!lines.has(id)) lines.set(id, []);
+        lines.get(id).push([line, isParent]);
+      };
+      document.querySelectorAll("#connections-layer line").forEach(line => {
+        addLine(line.getAttribute("data-parent-id"), line, true);
+        addLine(line.getAttribute("data-child-id"), line, false);
+      });
+      domIdx = { nodes, lines };
+    }
+    function nodeElFor(id) {
+      if (!domIdx) rebuildDomIndex();
+      return domIdx.nodes.get(String(id)) || null;
+    }
     function renderTopologySVG() {
+      renderTopologySVGFull();
+      rebuildDomIndex();
+    }
+    function renderTopologySVGFull() {
       const framesLayer = document.getElementById("frames-layer");
       const connLayer = document.getElementById("connections-layer");
       const nodesLayer = document.getElementById("nodes-layer");
@@ -5343,7 +5371,7 @@
       if (g) g.setAttribute("transform", `translate(${dx}, ${dy})`);
       frameDragMembers.forEach(m => {
         const pos = { x: m.x + dx, y: m.y + dy };
-        const el = [...document.querySelectorAll("#nodes-layer .node-element")].find(n => n.getAttribute("data-device-id") === String(m.d.id));
+        const el = nodeElFor(m.d.id);
         if (el) el.setAttribute("transform", `translate(${pos.x - 55}, ${pos.y - 20})`);
         updateDeviceConnectionLines(m.d, pos);
       });
@@ -5391,7 +5419,7 @@
         const dx = draggingFrame.x - frameDragStart.x, dy = draggingFrame.y - frameDragStart.y;
         frameDragMembers.forEach(m => setMemberPos(m.d, m.x + dx, m.y + dy));
       }
-      if (frameTouchMode) updateFrameDragInPlace(); else renderTopologySVG();
+      updateFrameDragInPlace();
     }
 
     function stopFrameDrag() {
@@ -5400,7 +5428,7 @@
         draggingFrame = null;
         frameDragMembers = [];
         frameDragStart = null;
-        if (frameTouchMode) renderTopologySVG();   // am Ende der Touch-Geste sauber neu zeichnen
+        renderTopologySVG();   // am Ende der Geste einmal sauber neu zeichnen
         frameTouchMode = false;
       }
       window.onmousemove = null;
@@ -5423,14 +5451,14 @@
       const coords = getSVGCoords(e);
       resizingFrame.width = Math.max(120, coords.x - resizingFrame.x);
       resizingFrame.height = Math.max(80, coords.y - resizingFrame.y);
-      if (frameTouchMode) updateFrameResizeInPlace(); else renderTopologySVG();
+      updateFrameResizeInPlace();
     }
 
     function stopFrameResize() {
       if (resizingFrame) {
         persistFrames();
         resizingFrame = null;
-        if (frameTouchMode) renderTopologySVG();
+        renderTopologySVG();
         frameTouchMode = false;
       }
       window.onmousemove = null;
@@ -5576,38 +5604,30 @@
       }
 
       draggingNode.element.setAttribute("transform", `translate(${pos.x - 55}, ${pos.y - 20})`);
-      // Keep connection lines live while dragging on touch devices without
-      // rebuilding the SVG tree (which would cancel the active touch sequence).
-      if (draggingNode.touchMode) {
-        updateDeviceConnectionLines(draggingNode.dev, pos);
-      } else {
-        renderTopologySVG();
-      }
+      // Linien live nachführen, ohne den SVG-Baum neu aufzubauen (Maus und Touch).
+      updateDeviceConnectionLines(draggingNode.dev, pos);
     }
 
 
     // Verbindungslinien eines Geräts live nachführen, ohne das SVG neu aufzubauen.
     function updateDeviceConnectionLines(dev, pos) {
+      if (!dev) return;
+      if (!domIdx) rebuildDomIndex();
       const P = pos || dev.pos;
-      const connLayer = document.getElementById("connections-layer");
-      if (!connLayer || !dev) return;
-      connLayer.querySelectorAll("line[data-parent-id], line[data-child-id]").forEach(line => {
-        const parentId = line.getAttribute("data-parent-id");
-        const childId = line.getAttribute("data-child-id");
-        if (parentId === String(dev.id)) {
-          line.setAttribute("x1", P.x);
-          line.setAttribute("y1", P.y);
-        }
-        if (childId === String(dev.id)) {
-          line.setAttribute("x2", P.x);
-          line.setAttribute("y2", P.y);
-        }
+      const list = domIdx.lines.get(String(dev.id));
+      if (!list) return;
+      list.forEach(([line, isParent]) => {
+        if (isParent) { line.setAttribute("x1", P.x); line.setAttribute("y1", P.y); }
+        else { line.setAttribute("x2", P.x); line.setAttribute("y2", P.y); }
       });
     }
 
     function stopNodeDrag() {
       if (draggingNode) {
-        draggingNode.element.classList.remove("dragging");
+        const dragEl = draggingNode.element;
+        dragEl.classList.remove("dragging");
+        // "was-dragged" unterdrückt nur den Klick direkt nach dem Ziehen (Dialog nicht öffnen), danach wieder frei.
+        setTimeout(() => dragEl.classList.remove("was-dragged"), 80);
         saveToLocalStorage();
         if (activeGraphView !== "net") persistViewState();
         const wasTouchDrag = draggingNode.touchMode;
@@ -6642,10 +6662,10 @@
     }
 
     // CSV einlesen. Trennzeichen (Komma oder Semikolon) wird an der Kopfzeile erkannt; Anführungszeichen werden beachtet.
-    function parseCSV(text) {
+    function parseCSV(text, forcedDelim) {
       if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
       const firstLine = text.split(/\r?\n/, 1)[0] || "";
-      const delim = (firstLine.split(";").length > firstLine.split(",").length) ? ";" : ",";
+      const delim = forcedDelim || ((firstLine.split(";").length > firstLine.split(",").length) ? ";" : ",");
       const rows = [];
       let row = [], field = "", inQ = false;
       for (let i = 0; i < text.length; i++) {
@@ -7128,6 +7148,311 @@
     }
 
     // Vor dem Import nachfragen: leer beginnen oder ergänzen, und was mit doppelten Geräten geschehen soll.
+    // =====================================================================
+    // 14b. ERWEITERTER IMPORT
+    // Erkennt weitere Dateiformate und wandelt sie in das Scan-Format um
+    // (IP Address, Hostname, MAC Address, Vendor, Type, Open Ports). Danach läuft der bekannte Import
+    // (ergänzen/ersetzen, Duplikate) unverändert. Es wird nichts nachgeladen und nichts ausgeführt;
+    // alle Felder werden bereinigt (Steuerzeichen, Länge) und beim Anzeigen wie bisher maskiert.
+    // Erkannt werden: KryptoNetView-/KillerScan-CSV (unverändert), CSV/TSV/Semikolon/Pipe mit anderen
+    // Spaltennamen (z. B. Angry IP Scanner, Router-Clientlisten), JSON (Array oder verschachtelt),
+    // nmap XML (-oX) und grepable (-oG), ISC dhcpd.leases sowie Textausgaben von arp -a, ip neigh,
+    // dnsmasq-Leases, MikroTik (key=value) und hosts-Dateien.
+    // =====================================================================
+    const IMPORT_MAX_BYTES = 10 * 1024 * 1024;
+    const IMPORT_MAX_HOSTS = 5000;
+    const IMP_SCAN_HEAD = ["IP Address", "Hostname", "MAC Address", "Vendor", "Type", "Open Ports"];
+    const IMP_IP_RE = /\b(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\b/;
+    const IMP_IP_FULL = new RegExp("^" + IMP_IP_RE.source + "$");
+    const IMP_MAC_RE = /\b(?:[0-9a-f]{1,2}(?:[:-][0-9a-f]{1,2}){5}|[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4})\b/i;
+
+    // Spaltennamen/Schlüssel (ohne Leerzeichen, Unterstrich, Bindestrich, Punkt und Groß-/Kleinschreibung verglichen).
+    function impNk(s) { return String(s === null || s === undefined ? "" : s).toLowerCase().replace(/[\s_\-.]+/g, ""); }
+    const IMP_ALIASES = (function () {
+      const raw = {
+        ip: ["ip address", "ip", "ipv4", "ipv4 address", "ipaddr", "ip adresse", "client ip", "lease ip", "fixed ip", "last ip", "address", "addr"],
+        host: ["hostname", "host", "name", "device name", "client name", "computer name", "dns name", "fqdn", "display name", "gerätename", "geraetename", "gerät"],
+        mac: ["mac address", "mac", "mac adresse", "hwaddr", "hw address", "hardware address", "physical address", "client mac", "lladdr"],
+        vendor: ["vendor", "hersteller", "manufacturer", "oui", "mac vendor", "company"],
+        type: ["type", "typ", "device type", "gerätetyp", "geraetetyp", "os", "operating system", "os guess", "model"],
+        ports: ["open ports", "ports", "port", "services"]
+      };
+      const out = {};
+      Object.keys(raw).forEach(k => { out[k] = raw[k].map(impNk); });
+      return out;
+    })();
+
+    function impDecodeBuffer(buf) {
+      const u8 = new Uint8Array(buf);
+      if (u8[0] === 0xFF && u8[1] === 0xFE) return new TextDecoder("utf-16le").decode(u8);
+      if (u8[0] === 0xFE && u8[1] === 0xFF) return new TextDecoder("utf-16be").decode(u8);
+      try { return new TextDecoder("utf-8", { fatal: true }).decode(u8); }
+      catch (_) { return new TextDecoder("windows-1252").decode(u8); }
+    }
+
+    function impNormMac(s) {
+      s = String(s || "").trim();
+      let parts;
+      if (/^[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}$/i.test(s)) parts = s.replace(/\./g, "").match(/../g);
+      else if (/^[0-9a-f]{12}$/i.test(s)) parts = s.match(/../g);
+      else parts = s.split(/[:-]/);
+      if (!parts || parts.length !== 6 || !parts.every(p => /^[0-9a-f]{1,2}$/i.test(p))) return "";
+      return parts.map(p => p.padStart(2, "0")).join(":").toUpperCase();
+    }
+
+    function impClean(v, max) {
+      if (v === null || v === undefined || typeof v === "object") return "";
+      const s = String(v).replace(/[\u0000-\u001f\u007f-\u009f]/g, " ").replace(/\s+/g, " ").trim();
+      if (/^(\[n\/a\]|n\/a|\(unknown\)|unknown|\?|\*|-|--|<none>|null|undefined)$/i.test(s)) return "";
+      return s.slice(0, max || 255);
+    }
+
+    function impUsableIp(ip) {
+      const m = /^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(ip);
+      if (!m) return false;
+      const a = +m[1];
+      return !(a === 0 || a === 127 || a >= 224);
+    }
+
+    // Sammelt Hosts nach IP; spätere Angaben füllen nur leere Felder auf.
+    function impCollector() {
+      const map = new Map();
+      return {
+        add(h) {
+          const ip = String(h.ip || "").trim();
+          if (!impUsableIp(ip) || map.size >= IMPORT_MAX_HOSTS && !map.has(ip)) return;
+          let mac = impNormMac(h.mac);
+          if (/^(FF:FF:FF:FF:FF:FF|00:00:00:00:00:00|01:00:5E)/.test(mac)) return;
+          const cur = map.get(ip) || { ip, host: "", mac: "", vendor: "", type: "", ports: "" };
+          const vals = { host: impClean(h.host, 255), mac, vendor: impClean(h.vendor, 255), type: impClean(h.type, 255), ports: impClean(h.ports, 500) };
+          Object.keys(vals).forEach(k => { if (vals[k] && !cur[k]) cur[k] = vals[k]; });
+          map.set(ip, cur);
+        },
+        size() { return map.size; },
+        list() { return Array.from(map.values()); }
+      };
+    }
+
+    // Spalten über Kopfzeile finden; die IP-Spalte muss in den Beispielzeilen auch wirklich IPs enthalten.
+    function impFindCols(head, sampleRows) {
+      const nh = head.map(impNk);
+      const looksIp = i => sampleRows.some(r => IMP_IP_RE.test(String(r[i] === undefined ? "" : r[i])));
+      const res = {};
+      Object.keys(IMP_ALIASES).forEach(f => {
+        for (const a of IMP_ALIASES[f]) {
+          const i = nh.indexOf(a);
+          if (i >= 0 && (f !== "ip" || looksIp(i)) && Object.keys(res).every(k => res[k] !== i)) { res[f] = i; break; }
+        }
+      });
+      return res;
+    }
+
+    // ---------- CSV / TSV / Semikolon / Pipe ----------
+    function impTable(text, col) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim() && !/^\s*(#|\/\/)/.test(l));
+      if (!lines.length) return;
+      const first = lines[0];
+      let delim = null, best = 0;
+      [",", ";", "\t", "|"].forEach(d => { const n = first.split(d).length - 1; if (n > best) { best = n; delim = d; } });
+      if (!delim) return;
+      const rows = parseCSV(lines.join("\n"), delim).filter(r => r.some(c => String(c).trim() !== ""));
+      if (!rows.length) return;
+      const cell = (r, i) => (i === undefined || r[i] === undefined || r[i] === null) ? "" : String(r[i]);
+      let cols = impFindCols(rows[0], rows.slice(1, 21));
+      let body = rows.slice(1);
+      if (cols.ip === undefined) {
+        // Keine passende Kopfzeile: Spalten an den Werten erkennen (IP, MAC, erste Textspalte als Hostname).
+        const all = rows.slice(0, 40);
+        const width = Math.max.apply(null, all.map(r => r.length));
+        const ratio = (i, re) => all.filter(r => re.test(cell(r, i))).length / all.length;
+        let ipI = -1;
+        for (let i = 0; i < width; i++) if (ratio(i, IMP_IP_RE) >= 0.6) { ipI = i; break; }
+        if (ipI < 0) return;
+        cols = { ip: ipI };
+        for (let i = 0; i < width; i++) if (i !== ipI && ratio(i, IMP_MAC_RE) >= 0.6) { cols.mac = i; break; }
+        for (let i = 0; i < width; i++) {
+          if (i === ipI || i === cols.mac) continue;
+          if (all.some(r => impClean(cell(r, i)) && !IMP_IP_RE.test(cell(r, i)))) { cols.host = i; break; }
+        }
+        body = rows;
+      }
+      body.forEach(r => {
+        const ipM = IMP_IP_RE.exec(cell(r, cols.ip));
+        if (!ipM) return;
+        const macM = IMP_MAC_RE.exec(cell(r, cols.mac));
+        col.add({
+          ip: ipM[0], host: cell(r, cols.host), mac: macM ? macM[0] : "",
+          vendor: cell(r, cols.vendor), type: cell(r, cols.type), ports: cell(r, cols.ports)
+        });
+      });
+    }
+
+    // ---------- JSON ----------
+    function impJsonVal(v) {
+      if (Array.isArray(v)) {
+        return v.map(x => (x && typeof x === "object") ? (x.port !== undefined ? x.port : (x.portid !== undefined ? x.portid : "")) : x)
+          .filter(x => x !== "" && x !== null && x !== undefined).join(", ");
+      }
+      if (v && typeof v === "object") return "";
+      return (v === null || v === undefined) ? "" : String(v);
+    }
+    function impJsonRecord(rec, col, ipFromKey) {
+      if (!rec || typeof rec !== "object" || Array.isArray(rec)) return;
+      const flat = Object.create(null);
+      Object.keys(rec).forEach(k => { flat[impNk(k)] = rec[k]; });
+      const get = f => {
+        for (const a of IMP_ALIASES[f]) {
+          if (a in flat) { const v = impJsonVal(flat[a]); if (v && (f !== "ip" || IMP_IP_RE.test(v))) return v; }
+        }
+        return "";
+      };
+      const ipM = IMP_IP_RE.exec(ipFromKey || get("ip"));
+      if (!ipM) return;
+      col.add({ ip: ipM[0], host: get("host"), mac: get("mac"), vendor: get("vendor"), type: get("type"), ports: get("ports") });
+    }
+    function impJson(text, col) {
+      let data;
+      try { data = JSON.parse(text); } catch (_) { return; }
+      const arrays = [];
+      const walk = (x, d) => {
+        if (d > 4 || !x || typeof x !== "object") return;
+        if (Array.isArray(x)) {
+          if (x.some(v => v && typeof v === "object" && !Array.isArray(v))) arrays.push(x);
+          x.slice(0, 50).forEach(v => walk(v, d + 1));
+        } else Object.keys(x).forEach(k => walk(x[k], d + 1));
+      };
+      walk(data, 0);
+      for (const arr of arrays) {
+        const tmp = impCollector();
+        arr.forEach(rec => impJsonRecord(rec, tmp));
+        const l = tmp.list();
+        if (l.length) { l.forEach(h => col.add(h)); return; }
+      }
+      // Zuordnung "IP -> Daten": {"192.168.1.5": {...}}
+      if (data && typeof data === "object" && !Array.isArray(data)) {
+        Object.keys(data).forEach(k => { if (IMP_IP_FULL.test(k)) impJsonRecord(data[k], col, k); });
+      }
+    }
+
+    // ---------- nmap ----------
+    function impXmlDec(s) {
+      return String(s).replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (m, e) => {
+        const l = e.toLowerCase();
+        if (l === "amp") return "&"; if (l === "lt") return "<"; if (l === "gt") return ">";
+        if (l === "quot") return '"'; if (l === "apos") return "'";
+        const n = l[1] === "x" ? parseInt(l.slice(2), 16) : parseInt(l.slice(1), 10);
+        return (n > 31 && n < 0x110000) ? String.fromCodePoint(n) : "";
+      });
+    }
+    function impAttr(s, name) {
+      const m = new RegExp("(?:^|\\s)" + name + "\\s*=\\s*\"([^\"]*)\"").exec(s);
+      return m ? impXmlDec(m[1]) : "";
+    }
+    // Reiner Textabgleich ohne XML-Parser: Entitäten (auch externe) werden nie aufgelöst.
+    function impNmapXml(text, col) {
+      if (!/<nmaprun\b/.test(text)) return;
+      (text.match(/<host\b[\s\S]*?<\/host>/g) || []).forEach(h => {
+        if (/<status\b[^>]*\sstate\s*=\s*"down"/.test(h)) return;
+        let ip = "", mac = "", vendor = "";
+        (h.match(/<address\b[^>]*>/g) || []).forEach(a => {
+          const ty = impAttr(a, "addrtype"), v = impAttr(a, "addr");
+          if (ty === "ipv4") ip = ip || v;
+          else if (ty === "mac") { mac = mac || v; vendor = vendor || impAttr(a, "vendor"); }
+        });
+        if (!ip) return;
+        const host = (h.match(/<hostname\b[^>]*>/g) || []).map(x => impAttr(x, "name")).find(Boolean) || "";
+        const os = /<osmatch\b[^>]*>/.exec(h);
+        const ports = [];
+        (h.match(/<port\b[\s\S]*?<\/port>/g) || []).forEach(p => {
+          if (!/<state\b[^>]*\sstate\s*=\s*"open"/.test(p)) return;
+          const open = /<port\b([^>]*)>/.exec(p)[1];
+          const id = impAttr(open, "portid"), pr = impAttr(open, "protocol");
+          if (id) ports.push(pr && pr !== "tcp" ? id + "/" + pr : id);
+        });
+        col.add({ ip, mac, vendor, host, type: os ? impAttr(os[0], "name") : "", ports: ports.join(", ") });
+      });
+    }
+    function impNmapGrep(text, col) {
+      if (!/^Host:\s+\d/m.test(text)) return;
+      text.split(/\r?\n/).forEach(line => {
+        const m = /^Host:\s+(\S+)\s+\(([^)]*)\)/.exec(line);
+        if (!m) return;
+        const pm = /Ports:\s*([^\t]*)/.exec(line);
+        const ports = [];
+        if (pm) pm[1].split(",").forEach(p => {
+          const f = p.trim().split("/");
+          if (f[1] === "open" && f[0]) ports.push(f[2] && f[2] !== "tcp" ? f[0] + "/" + f[2] : f[0]);
+        });
+        const om = /OS:\s*([^\t]*)/.exec(line);
+        col.add({ ip: m[1], host: m[2], type: om ? om[1] : "", ports: ports.join(", ") });
+      });
+    }
+
+    // ---------- ISC dhcpd.leases ----------
+    function impDhcpdLeases(text, col) {
+      if (!/\blease\s+\d+\.\d+\.\d+\.\d+\s*\{/.test(text)) return;
+      const re = /\blease\s+(\d+\.\d+\.\d+\.\d+)\s*\{([\s\S]*?)\n\s*\}/g;
+      let m;
+      while ((m = re.exec(text))) {
+        const b = m[2];
+        if (/binding state\s+(free|expired|abandoned|backup)/i.test(b)) continue;
+        const mac = /hardware ethernet\s+([0-9a-f:]+)/i.exec(b);
+        const host = /client-hostname\s+"([^"]*)"/i.exec(b);
+        col.add({ ip: m[1], mac: mac ? mac[1] : "", host: host ? host[1] : "" });
+      }
+    }
+
+    // ---------- Textausgaben: arp -a, ip neigh, dnsmasq, MikroTik, hosts ----------
+    function impLines(text, col) {
+      text.split(/\r?\n/).forEach(raw => {
+        const line = raw.trim();
+        if (!line || /^(#|;|\/\/)/.test(line)) return;
+        // dnsmasq: <Zeitstempel> <MAC> <IP> <Hostname|*> <Client-ID>
+        let m = /^(\d{9,})\s+(\S+)\s+(\S+)\s+(\S+)/.exec(line);
+        if (m && impNormMac(m[2]) && IMP_IP_FULL.test(m[3])) { col.add({ ip: m[3], mac: m[2], host: m[4] }); return; }
+        const ipM = IMP_IP_RE.exec(line);
+        if (!ipM) return;
+        const ip = ipM[0];
+        const macM = IMP_MAC_RE.exec(line);
+        if (macM) {
+          let host = "";
+          const a = /^(\S+)\s+\(/.exec(line);                       // arp -a: name (ip) at mac
+          if (a && line.indexOf("(" + ip + ")") >= 0) host = a[1];
+          const kv = /(?:^|\s)(?:host-?name|client-?hostname|comment)=("([^"]*)"|\S+)/i.exec(line);   // MikroTik u. a.
+          if (kv) host = kv[2] !== undefined ? kv[2] : kv[1];
+          col.add({ ip, mac: macM[0], host });
+          return;
+        }
+        // hosts-Datei: "<ip> <name> [alias ...]"
+        const h = new RegExp("^(" + IMP_IP_RE.source + ")\\s+([A-Za-z0-9][A-Za-z0-9._-]*)").exec(line);
+        if (h && !/\bdev\s+\S+/.test(line) && !/^(localhost|broadcasthost|ip6-)/i.test(h[2]) && !IMP_IP_RE.test(h[2])) col.add({ ip: h[1], host: h[2] });
+      });
+    }
+
+    // Eingabe erkennen und in das Scan-CSV umwandeln. Rückgabe: { csv, format }.
+    function convertImportText(text) {
+      text = String(text || "").replace(/^\uFEFF/, "");
+      const trimmed = text.trim();
+      if (!trimmed) throw new Error(t("csv_err_empty"));
+      const firstLine = (trimmed.split(/\r?\n/, 1)[0] || "").toLowerCase();
+      const heads = firstLine.split(/[,;]/).map(s => s.replace(/^["'\s]+|["'\s]+$/g, ""));
+      // Eigene Exporte und KillerScan-CSV laufen wie bisher unverändert durch.
+      if (heads.indexOf("ip address") >= 0 && firstLine.indexOf("\t") < 0) return { csv: text, format: "KryptoNetView / KillerScan CSV" };
+      const col = impCollector();
+      let fmt = "";
+      const attempt = (label, fn) => { if (fmt) return; const before = col.size(); fn(); if (col.size() > before) fmt = label; };
+      if (trimmed[0] === "<") attempt("nmap XML", () => impNmapXml(trimmed, col));
+      if (trimmed[0] === "{" || trimmed[0] === "[") attempt("JSON", () => impJson(trimmed, col));
+      attempt("nmap grepable", () => impNmapGrep(text, col));
+      attempt("ISC dhcpd.leases", () => impDhcpdLeases(text, col));
+      attempt("CSV/TSV", () => impTable(text, col));
+      attempt("Text (arp / ip neigh / dnsmasq / MikroTik / hosts)", () => impLines(text, col));
+      if (!fmt) throw new Error(t("csv_err_format"));
+      const rows = [IMP_SCAN_HEAD.slice()];
+      col.list().forEach(h => rows.push([h.ip, h.host, h.mac, h.vendor, h.type, h.ports]));
+      return { csv: csvBuild(rows), format: fmt };
+    }
+
     let pendingImportText = null;
     function peekCsvImport(text) {
       const rows = parseCSV(text).filter(r => r.some(c => String(c).trim() !== ""));
@@ -7151,9 +7476,11 @@
     }
 
     function openImportModal(text) {
-      const info = peekCsvImport(text);
-      pendingImportText = text;
-      document.getElementById("import-modal-info").textContent = tf(info.full ? "import_detect_full" : "import_detect_scan", { n: info.count });
+      const conv = convertImportText(text);   // erkennt das Format und liefert das Scan-/Export-CSV
+      const info = peekCsvImport(conv.csv);
+      pendingImportText = conv.csv;
+      document.getElementById("import-modal-info").textContent =
+        tf(info.full ? "import_detect_full" : "import_detect_scan", { n: info.count }) + " · " + tf("import_detect_source", { f: conv.format });
       document.querySelector('input[name="import-mode"][value="merge"]').checked = true;
       document.querySelector('input[name="import-dup"][value="keep"]').checked = true;
       updateImportModalState();
@@ -7193,17 +7520,22 @@
       const input = e.target;
       const file = input.files[0];
       if (!file) return;
+      if (file.size > IMPORT_MAX_BYTES) {
+        showNotification(tf("import_err_too_large", { mb: Math.round(IMPORT_MAX_BYTES / 1048576) }), true);
+        input.value = "";
+        return;
+      }
       const reader = new FileReader();
       reader.onload = async (event) => {
         try {
-          openImportModal(String(event.target.result || ""));
+          openImportModal(impDecodeBuffer(event.target.result));
         } catch (err) {
           console.error(err);
           showNotification((currentLang === "de" ? "Fehler beim Laden der Datei: " : "Error loading file: ") + (err && err.message ? err.message : ""), true);
         }
         input.value = "";
       };
-      reader.readAsText(file, "utf-8");
+      reader.readAsArrayBuffer(file);   // Kodierung (UTF-8 / UTF-16 / Windows-1252) wird selbst erkannt
     }
 
     // =====================================================================
@@ -8256,6 +8588,20 @@
     // Einstiegspunkt ist der DOMContentLoaded-Handler weiter oben.
     function setupEventListeners() {
       const svg = document.getElementById("topology-svg");
+      let circleRaf = 0;
+      const circleRefresh = () => {
+        circleRaf = 0;
+        if (!domIdx) { renderTopologySVG(); return; }
+        const dp = displayPositions(devices);
+        devices.forEach(d => {
+          const p = dp.get(d.id) || d.pos, el = domIdx.nodes.get(String(d.id));
+          if (!p || !el) return;
+          el.setAttribute("transform", `translate(${p.x - 55}, ${p.y - 20})`);
+          updateDeviceConnectionLines(d, p);
+        });
+        const hd = document.querySelector("#nodes-layer .circle-handle");
+        if (hd) hd.setAttribute("cx", 740 + circleRadius);
+      };
       const resizeCircleFromEvent = e => {
         if (!circleResize || activeGraphView !== "circle") return;
         const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
@@ -8264,9 +8610,15 @@
         // Circle mode is one cohesive layout: resizing it reattaches any manually
         // pulled-out devices to the circumference instead of preserving overrides.
         perViewState.circle = Object.assign(perViewState.circle || {}, { positions: {}, manualRadius: true });
-        saveActiveViewState(); renderTopologySVG(); applyView();
+        if (!circleRaf) circleRaf = requestAnimationFrame(circleRefresh);
       };
-      const stopCircleResize = () => { if (circleResize) { circleResize = false; saveActiveViewState(); } };
+      const stopCircleResize = () => {
+        if (!circleResize) return;
+        circleResize = false;
+        if (circleRaf) { cancelAnimationFrame(circleRaf); circleRaf = 0; }
+        renderTopologySVG();
+        saveActiveViewState();
+      };
       window.addEventListener("pointermove", resizeCircleFromEvent);
       window.addEventListener("mousemove", resizeCircleFromEvent);
       window.addEventListener("pointerup", stopCircleResize);
