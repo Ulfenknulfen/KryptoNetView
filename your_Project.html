@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  KryptoNetView – Heimnetzwerk-Topologie (leere Vorlage) V:2.0.8
+  KryptoNetView – Heimnetzwerk-Topologie (leere Vorlage) V:2.1.1
   ============================================================================
   Erste Schritte
     1. Anmelden (Standard-Master-Passwort: admin) und sofort ändern.
@@ -58,7 +58,7 @@
     /* =====================================================================
        1. BASIS: Schrift, Scrollbalken
        ===================================================================== */
-    body { font-family: 'Inter', sans-serif; background-color: #0f0f12; color: #d4d4d8; user-select: none; }
+    body { font-family: 'Inter', sans-serif; background-color: #0f0f12; color: #d4d4d8; user-select: none; -webkit-touch-callout: none; }
     code, .font-mono { font-family: 'JetBrains Mono', monospace; }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -174,7 +174,7 @@
     /* 5a) Alle Breiten: Touch-Verhalten und Mindesthöhe */
     html, body { min-height: 100%; }
     #svg-viewport { touch-action: none; overscroll-behavior: contain; }
-    #topology-svg { touch-action: none; -webkit-user-select: none; user-select: none; }
+    #topology-svg { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     button, label, input { touch-action: manipulation; }
 
     /* Der Umschalter für die Seitenleiste existiert nur auf kleinen Bildschirmen */
@@ -469,7 +469,7 @@
       </button>
       <label id="btn-import-csv-label" class="bg-zinc-800/50 text-zinc-500 px-2 py-1 rounded-lg border border-zinc-800 transition cursor-not-allowed flex items-center gap-1" title="Erfordert Administrator-Anmeldung" data-i18n-title="tip_admin_required">
         <i class="fa-solid fa-file-import"></i> <span data-i18n="btn_load">Laden</span>
-        <input type="file" id="input-import-csv" accept=".csv,.txt" class="hidden" disabled>
+        <input type="file" id="input-import-csv" accept=".csv,.tsv,.txt,.json,.xml,.log,.leases,.lease,.rsc,.gnmap,.nmap" class="hidden" disabled>
       </label>
 
     </div>
@@ -577,7 +577,7 @@
           <a href="https://github.com/ulfenknulfen/kryptonetview" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-zinc-400 hover:text-ciscocyan transition flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="GitHub Repository">
             <i class="fa-brands fa-github text-sm"></i> github.com/ulfenknulfen/kryptonetview
           </a>
-          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.0.8</span>
+          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.1.1</span>
         </div>
       </div>
     </main>
@@ -1581,9 +1581,11 @@
         export_warn_title: "Sicherheitswarnung: CSV-Export",
         export_warn_text: "Die exportierte CSV-Datei enthält sämtliche Geräte-Zugangsdaten (Benutzername und Passwörter) im <strong>Klartext</strong>! Bitte bewahren Sie diese Datei an einem sicheren Ort auf und geben Sie sie nicht ungeschützt weiter.",
         btn_cancel: "Abbrechen",
-        import_modal_title: "CSV importieren",
+        import_modal_title: "Datei importieren",
         import_detect_full: "Erkannt: vollständiger Export · {n} Geräte",
         import_detect_scan: "Erkannt: Scan-Liste · {n} Einträge mit IP",
+        import_detect_source: "Format: {f}",
+        import_err_too_large: "Die Datei ist zu groß (maximal {mb} MB).",
         import_opt_merge: "Zu bestehenden Daten ergänzen",
         import_opt_merge_hint: "Vorhandene Geräte bleiben, neue Geräte aus der Datei werden hinzugefügt.",
         import_opt_replace: "Leer beginnen",
@@ -1756,7 +1758,7 @@
         field_scantype: "Gerätetyp (Scan)",
         field_ports: "Offene Ports",
         field_vlan: "VLAN",
-        csv_err_format: "Unbekanntes CSV-Format: Spalte „IP Address“ fehlt.",
+        csv_err_format: "Unbekanntes Format: keine IP-Adressen gefunden. Unterstützt: CSV/TSV, JSON, nmap (XML/grepable), DHCP-Leases, arp-/ip-neigh-Ausgaben.",
         csv_err_empty: "Die CSV-Datei enthält keine Geräte.",
         csv_import_full: "CSV geladen: {d} Geräte, {c} Kategorien, {f} Rahmen.",
         csv_import_scan: "Scan importiert: {u} Geräte aktualisiert, {a} neu hinzugefügt, {s} übersprungen.",
@@ -1984,9 +1986,11 @@
         export_warn_title: "Security Warning: CSV Export",
         export_warn_text: "The exported CSV file contains all device credentials (usernames and passwords) in <strong>plain text</strong>! Please store this file securely and do not share it unprotected.",
         btn_cancel: "Cancel",
-        import_modal_title: "Import CSV",
+        import_modal_title: "Import file",
         import_detect_full: "Detected: full export · {n} devices",
         import_detect_scan: "Detected: scan list · {n} entries with IP",
+        import_detect_source: "Format: {f}",
+        import_err_too_large: "The file is too large (maximum {mb} MB).",
         import_opt_merge: "Add to existing data",
         import_opt_merge_hint: "Existing devices stay, new devices from the file are added.",
         import_opt_replace: "Start empty",
@@ -2159,7 +2163,7 @@
         field_scantype: "Device type (scan)",
         field_ports: "Open ports",
         field_vlan: "VLAN",
-        csv_err_format: "Unknown CSV format: column \"IP Address\" is missing.",
+        csv_err_format: "Unknown format: no IP addresses found. Supported: CSV/TSV, JSON, nmap (XML/grepable), DHCP leases, arp / ip neigh output.",
         csv_err_empty: "The CSV file contains no devices.",
         csv_import_full: "CSV loaded: {d} devices, {c} categories, {f} frames.",
         csv_import_scan: "Scan imported: {u} devices updated, {a} newly added, {s} skipped.",
@@ -3079,7 +3083,12 @@
           // bleibt der Button orange, bis der Nutzer die Freigabe anklickt.
           htmlFileStatus = perm === "granted" ? "on" : "perm";
           // Mit Schreibrecht sofort prüfen, ob der Zugriff zu dieser Datei gehört; sonst verwerfen.
-          if (perm === "granted" && !(await withTimeout(handleBelongsToThisDocument(h), 5000, "Dateiprüfung"))) await forgetFileHandle();
+          if (perm === "granted" && !(await withTimeout(handleBelongsToThisDocument(h), 5000, "Dateiprüfung"))) {
+            // Gleicher Dateiname: Verknüpfung behalten (nur Konflikt, siehe notifyFileConflict); anderer Name: verwerfen.
+            const nm = currentHtmlFileName();
+            if (nm && h.name !== nm) await forgetFileHandle("Beim Start: gemerkte Datei hat anderen Namen (" + h.name + " statt " + nm + ")");
+            else htmlFileStatus = "perm";
+          }
         } else {
           fileHandle = null;
           htmlFileStatus = "off";
@@ -3087,6 +3096,7 @@
       } catch (e) {
         console.error(e);
         // Gemerkter Zugriff unbrauchbar: Button bleibt bedienbar (Zustand "off"), Auswahl-Dialog folgt beim Klick.
+        lastForgetReason = "Beim Start nicht lesbar: " + (e && e.name ? e.name : "Fehler") + (e && e.message ? " – " + e.message : "");
         fileHandle = null;
         htmlFileStatus = "off";
       }
@@ -3115,18 +3125,41 @@
       }
     }
 
-    async function forgetFileHandle() {
+    // Grund, warum der gemerkte Dateizugriff zuletzt verloren ging – wird beim erneuten Öffnen des
+    // Auswahldialogs angezeigt, damit nachvollziehbar ist, warum das Verzeichnis neu gefragt wird.
+    let lastForgetReason = "";
+    let lastConflictHint = 0;
+    let conflictShown = false;   // true nach einer Konfliktmeldung: der nächste Klick auf den Datei-Button wählt neu
+    function notifyFileConflict() {
+      conflictShown = true;
+      if (Date.now() - lastConflictHint < 30000) return;   // bei Hintergrund-Speicherungen nicht ständig melden
+      lastConflictHint = Date.now();
+      showNotification(currentLang === "de"
+        ? "Datei-Konflikt: Der Inhalt der verknüpften Datei weicht vom geladenen Stand ab (zweiter Tab, Cloud-Sync, extern geändert oder gleichnamige Datei in anderem Ordner). Es wurde nichts überschrieben, die Verknüpfung bleibt erhalten. Liegt die geöffnete Datei in einem anderen Ordner: Datei-Button erneut anklicken und die richtige Datei neu wählen."
+        : "File conflict: the linked file differs from the state loaded in this page (second tab, cloud sync, external change or a same-named file in another folder). Nothing was overwritten and the link is kept. If the open file is in another folder: click the file button again and select the correct file.", true);
+    }
+    async function forgetFileHandle(reason) {
+      lastForgetReason = reason || "unbekannt";
+      console.warn("KryptoNetView: Dateizugriff verworfen –", lastForgetReason);
       fileHandle = null;
       htmlFileStatus = "off";
-      idbSet(handleStorageKey(), null).catch(() => {});
+      await idbSet(handleStorageKey(), null).catch(() => {});
       updateFileStatusUI();
     }
 
     // Klick auf den Datei-Button: verbinden bzw. Schreibzugriff erneut freigeben; prüft mit einem Schreibtest.
     let fileLinkBusy = false;
+    let permHung = false;   // true, wenn die Freigabe-Anfrage des Browsers nicht reagiert hat (z.B. Android)
     async function handleFileLinkClick() {
       if (htmlFileStatus === "unsupported") {
-        if (isLoggedIn && activeCryptoKey) downloadUpdatedHtml(); else openAuthModal();
+        if (isLoggedIn && activeCryptoKey) {
+          downloadUpdatedHtml();
+          // Diagnose: zeigt, warum der Browser hier kein direktes Verbinden anbietet.
+          setTimeout(() => showNotification((currentLang === "de"
+            ? "Direktes Verbinden nicht verfügbar – Dateiauswahl-Funktion: " : "Direct linking unavailable – file picker: ")
+            + typeof window.showOpenFilePicker + ", " + (currentLang === "de" ? "Adresse: " : "address: ") + location.protocol
+            + ", " + (currentLang === "de" ? "sicherer Kontext: " : "secure context: ") + window.isSecureContext, true), 700);
+        } else openAuthModal();
         return;
       }
       if (fileLinkBusy) return;
@@ -3139,15 +3172,49 @@
     }
     async function handleFileLinkClickInner() {
       try {
+        // Sofort sichtbare Rückmeldung, damit ein Tippen nie "ins Leere" geht.
+        showNotification(currentLang === "de" ? "Dateiverbindung wird geprüft …" : "Checking file link …", false);
+        // Beim letzten Mal hat der Browser die Freigabe-Anfrage nicht beantwortet: gemerkten Zugriff verwerfen
+        // und jetzt direkt den Auswahldialog öffnen (ohne IndexedDB abzuwarten, sonst läuft die Touch-Freigabe ab).
+        let skipIdb = false;
+        if (permHung) {
+          permHung = false;
+          fileHandle = null; htmlFileStatus = "off"; skipIdb = true;
+          updateFileStatusUI();
+          idbSet(handleStorageKey(), null).catch(() => {});
+        }
+        // Wurde der gemerkte Dateizugriff beim Start nicht gefunden (z.B. weil IndexedDB zu langsam war),
+        // jetzt noch einmal gezielt nachsehen, bevor der Auswahldialog geöffnet wird.
+        if (!fileHandle && !skipIdb) {
+          try {
+            const h0 = await withTimeout(idbGet(handleStorageKey()), 2500, "IndexedDB");
+            if (h0) fileHandle = h0;
+          } catch (e) { console.warn("KryptoNetView: gemerkter Dateizugriff nicht lesbar", e); }
+        }
         // Bereits gemerkte Datei: Schreibzugriff bestätigen und per Schreibtest prüfen
         if (fileHandle) {
           let reason = "";
           try {
-            const perm = await withTimeout(fileHandle.requestPermission({ mode: "readwrite" }), 15000, "requestPermission");
+            const perm = await withTimeout(fileHandle.requestPermission({ mode: "readwrite" }), 12000, "requestPermission");
             if (perm === "granted" && !(await withTimeout(handleBelongsToThisDocument(fileHandle), 5000, "Dateiprüfung"))) {
-              // Gemerkte Datei ist eine andere als die geöffnete: verwerfen und neu auswählen lassen.
-              await forgetFileHandle();
-              showNotification(t("notif_file_other"), true);
+              // Anderer Dateiname: wirklich eine andere Datei -> verwerfen und neu auswählen lassen.
+              // Gleicher Name, aber abweichender Inhalt: Konflikt melden, Verknüpfung behalten.
+              const nm = currentHtmlFileName();
+              if (nm && fileHandle.name !== nm) {
+                await forgetFileHandle("Beim Verbinden: gemerkte Datei hat anderen Namen (" + fileHandle.name + " statt " + nm + ")");
+                showNotification(t("notif_file_other"), true);
+              } else if (conflictShown) {
+                // Zweiter Klick nach einer Konfliktmeldung: Nutzer will die Datei neu wählen (z.B. gleicher Name,
+                // aber anderer Ordner). Gemerkten Zugriff verwerfen und den Auswahldialog öffnen.
+                conflictShown = false;
+                await forgetFileHandle("Auf Wunsch neu gewählt (Inhalt der gemerkten Datei wich ab)");
+                return await handleFileLinkClickInner();
+              } else {
+                htmlFileStatus = "perm";
+                updateFileStatusUI();
+                lastConflictHint = 0;
+                notifyFileConflict();
+              }
               return;
             }
             if (perm === "granted") {
@@ -3163,16 +3230,29 @@
             }
           } catch (e) {
             reason = (e && e.name ? e.name : "Fehler") + (e && e.message ? " – " + e.message : "");
+            if (e && e.name === "TimeoutError" && /requestPermission/.test(e.message || "")) permHung = true;
           }
-          // Wenn die erneute Freigabe oder der Schreibtest scheitert, den alten
-          // Handle verwerfen. Beim nächsten Klick wird die Dateiauswahl neu geöffnet;
-          // so bleibt Edge nicht in einer Schleife mit einem unbrauchbaren Handle.
-          await forgetFileHandle();
-          console.warn("KryptoNetView: gemerkter Dateizugriff verworfen:", reason);
-          showNotification(tf("file_access_failed", { r: reason }), true);
+          // Nur ein wirklich unbrauchbarer Handle (Datei weg/anderer Typ) wird verworfen. Eine nicht erteilte oder
+          // zu spät bestätigte Freigabe (Berechtigung: prompt/denied, Zeitüberschreitung) behält den Handle:
+          // der Browser nimmt die Freigabe nach einiger Zeit zurück, der Speicherort soll dann nicht verloren gehen.
+          const unusable = /NotFoundError|TypeMismatchError|InvalidStateError/.test(reason);
+          if (unusable) {
+            await forgetFileHandle("Dateizugriff unbrauchbar: " + reason);
+          } else {
+            htmlFileStatus = "perm";
+            updateFileStatusUI();
+            console.warn("KryptoNetView: Freigabe nicht erteilt, Dateizugriff bleibt gemerkt:", reason);
+          }
+          showNotification(permHung
+            ? (currentLang === "de"
+                ? "Der Browser hat die Schreibfreigabe nicht angezeigt. Bitte noch einmal auf „Mit Datei verbinden“ tippen und die Datei neu auswählen."
+                : "The browser did not show the write-permission prompt. Please tap “Link to file” again and pick the file anew.")
+            : tf("file_access_failed", { r: reason }), true);
           return;
         }
         // Keine (funktionierende) Datei gemerkt -> einmal nach dem Pfad fragen.
+        // Vorher sichtbar machen, warum (sonst wirkt das Nachfragen willkürlich).
+        showNotification((currentLang === "de" ? "Dateizugriff nicht mehr vorhanden – Grund: " : "File access no longer available – reason: ") + (lastForgetReason || (currentLang === "de" ? "beim Start nicht wiederhergestellt" : "not restored at startup")) + (currentLang === "de" ? ". Bitte die Datei einmal auswählen." : ". Please select the file once."), true);
         const expectedName = currentHtmlFileName();
         const h = await pickHtmlFileHandle(expectedName, undefined);
         if (expectedName && h.name !== expectedName) {
@@ -3202,7 +3282,7 @@
           idbSet(handleStorageKey(), h).catch(e => console.warn("KryptoNetView: Dateizugriff konnte nicht gemerkt werden", e));
         } else {
           const reason = lastFileError;
-          await forgetFileHandle();
+          await forgetFileHandle("Schreibtest nach der Dateiauswahl fehlgeschlagen: " + reason);
           showNotification(tf("file_write_failed", { r: reason }), true);
         }
       } catch (err) {
@@ -3220,6 +3300,7 @@
     // Schreibt den aktuellen Stand in den Datenblock der verbundenen HTML-Datei.
     // Aufrufe werden hintereinander abgearbeitet (fileSaveChain), damit sich Schreibvorgänge nicht überholen.
     let lastFileError = "";
+    let storedHandleRef = null;   // Handle, der bereits in IndexedDB gemerkt wurde
     function writeStateToHtmlFile() {
       const job = withTimeout(fileSaveChain, 4000, "vorheriger Schreibvorgang").catch(() => {}).then(async () => {
         if (!fileHandle) { lastFileError = "keine Datei verbunden"; return false; }
@@ -3238,13 +3319,24 @@
             updateFileStatusUI();
             return false;
           }
-          const html = await (await fileHandle.getFile()).text();
+          let html = await (await fileHandle.getFile()).text();
           // Schutz: nur schreiben, wenn der Datenblock der Datei dem zuletzt geladenen/geschriebenen Stand entspricht.
           // Sonst ist es eine andere Datei oder sie wurde extern geändert – dann nichts überschreiben.
+          // Vorher einmal kurz warten und neu lesen: Cloud-Ordner/Virenscanner liefern direkt nach einem
+          // Schreibvorgang manchmal noch den alten Inhalt, das darf den Dateizugriff nicht verwerfen.
+          for (const wait of [600, 1500]) {
+            if (embeddedRawFromHtml(html) === expectedEmbeddedRaw) break;
+            await new Promise(r => setTimeout(r, wait));
+            html = await (await fileHandle.getFile()).text();
+          }
           if (embeddedRawFromHtml(html) !== expectedEmbeddedRaw) {
-            lastFileError = "Datei gehört nicht zu diesem Dokument oder wurde extern geändert";
-            await forgetFileHandle();
-            showNotification(t("notif_file_other"), true);
+            // Konflikt: Nichts überschreiben, aber die Verknüpfung BEHALTEN (nicht aus IndexedDB löschen).
+            // Ein Konflikt kann von einem zweiten Tab, Cloud-Sync oder verzögertem Schreiben kommen; ob die Datei
+            // wirklich eine andere ist, entscheidet nur die Dateinamen-Prüfung beim Verbinden.
+            lastFileError = "Datei weicht vom geladenen Stand ab (zweiter Tab, Cloud-Sync oder extern geändert)";
+            htmlFileStatus = "perm";
+            updateFileStatusUI();
+            notifyFileConflict();
             return false;
           }
           const json = JSON.stringify(collectPersistState()).replace(/</g, "\\u003c");
@@ -3257,6 +3349,13 @@
           await w.write(out);
           await w.close();
           expectedEmbeddedRaw = json.trim();
+          conflictShown = false;
+          // Dateizugriff nach jedem erfolgreichen Schreiben (einmal je Sitzung/Handle) erneut merken,
+          // damit er auch dann erhalten bleibt, wenn das erste Merken beim Verbinden nicht gelang.
+          if (storedHandleRef !== fileHandle) {
+            const hh = fileHandle;
+            idbSet(handleStorageKey(), hh).then(() => { storedHandleRef = hh; }).catch(e => console.warn("KryptoNetView: Dateizugriff konnte nicht gemerkt werden", e));
+          }
           lastFileSaveTime = new Date();
           unsavedToFile = false;
           htmlFileStatus = "on";
@@ -4567,8 +4666,7 @@
 
     // Knoten in der Grafik hervorheben, solange die Maus über seinem Listeneintrag steht.
     function setDeviceListHighlight(deviceId, highlighted) {
-      const node = Array.from(document.querySelectorAll("#nodes-layer .node-element"))
-        .find(el => el.getAttribute("data-device-id") === String(deviceId));
+      const node = nodeElFor(deviceId);
       if (node) node.classList.toggle("list-highlight", highlighted);
     }
 
@@ -5105,7 +5203,32 @@
     // Zeichnet Rahmen, Linien und Knoten komplett neu. Reihenfolge: Rahmen (hinten), Linien, Knoten (vorn).
     // =====================================================================
     // Gesamte Grafik neu zeichnen – berücksichtigt Ansicht, Filter, Suche, Theme und Editiermodus.
+    // Index über die gezeichneten Knoten und Linien. Damit lassen sich beim Ziehen einzelne Elemente
+    // direkt ansprechen, statt bei jeder Mausbewegung den kompletten SVG-Baum neu aufzubauen.
+    let domIdx = null;
+    function rebuildDomIndex() {
+      const nodes = new Map(), lines = new Map();
+      document.querySelectorAll("#nodes-layer .node-element").forEach(el => nodes.set(el.getAttribute("data-device-id"), el));
+      const addLine = (id, line, isParent) => {
+        if (id === null) return;
+        if (!lines.has(id)) lines.set(id, []);
+        lines.get(id).push([line, isParent]);
+      };
+      document.querySelectorAll("#connections-layer line").forEach(line => {
+        addLine(line.getAttribute("data-parent-id"), line, true);
+        addLine(line.getAttribute("data-child-id"), line, false);
+      });
+      domIdx = { nodes, lines };
+    }
+    function nodeElFor(id) {
+      if (!domIdx) rebuildDomIndex();
+      return domIdx.nodes.get(String(id)) || null;
+    }
     function renderTopologySVG() {
+      renderTopologySVGFull();
+      rebuildDomIndex();
+    }
+    function renderTopologySVGFull() {
       const framesLayer = document.getElementById("frames-layer");
       const connLayer = document.getElementById("connections-layer");
       const nodesLayer = document.getElementById("nodes-layer");
@@ -5272,7 +5395,7 @@
       if (g) g.setAttribute("transform", `translate(${dx}, ${dy})`);
       frameDragMembers.forEach(m => {
         const pos = { x: m.x + dx, y: m.y + dy };
-        const el = [...document.querySelectorAll("#nodes-layer .node-element")].find(n => n.getAttribute("data-device-id") === String(m.d.id));
+        const el = nodeElFor(m.d.id);
         if (el) el.setAttribute("transform", `translate(${pos.x - 55}, ${pos.y - 20})`);
         updateDeviceConnectionLines(m.d, pos);
       });
@@ -5320,7 +5443,7 @@
         const dx = draggingFrame.x - frameDragStart.x, dy = draggingFrame.y - frameDragStart.y;
         frameDragMembers.forEach(m => setMemberPos(m.d, m.x + dx, m.y + dy));
       }
-      if (frameTouchMode) updateFrameDragInPlace(); else renderTopologySVG();
+      updateFrameDragInPlace();
     }
 
     function stopFrameDrag() {
@@ -5329,7 +5452,7 @@
         draggingFrame = null;
         frameDragMembers = [];
         frameDragStart = null;
-        if (frameTouchMode) renderTopologySVG();   // am Ende der Touch-Geste sauber neu zeichnen
+        renderTopologySVG();   // am Ende der Geste einmal sauber neu zeichnen
         frameTouchMode = false;
       }
       window.onmousemove = null;
@@ -5352,14 +5475,14 @@
       const coords = getSVGCoords(e);
       resizingFrame.width = Math.max(120, coords.x - resizingFrame.x);
       resizingFrame.height = Math.max(80, coords.y - resizingFrame.y);
-      if (frameTouchMode) updateFrameResizeInPlace(); else renderTopologySVG();
+      updateFrameResizeInPlace();
     }
 
     function stopFrameResize() {
       if (resizingFrame) {
         persistFrames();
         resizingFrame = null;
-        if (frameTouchMode) renderTopologySVG();
+        renderTopologySVG();
         frameTouchMode = false;
       }
       window.onmousemove = null;
@@ -5505,38 +5628,30 @@
       }
 
       draggingNode.element.setAttribute("transform", `translate(${pos.x - 55}, ${pos.y - 20})`);
-      // Keep connection lines live while dragging on touch devices without
-      // rebuilding the SVG tree (which would cancel the active touch sequence).
-      if (draggingNode.touchMode) {
-        updateDeviceConnectionLines(draggingNode.dev, pos);
-      } else {
-        renderTopologySVG();
-      }
+      // Linien live nachführen, ohne den SVG-Baum neu aufzubauen (Maus und Touch).
+      updateDeviceConnectionLines(draggingNode.dev, pos);
     }
 
 
     // Verbindungslinien eines Geräts live nachführen, ohne das SVG neu aufzubauen.
     function updateDeviceConnectionLines(dev, pos) {
+      if (!dev) return;
+      if (!domIdx) rebuildDomIndex();
       const P = pos || dev.pos;
-      const connLayer = document.getElementById("connections-layer");
-      if (!connLayer || !dev) return;
-      connLayer.querySelectorAll("line[data-parent-id], line[data-child-id]").forEach(line => {
-        const parentId = line.getAttribute("data-parent-id");
-        const childId = line.getAttribute("data-child-id");
-        if (parentId === String(dev.id)) {
-          line.setAttribute("x1", P.x);
-          line.setAttribute("y1", P.y);
-        }
-        if (childId === String(dev.id)) {
-          line.setAttribute("x2", P.x);
-          line.setAttribute("y2", P.y);
-        }
+      const list = domIdx.lines.get(String(dev.id));
+      if (!list) return;
+      list.forEach(([line, isParent]) => {
+        if (isParent) { line.setAttribute("x1", P.x); line.setAttribute("y1", P.y); }
+        else { line.setAttribute("x2", P.x); line.setAttribute("y2", P.y); }
       });
     }
 
     function stopNodeDrag() {
       if (draggingNode) {
-        draggingNode.element.classList.remove("dragging");
+        const dragEl = draggingNode.element;
+        dragEl.classList.remove("dragging");
+        // "was-dragged" unterdrückt nur den Klick direkt nach dem Ziehen (Dialog nicht öffnen), danach wieder frei.
+        setTimeout(() => dragEl.classList.remove("was-dragged"), 80);
         saveToLocalStorage();
         if (activeGraphView !== "net") persistViewState();
         const wasTouchDrag = draggingNode.touchMode;
@@ -6571,10 +6686,10 @@
     }
 
     // CSV einlesen. Trennzeichen (Komma oder Semikolon) wird an der Kopfzeile erkannt; Anführungszeichen werden beachtet.
-    function parseCSV(text) {
+    function parseCSV(text, forcedDelim) {
       if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
       const firstLine = text.split(/\r?\n/, 1)[0] || "";
-      const delim = (firstLine.split(";").length > firstLine.split(",").length) ? ";" : ",";
+      const delim = forcedDelim || ((firstLine.split(";").length > firstLine.split(",").length) ? ";" : ",");
       const rows = [];
       let row = [], field = "", inQ = false;
       for (let i = 0; i < text.length; i++) {
@@ -7057,6 +7172,311 @@
     }
 
     // Vor dem Import nachfragen: leer beginnen oder ergänzen, und was mit doppelten Geräten geschehen soll.
+    // =====================================================================
+    // 14b. ERWEITERTER IMPORT
+    // Erkennt weitere Dateiformate und wandelt sie in das Scan-Format um
+    // (IP Address, Hostname, MAC Address, Vendor, Type, Open Ports). Danach läuft der bekannte Import
+    // (ergänzen/ersetzen, Duplikate) unverändert. Es wird nichts nachgeladen und nichts ausgeführt;
+    // alle Felder werden bereinigt (Steuerzeichen, Länge) und beim Anzeigen wie bisher maskiert.
+    // Erkannt werden: KryptoNetView-/KillerScan-CSV (unverändert), CSV/TSV/Semikolon/Pipe mit anderen
+    // Spaltennamen (z. B. Angry IP Scanner, Router-Clientlisten), JSON (Array oder verschachtelt),
+    // nmap XML (-oX) und grepable (-oG), ISC dhcpd.leases sowie Textausgaben von arp -a, ip neigh,
+    // dnsmasq-Leases, MikroTik (key=value) und hosts-Dateien.
+    // =====================================================================
+    const IMPORT_MAX_BYTES = 10 * 1024 * 1024;
+    const IMPORT_MAX_HOSTS = 5000;
+    const IMP_SCAN_HEAD = ["IP Address", "Hostname", "MAC Address", "Vendor", "Type", "Open Ports"];
+    const IMP_IP_RE = /\b(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\b/;
+    const IMP_IP_FULL = new RegExp("^" + IMP_IP_RE.source + "$");
+    const IMP_MAC_RE = /\b(?:[0-9a-f]{1,2}(?:[:-][0-9a-f]{1,2}){5}|[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4})\b/i;
+
+    // Spaltennamen/Schlüssel (ohne Leerzeichen, Unterstrich, Bindestrich, Punkt und Groß-/Kleinschreibung verglichen).
+    function impNk(s) { return String(s === null || s === undefined ? "" : s).toLowerCase().replace(/[\s_\-.]+/g, ""); }
+    const IMP_ALIASES = (function () {
+      const raw = {
+        ip: ["ip address", "ip", "ipv4", "ipv4 address", "ipaddr", "ip adresse", "client ip", "lease ip", "fixed ip", "last ip", "address", "addr"],
+        host: ["hostname", "host", "name", "device name", "client name", "computer name", "dns name", "fqdn", "display name", "gerätename", "geraetename", "gerät"],
+        mac: ["mac address", "mac", "mac adresse", "hwaddr", "hw address", "hardware address", "physical address", "client mac", "lladdr"],
+        vendor: ["vendor", "hersteller", "manufacturer", "oui", "mac vendor", "company"],
+        type: ["type", "typ", "device type", "gerätetyp", "geraetetyp", "os", "operating system", "os guess", "model"],
+        ports: ["open ports", "ports", "port", "services"]
+      };
+      const out = {};
+      Object.keys(raw).forEach(k => { out[k] = raw[k].map(impNk); });
+      return out;
+    })();
+
+    function impDecodeBuffer(buf) {
+      const u8 = new Uint8Array(buf);
+      if (u8[0] === 0xFF && u8[1] === 0xFE) return new TextDecoder("utf-16le").decode(u8);
+      if (u8[0] === 0xFE && u8[1] === 0xFF) return new TextDecoder("utf-16be").decode(u8);
+      try { return new TextDecoder("utf-8", { fatal: true }).decode(u8); }
+      catch (_) { return new TextDecoder("windows-1252").decode(u8); }
+    }
+
+    function impNormMac(s) {
+      s = String(s || "").trim();
+      let parts;
+      if (/^[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}$/i.test(s)) parts = s.replace(/\./g, "").match(/../g);
+      else if (/^[0-9a-f]{12}$/i.test(s)) parts = s.match(/../g);
+      else parts = s.split(/[:-]/);
+      if (!parts || parts.length !== 6 || !parts.every(p => /^[0-9a-f]{1,2}$/i.test(p))) return "";
+      return parts.map(p => p.padStart(2, "0")).join(":").toUpperCase();
+    }
+
+    function impClean(v, max) {
+      if (v === null || v === undefined || typeof v === "object") return "";
+      const s = String(v).replace(/[\u0000-\u001f\u007f-\u009f]/g, " ").replace(/\s+/g, " ").trim();
+      if (/^(\[n\/a\]|n\/a|\(unknown\)|unknown|\?|\*|-|--|<none>|null|undefined)$/i.test(s)) return "";
+      return s.slice(0, max || 255);
+    }
+
+    function impUsableIp(ip) {
+      const m = /^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(ip);
+      if (!m) return false;
+      const a = +m[1];
+      return !(a === 0 || a === 127 || a >= 224);
+    }
+
+    // Sammelt Hosts nach IP; spätere Angaben füllen nur leere Felder auf.
+    function impCollector() {
+      const map = new Map();
+      return {
+        add(h) {
+          const ip = String(h.ip || "").trim();
+          if (!impUsableIp(ip) || map.size >= IMPORT_MAX_HOSTS && !map.has(ip)) return;
+          let mac = impNormMac(h.mac);
+          if (/^(FF:FF:FF:FF:FF:FF|00:00:00:00:00:00|01:00:5E)/.test(mac)) return;
+          const cur = map.get(ip) || { ip, host: "", mac: "", vendor: "", type: "", ports: "" };
+          const vals = { host: impClean(h.host, 255), mac, vendor: impClean(h.vendor, 255), type: impClean(h.type, 255), ports: impClean(h.ports, 500) };
+          Object.keys(vals).forEach(k => { if (vals[k] && !cur[k]) cur[k] = vals[k]; });
+          map.set(ip, cur);
+        },
+        size() { return map.size; },
+        list() { return Array.from(map.values()); }
+      };
+    }
+
+    // Spalten über Kopfzeile finden; die IP-Spalte muss in den Beispielzeilen auch wirklich IPs enthalten.
+    function impFindCols(head, sampleRows) {
+      const nh = head.map(impNk);
+      const looksIp = i => sampleRows.some(r => IMP_IP_RE.test(String(r[i] === undefined ? "" : r[i])));
+      const res = {};
+      Object.keys(IMP_ALIASES).forEach(f => {
+        for (const a of IMP_ALIASES[f]) {
+          const i = nh.indexOf(a);
+          if (i >= 0 && (f !== "ip" || looksIp(i)) && Object.keys(res).every(k => res[k] !== i)) { res[f] = i; break; }
+        }
+      });
+      return res;
+    }
+
+    // ---------- CSV / TSV / Semikolon / Pipe ----------
+    function impTable(text, col) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim() && !/^\s*(#|\/\/)/.test(l));
+      if (!lines.length) return;
+      const first = lines[0];
+      let delim = null, best = 0;
+      [",", ";", "\t", "|"].forEach(d => { const n = first.split(d).length - 1; if (n > best) { best = n; delim = d; } });
+      if (!delim) return;
+      const rows = parseCSV(lines.join("\n"), delim).filter(r => r.some(c => String(c).trim() !== ""));
+      if (!rows.length) return;
+      const cell = (r, i) => (i === undefined || r[i] === undefined || r[i] === null) ? "" : String(r[i]);
+      let cols = impFindCols(rows[0], rows.slice(1, 21));
+      let body = rows.slice(1);
+      if (cols.ip === undefined) {
+        // Keine passende Kopfzeile: Spalten an den Werten erkennen (IP, MAC, erste Textspalte als Hostname).
+        const all = rows.slice(0, 40);
+        const width = Math.max.apply(null, all.map(r => r.length));
+        const ratio = (i, re) => all.filter(r => re.test(cell(r, i))).length / all.length;
+        let ipI = -1;
+        for (let i = 0; i < width; i++) if (ratio(i, IMP_IP_RE) >= 0.6) { ipI = i; break; }
+        if (ipI < 0) return;
+        cols = { ip: ipI };
+        for (let i = 0; i < width; i++) if (i !== ipI && ratio(i, IMP_MAC_RE) >= 0.6) { cols.mac = i; break; }
+        for (let i = 0; i < width; i++) {
+          if (i === ipI || i === cols.mac) continue;
+          if (all.some(r => impClean(cell(r, i)) && !IMP_IP_RE.test(cell(r, i)))) { cols.host = i; break; }
+        }
+        body = rows;
+      }
+      body.forEach(r => {
+        const ipM = IMP_IP_RE.exec(cell(r, cols.ip));
+        if (!ipM) return;
+        const macM = IMP_MAC_RE.exec(cell(r, cols.mac));
+        col.add({
+          ip: ipM[0], host: cell(r, cols.host), mac: macM ? macM[0] : "",
+          vendor: cell(r, cols.vendor), type: cell(r, cols.type), ports: cell(r, cols.ports)
+        });
+      });
+    }
+
+    // ---------- JSON ----------
+    function impJsonVal(v) {
+      if (Array.isArray(v)) {
+        return v.map(x => (x && typeof x === "object") ? (x.port !== undefined ? x.port : (x.portid !== undefined ? x.portid : "")) : x)
+          .filter(x => x !== "" && x !== null && x !== undefined).join(", ");
+      }
+      if (v && typeof v === "object") return "";
+      return (v === null || v === undefined) ? "" : String(v);
+    }
+    function impJsonRecord(rec, col, ipFromKey) {
+      if (!rec || typeof rec !== "object" || Array.isArray(rec)) return;
+      const flat = Object.create(null);
+      Object.keys(rec).forEach(k => { flat[impNk(k)] = rec[k]; });
+      const get = f => {
+        for (const a of IMP_ALIASES[f]) {
+          if (a in flat) { const v = impJsonVal(flat[a]); if (v && (f !== "ip" || IMP_IP_RE.test(v))) return v; }
+        }
+        return "";
+      };
+      const ipM = IMP_IP_RE.exec(ipFromKey || get("ip"));
+      if (!ipM) return;
+      col.add({ ip: ipM[0], host: get("host"), mac: get("mac"), vendor: get("vendor"), type: get("type"), ports: get("ports") });
+    }
+    function impJson(text, col) {
+      let data;
+      try { data = JSON.parse(text); } catch (_) { return; }
+      const arrays = [];
+      const walk = (x, d) => {
+        if (d > 4 || !x || typeof x !== "object") return;
+        if (Array.isArray(x)) {
+          if (x.some(v => v && typeof v === "object" && !Array.isArray(v))) arrays.push(x);
+          x.slice(0, 50).forEach(v => walk(v, d + 1));
+        } else Object.keys(x).forEach(k => walk(x[k], d + 1));
+      };
+      walk(data, 0);
+      for (const arr of arrays) {
+        const tmp = impCollector();
+        arr.forEach(rec => impJsonRecord(rec, tmp));
+        const l = tmp.list();
+        if (l.length) { l.forEach(h => col.add(h)); return; }
+      }
+      // Zuordnung "IP -> Daten": {"192.168.1.5": {...}}
+      if (data && typeof data === "object" && !Array.isArray(data)) {
+        Object.keys(data).forEach(k => { if (IMP_IP_FULL.test(k)) impJsonRecord(data[k], col, k); });
+      }
+    }
+
+    // ---------- nmap ----------
+    function impXmlDec(s) {
+      return String(s).replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (m, e) => {
+        const l = e.toLowerCase();
+        if (l === "amp") return "&"; if (l === "lt") return "<"; if (l === "gt") return ">";
+        if (l === "quot") return '"'; if (l === "apos") return "'";
+        const n = l[1] === "x" ? parseInt(l.slice(2), 16) : parseInt(l.slice(1), 10);
+        return (n > 31 && n < 0x110000) ? String.fromCodePoint(n) : "";
+      });
+    }
+    function impAttr(s, name) {
+      const m = new RegExp("(?:^|\\s)" + name + "\\s*=\\s*\"([^\"]*)\"").exec(s);
+      return m ? impXmlDec(m[1]) : "";
+    }
+    // Reiner Textabgleich ohne XML-Parser: Entitäten (auch externe) werden nie aufgelöst.
+    function impNmapXml(text, col) {
+      if (!/<nmaprun\b/.test(text)) return;
+      (text.match(/<host\b[\s\S]*?<\/host>/g) || []).forEach(h => {
+        if (/<status\b[^>]*\sstate\s*=\s*"down"/.test(h)) return;
+        let ip = "", mac = "", vendor = "";
+        (h.match(/<address\b[^>]*>/g) || []).forEach(a => {
+          const ty = impAttr(a, "addrtype"), v = impAttr(a, "addr");
+          if (ty === "ipv4") ip = ip || v;
+          else if (ty === "mac") { mac = mac || v; vendor = vendor || impAttr(a, "vendor"); }
+        });
+        if (!ip) return;
+        const host = (h.match(/<hostname\b[^>]*>/g) || []).map(x => impAttr(x, "name")).find(Boolean) || "";
+        const os = /<osmatch\b[^>]*>/.exec(h);
+        const ports = [];
+        (h.match(/<port\b[\s\S]*?<\/port>/g) || []).forEach(p => {
+          if (!/<state\b[^>]*\sstate\s*=\s*"open"/.test(p)) return;
+          const open = /<port\b([^>]*)>/.exec(p)[1];
+          const id = impAttr(open, "portid"), pr = impAttr(open, "protocol");
+          if (id) ports.push(pr && pr !== "tcp" ? id + "/" + pr : id);
+        });
+        col.add({ ip, mac, vendor, host, type: os ? impAttr(os[0], "name") : "", ports: ports.join(", ") });
+      });
+    }
+    function impNmapGrep(text, col) {
+      if (!/^Host:\s+\d/m.test(text)) return;
+      text.split(/\r?\n/).forEach(line => {
+        const m = /^Host:\s+(\S+)\s+\(([^)]*)\)/.exec(line);
+        if (!m) return;
+        const pm = /Ports:\s*([^\t]*)/.exec(line);
+        const ports = [];
+        if (pm) pm[1].split(",").forEach(p => {
+          const f = p.trim().split("/");
+          if (f[1] === "open" && f[0]) ports.push(f[2] && f[2] !== "tcp" ? f[0] + "/" + f[2] : f[0]);
+        });
+        const om = /OS:\s*([^\t]*)/.exec(line);
+        col.add({ ip: m[1], host: m[2], type: om ? om[1] : "", ports: ports.join(", ") });
+      });
+    }
+
+    // ---------- ISC dhcpd.leases ----------
+    function impDhcpdLeases(text, col) {
+      if (!/\blease\s+\d+\.\d+\.\d+\.\d+\s*\{/.test(text)) return;
+      const re = /\blease\s+(\d+\.\d+\.\d+\.\d+)\s*\{([\s\S]*?)\n\s*\}/g;
+      let m;
+      while ((m = re.exec(text))) {
+        const b = m[2];
+        if (/binding state\s+(free|expired|abandoned|backup)/i.test(b)) continue;
+        const mac = /hardware ethernet\s+([0-9a-f:]+)/i.exec(b);
+        const host = /client-hostname\s+"([^"]*)"/i.exec(b);
+        col.add({ ip: m[1], mac: mac ? mac[1] : "", host: host ? host[1] : "" });
+      }
+    }
+
+    // ---------- Textausgaben: arp -a, ip neigh, dnsmasq, MikroTik, hosts ----------
+    function impLines(text, col) {
+      text.split(/\r?\n/).forEach(raw => {
+        const line = raw.trim();
+        if (!line || /^(#|;|\/\/)/.test(line)) return;
+        // dnsmasq: <Zeitstempel> <MAC> <IP> <Hostname|*> <Client-ID>
+        let m = /^(\d{9,})\s+(\S+)\s+(\S+)\s+(\S+)/.exec(line);
+        if (m && impNormMac(m[2]) && IMP_IP_FULL.test(m[3])) { col.add({ ip: m[3], mac: m[2], host: m[4] }); return; }
+        const ipM = IMP_IP_RE.exec(line);
+        if (!ipM) return;
+        const ip = ipM[0];
+        const macM = IMP_MAC_RE.exec(line);
+        if (macM) {
+          let host = "";
+          const a = /^(\S+)\s+\(/.exec(line);                       // arp -a: name (ip) at mac
+          if (a && line.indexOf("(" + ip + ")") >= 0) host = a[1];
+          const kv = /(?:^|\s)(?:host-?name|client-?hostname|comment)=("([^"]*)"|\S+)/i.exec(line);   // MikroTik u. a.
+          if (kv) host = kv[2] !== undefined ? kv[2] : kv[1];
+          col.add({ ip, mac: macM[0], host });
+          return;
+        }
+        // hosts-Datei: "<ip> <name> [alias ...]"
+        const h = new RegExp("^(" + IMP_IP_RE.source + ")\\s+([A-Za-z0-9][A-Za-z0-9._-]*)").exec(line);
+        if (h && !/\bdev\s+\S+/.test(line) && !/^(localhost|broadcasthost|ip6-)/i.test(h[2]) && !IMP_IP_RE.test(h[2])) col.add({ ip: h[1], host: h[2] });
+      });
+    }
+
+    // Eingabe erkennen und in das Scan-CSV umwandeln. Rückgabe: { csv, format }.
+    function convertImportText(text) {
+      text = String(text || "").replace(/^\uFEFF/, "");
+      const trimmed = text.trim();
+      if (!trimmed) throw new Error(t("csv_err_empty"));
+      const firstLine = (trimmed.split(/\r?\n/, 1)[0] || "").toLowerCase();
+      const heads = firstLine.split(/[,;]/).map(s => s.replace(/^["'\s]+|["'\s]+$/g, ""));
+      // Eigene Exporte und KillerScan-CSV laufen wie bisher unverändert durch.
+      if (heads.indexOf("ip address") >= 0 && firstLine.indexOf("\t") < 0) return { csv: text, format: "KryptoNetView / KillerScan CSV" };
+      const col = impCollector();
+      let fmt = "";
+      const attempt = (label, fn) => { if (fmt) return; const before = col.size(); fn(); if (col.size() > before) fmt = label; };
+      if (trimmed[0] === "<") attempt("nmap XML", () => impNmapXml(trimmed, col));
+      if (trimmed[0] === "{" || trimmed[0] === "[") attempt("JSON", () => impJson(trimmed, col));
+      attempt("nmap grepable", () => impNmapGrep(text, col));
+      attempt("ISC dhcpd.leases", () => impDhcpdLeases(text, col));
+      attempt("CSV/TSV", () => impTable(text, col));
+      attempt("Text (arp / ip neigh / dnsmasq / MikroTik / hosts)", () => impLines(text, col));
+      if (!fmt) throw new Error(t("csv_err_format"));
+      const rows = [IMP_SCAN_HEAD.slice()];
+      col.list().forEach(h => rows.push([h.ip, h.host, h.mac, h.vendor, h.type, h.ports]));
+      return { csv: csvBuild(rows), format: fmt };
+    }
+
     let pendingImportText = null;
     function peekCsvImport(text) {
       const rows = parseCSV(text).filter(r => r.some(c => String(c).trim() !== ""));
@@ -7080,9 +7500,11 @@
     }
 
     function openImportModal(text) {
-      const info = peekCsvImport(text);
-      pendingImportText = text;
-      document.getElementById("import-modal-info").textContent = tf(info.full ? "import_detect_full" : "import_detect_scan", { n: info.count });
+      const conv = convertImportText(text);   // erkennt das Format und liefert das Scan-/Export-CSV
+      const info = peekCsvImport(conv.csv);
+      pendingImportText = conv.csv;
+      document.getElementById("import-modal-info").textContent =
+        tf(info.full ? "import_detect_full" : "import_detect_scan", { n: info.count }) + " · " + tf("import_detect_source", { f: conv.format });
       document.querySelector('input[name="import-mode"][value="merge"]').checked = true;
       document.querySelector('input[name="import-dup"][value="keep"]').checked = true;
       updateImportModalState();
@@ -7122,17 +7544,22 @@
       const input = e.target;
       const file = input.files[0];
       if (!file) return;
+      if (file.size > IMPORT_MAX_BYTES) {
+        showNotification(tf("import_err_too_large", { mb: Math.round(IMPORT_MAX_BYTES / 1048576) }), true);
+        input.value = "";
+        return;
+      }
       const reader = new FileReader();
       reader.onload = async (event) => {
         try {
-          openImportModal(String(event.target.result || ""));
+          openImportModal(impDecodeBuffer(event.target.result));
         } catch (err) {
           console.error(err);
           showNotification((currentLang === "de" ? "Fehler beim Laden der Datei: " : "Error loading file: ") + (err && err.message ? err.message : ""), true);
         }
         input.value = "";
       };
-      reader.readAsText(file, "utf-8");
+      reader.readAsArrayBuffer(file);   // Kodierung (UTF-8 / UTF-16 / Windows-1252) wird selbst erkannt
     }
 
     // =====================================================================
@@ -8185,6 +8612,20 @@
     // Einstiegspunkt ist der DOMContentLoaded-Handler weiter oben.
     function setupEventListeners() {
       const svg = document.getElementById("topology-svg");
+      let circleRaf = 0;
+      const circleRefresh = () => {
+        circleRaf = 0;
+        if (!domIdx) { renderTopologySVG(); return; }
+        const dp = displayPositions(devices);
+        devices.forEach(d => {
+          const p = dp.get(d.id) || d.pos, el = domIdx.nodes.get(String(d.id));
+          if (!p || !el) return;
+          el.setAttribute("transform", `translate(${p.x - 55}, ${p.y - 20})`);
+          updateDeviceConnectionLines(d, p);
+        });
+        const hd = document.querySelector("#nodes-layer .circle-handle");
+        if (hd) hd.setAttribute("cx", 740 + circleRadius);
+      };
       const resizeCircleFromEvent = e => {
         if (!circleResize || activeGraphView !== "circle") return;
         const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
@@ -8193,9 +8634,15 @@
         // Circle mode is one cohesive layout: resizing it reattaches any manually
         // pulled-out devices to the circumference instead of preserving overrides.
         perViewState.circle = Object.assign(perViewState.circle || {}, { positions: {}, manualRadius: true });
-        saveActiveViewState(); renderTopologySVG(); applyView();
+        if (!circleRaf) circleRaf = requestAnimationFrame(circleRefresh);
       };
-      const stopCircleResize = () => { if (circleResize) { circleResize = false; saveActiveViewState(); } };
+      const stopCircleResize = () => {
+        if (!circleResize) return;
+        circleResize = false;
+        if (circleRaf) { cancelAnimationFrame(circleRaf); circleRaf = 0; }
+        renderTopologySVG();
+        saveActiveViewState();
+      };
       window.addEventListener("pointermove", resizeCircleFromEvent);
       window.addEventListener("mousemove", resizeCircleFromEvent);
       window.addEventListener("pointerup", stopCircleResize);
@@ -8451,7 +8898,7 @@
             const dev = devices.find(d => String(d.id) === deviceId);
             if (dev && !isDrawFrameMode) {
               startNodeDrag(evt, dev, target, true);
-              touchGesture = { type: "object-drag", object: "node" };
+              touchGesture = { type: "object-drag", object: "node", dev: dev, startX: touch.clientX, startY: touch.clientY, moved: false };
               return;
             }
           } else if (isLoggedIn && isEditMode && target && target.classList.contains("frame-resize-handle")) {
@@ -8461,7 +8908,7 @@
             if (frame) {
               e.preventDefault(); e.stopPropagation();
               startFrameResize(evt, frame, true);
-              touchGesture = { type: "object-drag", object: "resize" };
+              touchGesture = { type: "object-drag", object: "resize", startX: touch.clientX, startY: touch.clientY, moved: true };
               return;
             }
           } else if (isLoggedIn && isEditMode && target && target.classList.contains("frame-element") && !isDrawFrameMode) {
@@ -8470,12 +8917,13 @@
             if (frame) {
               e.preventDefault(); e.stopPropagation();
               startFrameDrag(evt, frame, target, true);
-              touchGesture = { type: "object-drag", object: "frame" };
+              touchGesture = { type: "object-drag", object: "frame", startX: touch.clientX, startY: touch.clientY, moved: true };
               return;
             }
           }
           const p = touchPoint(touch);
           touchGesture = { type: "pan", startX: p.x, startY: p.y,
+            tapDevId: (target && target.classList.contains("node-element")) ? target.getAttribute("data-device-id") : null,
             lastX: p.x, lastY: p.y, viewX: view.x, viewY: view.y,
             moved: false, scaleX: view.w / Math.max(1, svg.clientWidth),
             scaleY: view.h / Math.max(1, svg.clientHeight) };
@@ -8493,6 +8941,11 @@
         if (touchGesture.type === "object-drag" && e.touches.length === 1) {
           const t = e.touches[0];
           const evt = { clientX: t.clientX, clientY: t.clientY };
+          // Kleine Fingerbewegungen (< 10 px) gelten noch als Antippen, nicht als Ziehen.
+          if (!touchGesture.moved) {
+            if (Math.hypot(t.clientX - touchGesture.startX, t.clientY - touchGesture.startY) < 10) return;
+            touchGesture.moved = true;
+          }
           // Suppress the synthetic click that mobile browsers fire after a drag.
           panMoved = true;
           if (touchGesture.object === "node") doNodeDrag(evt);
@@ -8519,7 +8972,9 @@
           applyView();
         } else if (e.touches.length === 1 && touchGesture.type === "pan") {
           const p = touchPoint(e.touches[0]);
-          if (Math.abs(p.x-touchGesture.startX) + Math.abs(p.y-touchGesture.startY) > 5) {
+          if (!touchGesture.moved) {
+            // Zittern des Fingers beim Antippen darf weder die Karte verschieben noch den Tipp verschlucken.
+            if (Math.hypot(p.x-touchGesture.startX, p.y-touchGesture.startY) < 10) return;
             touchGesture.moved = true;
             panMoved = true;
             svg.style.cursor = "grabbing";
@@ -8529,7 +8984,13 @@
           applyView();
         }
       }, { passive: false });
-      const endTouchGesture = () => {
+      const endTouchGesture = (e) => {
+        let tapDev = null;
+        if (touchGesture && e && e.type === "touchend" && !touchGesture.moved) {
+          if (touchGesture.type === "object-drag" && touchGesture.object === "node") tapDev = touchGesture.dev;
+          else if (touchGesture.type === "pan" && touchGesture.tapDevId != null)
+            tapDev = devices.find(d => String(d.id) === String(touchGesture.tapDevId)) || null;
+        }
         if (touchGesture && (touchGesture.type === "pinch" || (touchGesture.type === "pan" && touchGesture.moved))) saveViewSoon();
         if (touchGesture && touchGesture.type === "object-drag") {
           if (touchGesture.object === "node") stopNodeDrag();
@@ -8541,13 +9002,26 @@
         }
         touchGesture = null;
         svg.style.cursor = "grab";
+        if (tapDev && !isDrawFrameMode) {
+          if (e && e.cancelable) e.preventDefault();   // verhindert den doppelten, nachgeschobenen Klick
+          openModal(tapDev);
+        }
       };
-      svg.addEventListener("touchend", endTouchGesture, { passive: true });
+      svg.addEventListener("touchend", endTouchGesture, { passive: false });
       svg.addEventListener("touchcancel", endTouchGesture, { passive: true });
 
       svg.addEventListener("click", (e) => {
         if (panMoved) { e.stopPropagation(); e.preventDefault(); }
       }, true);
+
+      // Langes Antippen auf Touch-Geräten: kein Browser-Kontextmenü (Eingabefelder bleiben ausgenommen,
+      // damit Einfügen/Kopieren dort weiter geht). Mit der Maus (Rechtsklick am PC) ändert sich nichts.
+      document.addEventListener("contextmenu", (e) => {
+        const tg = e.target && e.target.closest ? e.target : null;
+        if (tg && tg.closest("input, textarea, select, [contenteditable='true']")) return;
+        const touchLike = e.pointerType === "touch" || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+        if (touchLike) e.preventDefault();
+      });
     }
   </script>
 </body>
