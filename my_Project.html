@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  KryptoNetView – Heimnetzwerk-Topologie (leere Vorlage) V:2.1.0
+  KryptoNetView – Heimnetzwerk-Topologie (leere Vorlage) V:2.1.1
   ============================================================================
   Erste Schritte
     1. Anmelden (Standard-Master-Passwort: admin) und sofort ändern.
@@ -58,7 +58,7 @@
     /* =====================================================================
        1. BASIS: Schrift, Scrollbalken
        ===================================================================== */
-    body { font-family: 'Inter', sans-serif; background-color: #0f0f12; color: #d4d4d8; user-select: none; }
+    body { font-family: 'Inter', sans-serif; background-color: #0f0f12; color: #d4d4d8; user-select: none; -webkit-touch-callout: none; }
     code, .font-mono { font-family: 'JetBrains Mono', monospace; }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -174,7 +174,7 @@
     /* 5a) Alle Breiten: Touch-Verhalten und Mindesthöhe */
     html, body { min-height: 100%; }
     #svg-viewport { touch-action: none; overscroll-behavior: contain; }
-    #topology-svg { touch-action: none; -webkit-user-select: none; user-select: none; }
+    #topology-svg { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     button, label, input { touch-action: manipulation; }
 
     /* Der Umschalter für die Seitenleiste existiert nur auf kleinen Bildschirmen */
@@ -577,7 +577,7 @@
           <a href="https://github.com/ulfenknulfen/kryptonetview" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-zinc-400 hover:text-ciscocyan transition flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="GitHub Repository">
             <i class="fa-brands fa-github text-sm"></i> github.com/ulfenknulfen/kryptonetview
           </a>
-          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.1.0</span>
+          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.1.1</span>
         </div>
       </div>
     </main>
@@ -3149,9 +3149,17 @@
 
     // Klick auf den Datei-Button: verbinden bzw. Schreibzugriff erneut freigeben; prüft mit einem Schreibtest.
     let fileLinkBusy = false;
+    let permHung = false;   // true, wenn die Freigabe-Anfrage des Browsers nicht reagiert hat (z.B. Android)
     async function handleFileLinkClick() {
       if (htmlFileStatus === "unsupported") {
-        if (isLoggedIn && activeCryptoKey) downloadUpdatedHtml(); else openAuthModal();
+        if (isLoggedIn && activeCryptoKey) {
+          downloadUpdatedHtml();
+          // Diagnose: zeigt, warum der Browser hier kein direktes Verbinden anbietet.
+          setTimeout(() => showNotification((currentLang === "de"
+            ? "Direktes Verbinden nicht verfügbar – Dateiauswahl-Funktion: " : "Direct linking unavailable – file picker: ")
+            + typeof window.showOpenFilePicker + ", " + (currentLang === "de" ? "Adresse: " : "address: ") + location.protocol
+            + ", " + (currentLang === "de" ? "sicherer Kontext: " : "secure context: ") + window.isSecureContext, true), 700);
+        } else openAuthModal();
         return;
       }
       if (fileLinkBusy) return;
@@ -3164,11 +3172,22 @@
     }
     async function handleFileLinkClickInner() {
       try {
+        // Sofort sichtbare Rückmeldung, damit ein Tippen nie "ins Leere" geht.
+        showNotification(currentLang === "de" ? "Dateiverbindung wird geprüft …" : "Checking file link …", false);
+        // Beim letzten Mal hat der Browser die Freigabe-Anfrage nicht beantwortet: gemerkten Zugriff verwerfen
+        // und jetzt direkt den Auswahldialog öffnen (ohne IndexedDB abzuwarten, sonst läuft die Touch-Freigabe ab).
+        let skipIdb = false;
+        if (permHung) {
+          permHung = false;
+          fileHandle = null; htmlFileStatus = "off"; skipIdb = true;
+          updateFileStatusUI();
+          idbSet(handleStorageKey(), null).catch(() => {});
+        }
         // Wurde der gemerkte Dateizugriff beim Start nicht gefunden (z.B. weil IndexedDB zu langsam war),
         // jetzt noch einmal gezielt nachsehen, bevor der Auswahldialog geöffnet wird.
-        if (!fileHandle) {
+        if (!fileHandle && !skipIdb) {
           try {
-            const h0 = await withTimeout(idbGet(handleStorageKey()), 6000, "IndexedDB");
+            const h0 = await withTimeout(idbGet(handleStorageKey()), 2500, "IndexedDB");
             if (h0) fileHandle = h0;
           } catch (e) { console.warn("KryptoNetView: gemerkter Dateizugriff nicht lesbar", e); }
         }
@@ -3176,7 +3195,7 @@
         if (fileHandle) {
           let reason = "";
           try {
-            const perm = await withTimeout(fileHandle.requestPermission({ mode: "readwrite" }), 120000, "requestPermission");
+            const perm = await withTimeout(fileHandle.requestPermission({ mode: "readwrite" }), 12000, "requestPermission");
             if (perm === "granted" && !(await withTimeout(handleBelongsToThisDocument(fileHandle), 5000, "Dateiprüfung"))) {
               // Anderer Dateiname: wirklich eine andere Datei -> verwerfen und neu auswählen lassen.
               // Gleicher Name, aber abweichender Inhalt: Konflikt melden, Verknüpfung behalten.
@@ -3211,6 +3230,7 @@
             }
           } catch (e) {
             reason = (e && e.name ? e.name : "Fehler") + (e && e.message ? " – " + e.message : "");
+            if (e && e.name === "TimeoutError" && /requestPermission/.test(e.message || "")) permHung = true;
           }
           // Nur ein wirklich unbrauchbarer Handle (Datei weg/anderer Typ) wird verworfen. Eine nicht erteilte oder
           // zu spät bestätigte Freigabe (Berechtigung: prompt/denied, Zeitüberschreitung) behält den Handle:
@@ -3223,7 +3243,11 @@
             updateFileStatusUI();
             console.warn("KryptoNetView: Freigabe nicht erteilt, Dateizugriff bleibt gemerkt:", reason);
           }
-          showNotification(tf("file_access_failed", { r: reason }), true);
+          showNotification(permHung
+            ? (currentLang === "de"
+                ? "Der Browser hat die Schreibfreigabe nicht angezeigt. Bitte noch einmal auf „Mit Datei verbinden“ tippen und die Datei neu auswählen."
+                : "The browser did not show the write-permission prompt. Please tap “Link to file” again and pick the file anew.")
+            : tf("file_access_failed", { r: reason }), true);
           return;
         }
         // Keine (funktionierende) Datei gemerkt -> einmal nach dem Pfad fragen.
@@ -8874,7 +8898,7 @@
             const dev = devices.find(d => String(d.id) === deviceId);
             if (dev && !isDrawFrameMode) {
               startNodeDrag(evt, dev, target, true);
-              touchGesture = { type: "object-drag", object: "node" };
+              touchGesture = { type: "object-drag", object: "node", dev: dev, startX: touch.clientX, startY: touch.clientY, moved: false };
               return;
             }
           } else if (isLoggedIn && isEditMode && target && target.classList.contains("frame-resize-handle")) {
@@ -8884,7 +8908,7 @@
             if (frame) {
               e.preventDefault(); e.stopPropagation();
               startFrameResize(evt, frame, true);
-              touchGesture = { type: "object-drag", object: "resize" };
+              touchGesture = { type: "object-drag", object: "resize", startX: touch.clientX, startY: touch.clientY, moved: true };
               return;
             }
           } else if (isLoggedIn && isEditMode && target && target.classList.contains("frame-element") && !isDrawFrameMode) {
@@ -8893,12 +8917,13 @@
             if (frame) {
               e.preventDefault(); e.stopPropagation();
               startFrameDrag(evt, frame, target, true);
-              touchGesture = { type: "object-drag", object: "frame" };
+              touchGesture = { type: "object-drag", object: "frame", startX: touch.clientX, startY: touch.clientY, moved: true };
               return;
             }
           }
           const p = touchPoint(touch);
           touchGesture = { type: "pan", startX: p.x, startY: p.y,
+            tapDevId: (target && target.classList.contains("node-element")) ? target.getAttribute("data-device-id") : null,
             lastX: p.x, lastY: p.y, viewX: view.x, viewY: view.y,
             moved: false, scaleX: view.w / Math.max(1, svg.clientWidth),
             scaleY: view.h / Math.max(1, svg.clientHeight) };
@@ -8916,6 +8941,11 @@
         if (touchGesture.type === "object-drag" && e.touches.length === 1) {
           const t = e.touches[0];
           const evt = { clientX: t.clientX, clientY: t.clientY };
+          // Kleine Fingerbewegungen (< 10 px) gelten noch als Antippen, nicht als Ziehen.
+          if (!touchGesture.moved) {
+            if (Math.hypot(t.clientX - touchGesture.startX, t.clientY - touchGesture.startY) < 10) return;
+            touchGesture.moved = true;
+          }
           // Suppress the synthetic click that mobile browsers fire after a drag.
           panMoved = true;
           if (touchGesture.object === "node") doNodeDrag(evt);
@@ -8942,7 +8972,9 @@
           applyView();
         } else if (e.touches.length === 1 && touchGesture.type === "pan") {
           const p = touchPoint(e.touches[0]);
-          if (Math.abs(p.x-touchGesture.startX) + Math.abs(p.y-touchGesture.startY) > 5) {
+          if (!touchGesture.moved) {
+            // Zittern des Fingers beim Antippen darf weder die Karte verschieben noch den Tipp verschlucken.
+            if (Math.hypot(p.x-touchGesture.startX, p.y-touchGesture.startY) < 10) return;
             touchGesture.moved = true;
             panMoved = true;
             svg.style.cursor = "grabbing";
@@ -8952,7 +8984,13 @@
           applyView();
         }
       }, { passive: false });
-      const endTouchGesture = () => {
+      const endTouchGesture = (e) => {
+        let tapDev = null;
+        if (touchGesture && e && e.type === "touchend" && !touchGesture.moved) {
+          if (touchGesture.type === "object-drag" && touchGesture.object === "node") tapDev = touchGesture.dev;
+          else if (touchGesture.type === "pan" && touchGesture.tapDevId != null)
+            tapDev = devices.find(d => String(d.id) === String(touchGesture.tapDevId)) || null;
+        }
         if (touchGesture && (touchGesture.type === "pinch" || (touchGesture.type === "pan" && touchGesture.moved))) saveViewSoon();
         if (touchGesture && touchGesture.type === "object-drag") {
           if (touchGesture.object === "node") stopNodeDrag();
@@ -8964,13 +9002,26 @@
         }
         touchGesture = null;
         svg.style.cursor = "grab";
+        if (tapDev && !isDrawFrameMode) {
+          if (e && e.cancelable) e.preventDefault();   // verhindert den doppelten, nachgeschobenen Klick
+          openModal(tapDev);
+        }
       };
-      svg.addEventListener("touchend", endTouchGesture, { passive: true });
+      svg.addEventListener("touchend", endTouchGesture, { passive: false });
       svg.addEventListener("touchcancel", endTouchGesture, { passive: true });
 
       svg.addEventListener("click", (e) => {
         if (panMoved) { e.stopPropagation(); e.preventDefault(); }
       }, true);
+
+      // Langes Antippen auf Touch-Geräten: kein Browser-Kontextmenü (Eingabefelder bleiben ausgenommen,
+      // damit Einfügen/Kopieren dort weiter geht). Mit der Maus (Rechtsklick am PC) ändert sich nichts.
+      document.addEventListener("contextmenu", (e) => {
+        const tg = e.target && e.target.closest ? e.target : null;
+        if (tg && tg.closest("input, textarea, select, [contenteditable='true']")) return;
+        const touchLike = e.pointerType === "touch" || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+        if (touchLike) e.preventDefault();
+      });
     }
   </script>
 </body>
