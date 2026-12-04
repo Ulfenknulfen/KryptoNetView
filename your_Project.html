@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  KryptoNetView – Heimnetzwerk-Topologie (leere Vorlage) V:2.1.2
+  KryptoNetView – Heimnetzwerk-Topologie (leere Vorlage) V:2.1.3
   ============================================================================
   Erste Schritte
     1. Anmelden (Standard-Master-Passwort: admin) und sofort ändern.
@@ -244,7 +244,8 @@
 
       /* Zusatzfunktion im Gerätedialog */
       #block-fall-panel > div:nth-child(2) { gap: .5rem; }
-      #block-fall-canvas { width: min(52vw, 240px); height: auto; aspect-ratio: 4/7; }
+      #block-fall-canvas { width: min(46vw, 240px); height: auto; aspect-ratio: 4/7; }
+      #block-fall-cannon { width: min(7.667vw, 40px); height: auto; aspect-ratio: 2/21; }
     }
 
     /* 5d) Tablet im Querformat: Seitenleiste links, Grafik rechts */
@@ -577,7 +578,7 @@
           <a href="https://github.com/ulfenknulfen/kryptonetview" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-zinc-400 hover:text-ciscocyan transition flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="GitHub Repository">
             <i class="fa-brands fa-github text-sm"></i> github.com/ulfenknulfen/kryptonetview
           </a>
-          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.1.2</span>
+          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.1.3</span>
         </div>
       </div>
     </main>
@@ -1073,6 +1074,7 @@
             <span class="font-mono text-zinc-400"><span>High Score:</span> <strong id="block-fall-high-score" class="text-ciscocyan">0</strong> · <span data-i18n="block_fall_score">Punkte</span> <strong id="block-fall-score" class="text-ciscocyan">0</strong> · <span data-i18n="block_fall_lines">Zeilen</span> <strong id="block-fall-lines" class="text-ciscocyan">0</strong> · <span data-i18n="block_fall_level">Level</span> <strong id="block-fall-level" class="text-ciscocyan">1</strong></span>
           </div>
           <div class="flex gap-3 justify-center items-start">
+            <canvas id="block-fall-cannon" width="40" height="420" aria-hidden="true" style="visibility:hidden;margin-right:-8px;border:1px solid transparent"></canvas>
             <div class="relative">
               <canvas id="block-fall-canvas" width="240" height="420" class="rounded-lg border border-zinc-700" style="background:#0b0b0e;touch-action:none"></canvas>
               <div id="block-fall-overlay" class="absolute inset-0 flex flex-col items-center justify-center rounded-lg text-center text-xs font-semibold text-white" style="background:rgba(0,0,0,.65)">
@@ -1083,11 +1085,13 @@
             <div class="flex flex-col items-center gap-2 text-[11px] text-zinc-400">
               <span data-i18n="block_fall_next">Nächster Stein</span>
               <canvas id="block-fall-next" width="80" height="80" class="rounded-lg border border-zinc-700" style="background:#0b0b0e"></canvas>
-              <div class="mt-1 leading-relaxed text-center" data-i18n="block_fall_controls">← → bewegen<br>↑ drehen<br>↓ schneller<br>Leertaste: fallen lassen<br>P: Pause</div>
+              <div class="mt-1 leading-relaxed text-center" data-i18n="block_fall_controls">← → bewegen<br>↑ drehen<br>↓ schneller<br>Leertaste: fallen lassen<br>P: Pause<br>Kanone: ↑ ↓ zielen,<br>→ schießen</div>
+              <button type="button" id="block-fall-music" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg py-1.5 text-xs" style="width:80px">🔊 Ton (M)</button>
             </div>
           </div>
           <div class="grid grid-cols-5 gap-1.5">
             <button type="button" data-block-fall="left" data-i18n-title="block_fall_left_tip" title="Nach links bewegen" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg py-2 text-sm"><i class="fa-solid fa-arrow-left"></i></button>
+            <button type="button" data-block-fall="up" title="Kanone hoch" aria-label="Kanone hoch" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg py-2 text-sm" style="display:none"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5"/></svg></button>
             <button type="button" data-block-fall="rotate" data-i18n-title="block_fall_rotate_tip" title="Stein drehen" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg py-2 text-sm"><i class="fa-solid fa-rotate-right"></i></button>
             <button type="button" data-block-fall="right" data-i18n-title="block_fall_right_tip" title="Nach rechts bewegen" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg py-2 text-sm"><i class="fa-solid fa-arrow-right"></i></button>
             <button type="button" data-block-fall="down" data-i18n-title="block_fall_down_tip" title="Schneller absenken" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg py-2 text-sm"><i class="fa-solid fa-arrow-down"></i></button>
@@ -1492,7 +1496,8 @@
         block_fall_lines: "Zeilen",
         block_fall_level: "Level",
         block_fall_next: "Nächster Stein",
-        block_fall_controls: "← → bewegen<br>↑ drehen<br>↓ schneller<br>Leertaste: fallen lassen<br>P: Pause",
+        block_fall_controls: "← → bewegen<br>↑ drehen<br>↓ schneller<br>Leertaste: fallen lassen<br>P: Pause<br>Kanone: ↑ ↓ zielen,<br>→ schießen",
+        block_fall_cannon_hint: "Kanone: ↑ ↓  und  → Feuer",
         block_fall_ready: "Bereit?",
         block_fall_start: "Start",
         block_fall_pause: "Pause",
@@ -1897,7 +1902,8 @@
         block_fall_lines: "Lines",
         block_fall_level: "Level",
         block_fall_next: "Next",
-        block_fall_controls: "← → move<br>↑ rotate<br>↓ soft drop<br>Space: hard drop<br>P: pause",
+        block_fall_controls: "← → move<br>↑ rotate<br>↓ soft drop<br>Space: hard drop<br>P: pause<br>Cannon: ↑ ↓ aim,<br>→ fire",
+        block_fall_cannon_hint: "Cannon: ↑ ↓  and  → fire",
         block_fall_ready: "Ready?",
         block_fall_start: "Start",
         block_fall_pause: "Paused",
@@ -2298,6 +2304,7 @@
       renderDeviceList();
       renderTopologySVG();
       if (BLOCK_FALL.shown) {
+        blockFallMusicLabel();
         if (BLOCK_FALL.state === "ready") blockFallOverlay(t("block_fall_ready"), t("block_fall_start"));
         else if (BLOCK_FALL.state === "paused") blockFallOverlay(t("block_fall_pause"), t("block_fall_resume"));
         else if (BLOCK_FALL.state === "over") blockFallOverlay(t("block_fall_game_over") + "<br><span class='font-mono text-ciscocyan'>" + t("block_fall_score") + " " + BLOCK_FALL.score + "</span>", t("block_fall_new_game"));
@@ -6144,12 +6151,106 @@
       Z: "#FF9638", J: "#3478F6", L: "#FFD447", U: "#00B878",
       D: "#F0445E", E: "#F2F4F8"
     };
-    const BLOCK_FALL = { shown: false, state: "idle", board: null, piece: null, next: null, score: 0, lines: 0, level: 1, timer: null, bound: false };
+    const BLOCK_FALL = { shown: false, state: "idle", board: null, piece: null, next: null, score: 0, lines: 0, level: 1, timer: null, bound: false, pieces: 0, event: null, fx: null };
+    const BLOCK_FALL_EVENT_EVERY = 25; // abwechselnd: Ufo (25, 75, ...), Kanone (50, 100, ...)
     document.getElementById("block-fall-high-score").textContent = localStorage.getItem("block-fall-high-score") || "0";
 
     function isBlockFallHost(dev) {
       // Deliberately require the complete value; "Ulfenknulfen" alone must not reveal the game.
       return !!dev && String(dev.hostname || "").trim().toLocaleLowerCase("de-DE") === "ulfenknulfen=patrick bonner";
+    }
+    // --- Hintergrundmelodie (eigene Komposition, per WebAudio erzeugt; keine Audiodatei nötig) ---
+    // MIDI-Notennummern in Achteln, 0 = Pause. Vier Takte (Am, F, C, G) in zwei Varianten.
+    const BLOCK_FALL_MELODY = [
+      69,0,72,76, 74,72,71,72,  65,0,69,72, 74,72,69,0,  67,0,72,76, 79,76,74,72,  71,74,79,74, 71,0,67,0,
+      81,0,76,72, 74,76,72,69,  77,0,72,69, 72,74,77,0,  76,79,76,72, 67,72,76,0,  74,0,71,67, 69,71,68,0
+    ];
+    const BLOCK_FALL_BASS = [45, 41, 48, 43, 45, 41, 48, 43]; // Grundton je Takt
+    const BLOCK_FALL_AUDIO = { ctx: null, timer: null, step: 0, time: 0, on: localStorage.getItem("block-fall-music") !== "off" };
+    function blockFallTone(midi, at, dur, type, volume) {
+      const ctx = BLOCK_FALL_AUDIO.ctx, osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+      gain.gain.setValueAtTime(volume, at);
+      gain.gain.exponentialRampToValueAtTime(0.001, at + dur);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(at);
+      osc.stop(at + dur);
+    }
+    function blockFallMusicTick() {
+      const a = BLOCK_FALL_AUDIO;
+      if (!a.on || !BLOCK_FALL.shown || BLOCK_FALL.state !== "running") return;
+      if (a.time < a.ctx.currentTime) a.time = a.ctx.currentTime + 0.05;
+      const eighth = Math.max(0.15, 0.22 - (BLOCK_FALL.level - 1) * 0.008); // wird mit dem Level schneller
+      while (a.time < a.ctx.currentTime + 0.12) {
+        const i = a.step % BLOCK_FALL_MELODY.length;
+        if (BLOCK_FALL_MELODY[i]) blockFallTone(BLOCK_FALL_MELODY[i], a.time, eighth * 0.9, "square", 0.035);
+        if (i % 2 === 0) blockFallTone(BLOCK_FALL_BASS[Math.floor(i / 8)] + (i % 4 === 2 ? 12 : 0), a.time, eighth * 1.6, "triangle", 0.09);
+        a.step++;
+        a.time += eighth;
+      }
+    }
+    function blockFallMusicStart() { // nur nach Klick/Taste aufrufen (Browser-Autoplay-Sperre)
+      const a = BLOCK_FALL_AUDIO, AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!a.ctx) a.ctx = new AC();
+      if (a.ctx.state === "suspended") a.ctx.resume();
+      if (!a.timer) a.timer = setInterval(blockFallMusicTick, 25);
+    }
+    function blockFallMusicStop() {
+      clearInterval(BLOCK_FALL_AUDIO.timer);
+      BLOCK_FALL_AUDIO.timer = null;
+    }
+    // --- Soundeffekte (ebenfalls synthetisch) ---
+    function blockFallSweep(type, from, to, dur, volume) {
+      const a = BLOCK_FALL_AUDIO;
+      if (!a.on || !a.ctx) return;
+      const at = a.ctx.currentTime, osc = a.ctx.createOscillator(), gain = a.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(from, at);
+      osc.frequency.exponentialRampToValueAtTime(to, at + dur);
+      gain.gain.setValueAtTime(volume, at);
+      gain.gain.exponentialRampToValueAtTime(0.001, at + dur);
+      osc.connect(gain).connect(a.ctx.destination);
+      osc.start(at);
+      osc.stop(at + dur);
+    }
+    function blockFallNoise(dur, cutoff, volume) { // gefiltertes Rauschen für Explosionen
+      const a = BLOCK_FALL_AUDIO;
+      if (!a.on || !a.ctx) return;
+      const at = a.ctx.currentTime, buf = a.ctx.createBuffer(1, Math.ceil(a.ctx.sampleRate * dur), a.ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const src = a.ctx.createBufferSource(), filter = a.ctx.createBiquadFilter(), gain = a.ctx.createGain();
+      src.buffer = buf;
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(cutoff, at);
+      filter.frequency.exponentialRampToValueAtTime(80, at + dur);
+      gain.gain.setValueAtTime(volume, at);
+      gain.gain.exponentialRampToValueAtTime(0.001, at + dur);
+      src.connect(filter).connect(gain).connect(a.ctx.destination);
+      src.start(at);
+    }
+    const BLOCK_FALL_SFX = {
+      ufo: up => blockFallSweep("sine", up ? 500 : 900, up ? 900 : 500, 0.14, 0.12),   // Wabern
+      bomb: () => blockFallSweep("square", 1400, 200, 0.5, 0.06),                      // Pfeifen
+      boom: () => { blockFallNoise(0.6, 1800, 0.35); blockFallSweep("sine", 120, 35, 0.5, 0.3); },
+      load: () => { blockFallSweep("square", 110, 220, 0.12, 0.1); blockFallSweep("triangle", 330, 660, 0.25, 0.12); },
+      aim: () => blockFallSweep("square", 700, 500, 0.04, 0.05),
+      line: n => { // aufsteigende Fanfare, bei mehreren Reihen länger
+        [523, 659, 784, 1047, 1319, 1568].slice(0, 2 + n).forEach((hz, i) => setTimeout(() => blockFallSweep("square", hz, hz, 0.14, 0.09), i * 70));
+      },
+      fire: () => { blockFallNoise(0.45, 4000, 0.35); blockFallSweep("sawtooth", 600, 50, 0.4, 0.18); }
+    };
+    function blockFallMusicLabel() {
+      const b = document.getElementById("block-fall-music");
+      if (b) b.textContent = (BLOCK_FALL_AUDIO.on ? "🔊" : "🔇") + " " + (currentLang === "de" ? "Ton (M)" : "Sound (M)");
+    }
+    function blockFallMusicToggle() {
+      BLOCK_FALL_AUDIO.on = !BLOCK_FALL_AUDIO.on;
+      localStorage.setItem("block-fall-music", BLOCK_FALL_AUDIO.on ? "on" : "off");
+      if (BLOCK_FALL_AUDIO.on && BLOCK_FALL.state !== "ready") blockFallMusicStart();
+      blockFallMusicLabel();
     }
     function blockFallRandom() {
       const keys = Object.keys(BLOCK_FALL_SHAPES);
@@ -6185,24 +6286,177 @@
         if (BLOCK_FALL.board[r].every(Boolean)) { BLOCK_FALL.board.splice(r, 1); BLOCK_FALL.board.unshift(new Array(BLOCK_FALL_W).fill(null)); cleared++; r++; }
       }
       if (cleared) {
+        BLOCK_FALL_SFX.line(cleared);
         BLOCK_FALL.score += [0, 100, 300, 500, 800][cleared] * BLOCK_FALL.level;
         BLOCK_FALL.lines += cleared;
         BLOCK_FALL.level = 1 + Math.floor(BLOCK_FALL.lines / 10);
       }
+      BLOCK_FALL.pieces++;
+      if (BLOCK_FALL.pieces % BLOCK_FALL_EVENT_EVERY === 0) {
+        BLOCK_FALL.piece = null; // der nächste Stein kommt erst nach dem Ereignis
+        if ((BLOCK_FALL.pieces / BLOCK_FALL_EVENT_EVERY) % 2 === 1) blockFallStartUfo(); else blockFallStartCannon();
+        return;
+      }
       blockFallSpawn();
     }
+    // --- Ereignisse: Ufo mit Bombe und steuerbare Kanone ---
+    function blockFallClearEvent() {
+      clearInterval(BLOCK_FALL.fx);
+      BLOCK_FALL.fx = null;
+      BLOCK_FALL.event = null;
+    }
+    function blockFallRunFx(tick) {
+      clearInterval(BLOCK_FALL.fx);
+      BLOCK_FALL.fx = setInterval(() => {
+        if (BLOCK_FALL.state !== "running" || !BLOCK_FALL.event) return; // Pause hält die Animation an
+        tick(BLOCK_FALL.event);
+        blockFallDraw();
+      }, 30);
+    }
+    function blockFallFinishEvent() {
+      blockFallClearEvent();
+      blockFallSpawn();
+      blockFallDraw();
+      blockFallSchedule();
+    }
+    // Ziel: der oberste Block einer zufälligen Spalte plus die zwei nächstgelegenen Blöcke.
+    function blockFallUfoTargets() {
+      const cells = [], tops = [];
+      for (let c = 0; c < BLOCK_FALL_W; c++) {
+        let top = true;
+        for (let r = 0; r < BLOCK_FALL_H; r++) {
+          if (!BLOCK_FALL.board[r][c]) continue;
+          cells.push({ r, c });
+          if (top) { tops.push({ r, c }); top = false; }
+        }
+      }
+      if (!tops.length) return [];
+      const hit = tops[Math.floor(Math.random() * tops.length)];
+      const dist = p => (p.r - hit.r) ** 2 + (p.c - hit.c) ** 2;
+      return cells.sort((a, b) => dist(a) - dist(b)).slice(0, 3);
+    }
+    function blockFallStartUfo() {
+      const targets = blockFallUfoTargets();
+      const aim = targets[0] || { r: BLOCK_FALL_H - 1, c: Math.floor(BLOCK_FALL_W / 2) };
+      BLOCK_FALL.event = { type: "ufo", phase: "arrive", x: -40, y: 22, targets,
+        tx: (aim.c + .5) * BLOCK_FALL_CELL, ty: (aim.r + .5) * BLOCK_FALL_CELL, by: 0, boom: 0 };
+      let frame = 0;
+      blockFallRunFx(ev => {
+        if (ev.phase !== "boom" && frame++ % 5 === 0) BLOCK_FALL_SFX.ufo(frame % 10 === 1);
+        if (ev.phase === "arrive") {
+          ev.x = Math.min(ev.tx, ev.x + 6);
+          if (ev.x >= ev.tx) { ev.phase = "bomb"; ev.by = ev.y + 10; BLOCK_FALL_SFX.bomb(); }
+        } else if (ev.phase === "bomb") {
+          ev.by = Math.min(ev.ty, ev.by + 9);
+          if (ev.by >= ev.ty) {
+            ev.targets.forEach(p => { BLOCK_FALL.board[p.r][p.c] = null; });
+            ev.phase = "boom";
+            BLOCK_FALL_SFX.boom();
+          }
+        } else if (ev.phase === "boom") {
+          if (++ev.boom > 14) ev.phase = "leave";
+        } else {
+          ev.x += 8;
+          if (ev.x > BLOCK_FALL_W * BLOCK_FALL_CELL + 40) blockFallFinishEvent();
+        }
+      });
+    }
+    function blockFallStartCannon() {
+      BLOCK_FALL.event = { type: "cannon", phase: "aim", row: BLOCK_FALL_H - 1, shot: 0 };
+      blockFallRunFx(ev => {
+        if (ev.phase !== "fire") return;
+        ev.shot += 16;
+        if (ev.shot < BLOCK_FALL_W * BLOCK_FALL_CELL) return;
+        // Reihe löschen, alles darüber rückt nach
+        BLOCK_FALL.board.splice(ev.row, 1);
+        BLOCK_FALL.board.unshift(new Array(BLOCK_FALL_W).fill(null));
+        BLOCK_FALL.score += 100 * BLOCK_FALL.level;
+        blockFallFinishEvent();
+      });
+      BLOCK_FALL_SFX.load();
+      blockFallDraw();
+    }
+    function blockFallCannonMove(dy) {
+      const ev = BLOCK_FALL.event;
+      if (BLOCK_FALL.state !== "running" || !ev || ev.type !== "cannon" || ev.phase !== "aim") return;
+      ev.row = Math.max(0, Math.min(BLOCK_FALL_H - 1, ev.row + dy));
+      BLOCK_FALL_SFX.aim();
+      blockFallDraw();
+    }
+    function blockFallCannonFire() {
+      const ev = BLOCK_FALL.event;
+      if (BLOCK_FALL.state !== "running" || !ev || ev.type !== "cannon" || ev.phase !== "aim") return;
+      ev.phase = "fire";
+      BLOCK_FALL_SFX.fire();
+    }
+    function blockFallDrawEvent(ctx) {
+      const ev = BLOCK_FALL.event, size = BLOCK_FALL_CELL, width = BLOCK_FALL_W * size;
+      const side = document.getElementById("block-fall-cannon");
+      const cannon = !!ev && ev.type === "cannon";
+      if (side) {
+        side.style.visibility = cannon ? "visible" : "hidden";
+        const g = side.getContext("2d");
+        g.clearRect(0, 0, side.width, side.height);
+        if (cannon) {
+          const y = (ev.row + .5) * size;
+          g.fillStyle = "#9ca3af"; g.fillRect(14, y - 5, 26, 10);          // Rohr
+          g.fillStyle = "#F0445E"; g.fillRect(36, y - 6, 4, 12);           // Mündung
+          g.fillStyle = "#4b5563"; g.beginPath(); g.arc(14, y, 10, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#FFD447"; g.beginPath(); g.arc(14, y, 3, 0, Math.PI * 2); g.fill();
+        }
+      }
+      document.querySelectorAll("[data-block-fall]").forEach(b => {
+        const a = b.getAttribute("data-block-fall");
+        if (a === "up") b.style.display = cannon ? "" : "none";
+        if (a === "rotate") b.style.display = cannon ? "none" : "";
+        if (a === "left" || a === "hard") { b.disabled = cannon; b.style.opacity = cannon ? ".3" : ""; }
+      });
+      if (!ev) return;
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillStyle = "#FFD447";
+      if (cannon) {
+        ctx.fillText(t("block_fall_cannon_hint"), width / 2, 14);
+        ctx.fillStyle = "rgba(240,68,94,.25)";
+        ctx.fillRect(0, ev.row * size, width, size);
+        if (ev.phase === "fire") {
+          ctx.fillStyle = "#FF9638"; ctx.fillRect(0, ev.row * size + 6, ev.shot, size - 12);
+          ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ev.shot, (ev.row + .5) * size, 7, 0, Math.PI * 2); ctx.fill();
+        }
+      } else {
+        const { x, y } = ev;
+        ctx.fillStyle = "#7dd3fc"; ctx.beginPath(); ctx.arc(x, y - 3, 9, Math.PI, 0); ctx.fill();   // Kuppel
+        ctx.fillStyle = "#9ca3af"; ctx.beginPath(); ctx.ellipse(x, y + 1, 24, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#B7E21A";
+        [-13, 0, 13].forEach(dx => { ctx.beginPath(); ctx.arc(x + dx, y + 2, 2.2, 0, Math.PI * 2); ctx.fill(); });
+        if (ev.phase === "bomb") {
+          ctx.fillStyle = "#374151"; ctx.strokeStyle = "#f9fafb";
+          ctx.beginPath(); ctx.arc(ev.tx, ev.by, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#FF9638"; ctx.fillRect(ev.tx - 2, ev.by - 12, 4, 5);
+        }
+        if (ev.phase === "boom") {
+          const spots = ev.targets.length ? ev.targets.map(p => [(p.c + .5) * size, (p.r + .5) * size]) : [[ev.tx, ev.ty]];
+          spots.forEach(([bx, byy]) => {
+            ctx.fillStyle = "rgba(255,150,56," + Math.max(0, 1 - ev.boom / 15) + ")";
+            ctx.beginPath(); ctx.arc(bx, byy, 4 + ev.boom, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+      }
+      ctx.restore();
+    }
     function blockFallStep() {
-      if (BLOCK_FALL.state !== "running") return;
+      if (BLOCK_FALL.state !== "running" || BLOCK_FALL.event) return;
       if (!blockFallCollide(BLOCK_FALL.piece.shape, BLOCK_FALL.piece.x, BLOCK_FALL.piece.y + 1)) BLOCK_FALL.piece.y++;
       else blockFallLock();
       blockFallDraw();
     }
     function blockFallMove(dx) {
-      if (BLOCK_FALL.state !== "running") return;
+      if (BLOCK_FALL.state !== "running" || BLOCK_FALL.event) return;
       if (!blockFallCollide(BLOCK_FALL.piece.shape, BLOCK_FALL.piece.x + dx, BLOCK_FALL.piece.y)) { BLOCK_FALL.piece.x += dx; blockFallDraw(); }
     }
     function blockFallRotate() {
-      if (BLOCK_FALL.state !== "running") return;
+      if (BLOCK_FALL.state !== "running" || BLOCK_FALL.event) return;
       const s = BLOCK_FALL.piece.shape;
       const rot = s[0].map((_, i) => s.map(r => r[i]).reverse());
       for (const kick of [0, -1, 1, -2, 2]) {
@@ -6210,13 +6464,13 @@
       }
     }
     function blockFallSoft() {
-      if (BLOCK_FALL.state !== "running") return;
+      if (BLOCK_FALL.state !== "running" || BLOCK_FALL.event) return;
       if (!blockFallCollide(BLOCK_FALL.piece.shape, BLOCK_FALL.piece.x, BLOCK_FALL.piece.y + 1)) { BLOCK_FALL.piece.y++; BLOCK_FALL.score += 1; }
       else blockFallLock();
       blockFallDraw();
     }
     function blockFallHard() {
-      if (BLOCK_FALL.state !== "running") return;
+      if (BLOCK_FALL.state !== "running" || BLOCK_FALL.event) return;
       let n = 0;
       while (!blockFallCollide(BLOCK_FALL.piece.shape, BLOCK_FALL.piece.x, BLOCK_FALL.piece.y + 1)) { BLOCK_FALL.piece.y++; n++; }
       BLOCK_FALL.score += n * 2;
@@ -6233,12 +6487,16 @@
     function blockFallEnd() {
       BLOCK_FALL.state = "over";
       clearTimeout(BLOCK_FALL.timer);
+      blockFallClearEvent();
       blockFallOverlay(t("block_fall_game_over") + "<br><span class='font-mono text-ciscocyan'>" + t("block_fall_score") + " " + BLOCK_FALL.score + "</span>", t("block_fall_new_game"));
     }
     function blockFallNewGame() {
       BLOCK_FALL.board = Array.from({ length: BLOCK_FALL_H }, () => new Array(BLOCK_FALL_W).fill(null));
       BLOCK_FALL.score = 0; BLOCK_FALL.lines = 0; BLOCK_FALL.level = 1; BLOCK_FALL.next = null;
+      BLOCK_FALL.pieces = 0; blockFallClearEvent();
       BLOCK_FALL.state = "running";
+      BLOCK_FALL_AUDIO.step = 0;
+      blockFallMusicStart();
       blockFallSpawn();
       blockFallOverlay("");
       blockFallDraw();
@@ -6274,6 +6532,7 @@
           blockFallCell(ctx, p.x + c, p.y + r, BLOCK_FALL_COLORS[p.k], BLOCK_FALL_CELL);
         }));
       }
+      blockFallDrawEvent(ctx);
       const nx = document.getElementById("block-fall-next").getContext("2d");
       nx.clearRect(0, 0, 80, 80);
       if (BLOCK_FALL.next) {
@@ -6293,30 +6552,42 @@
       if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
       const k = e.key;
       let handled = true;
-      if (k === "ArrowLeft") blockFallMove(-1);
+      const cannon = BLOCK_FALL.event && BLOCK_FALL.event.type === "cannon";
+      if (cannon && k === "ArrowUp") blockFallCannonMove(-1);
+      else if (cannon && k === "ArrowDown") blockFallCannonMove(1);
+      else if (cannon && k === "ArrowRight") { if (!e.repeat) blockFallCannonFire(); }
+      else if (k === "ArrowLeft") blockFallMove(-1);
       else if (k === "ArrowRight") blockFallMove(1);
       else if (k === "ArrowUp") blockFallRotate();
       else if (k === "ArrowDown") blockFallSoft();
       else if (k === " ") blockFallHard();
       else if (k === "p" || k === "P") blockFallTogglePause();
+      else if (k === "m" || k === "M") blockFallMusicToggle();
       else handled = false;
       if (handled) e.preventDefault();
     }
     function blockFallBind() {
       if (BLOCK_FALL.bound) return;
       BLOCK_FALL.bound = true;
+      document.getElementById("block-fall-music").onclick = blockFallMusicToggle;
       document.addEventListener("keydown", blockFallKey);
       document.getElementById("block-fall-start").onclick = () => { BLOCK_FALL.state === "paused" ? blockFallTogglePause() : blockFallNewGame(); };
       document.querySelectorAll("[data-block-fall]").forEach(b => {
         b.onclick = () => {
           const a = b.getAttribute("data-block-fall");
+          if (BLOCK_FALL.event && BLOCK_FALL.event.type === "cannon") {
+            if (a === "up") blockFallCannonMove(-1); else if (a === "down") blockFallCannonMove(1); else if (a === "right") blockFallCannonFire();
+            return;
+          }
           if (a === "left") blockFallMove(-1); else if (a === "right") blockFallMove(1);
           else if (a === "rotate") blockFallRotate(); else if (a === "down") blockFallSoft(); else if (a === "hard") blockFallHard();
         };
       });
     }
     function stopBlockFall() {
+      blockFallMusicStop();
       clearTimeout(BLOCK_FALL.timer);
+      blockFallClearEvent();
       BLOCK_FALL.shown = false;
       BLOCK_FALL.state = "idle";
       const blk = document.getElementById("block-fall-panel");
@@ -6328,11 +6599,13 @@
       if (!isBlockFallHost(dev)) { if (BLOCK_FALL.shown) stopBlockFall(); return; }
       blk.classList.remove("hidden");
       blockFallBind();
+      blockFallMusicLabel();
       if (!BLOCK_FALL.shown) {
         BLOCK_FALL.shown = true;
         BLOCK_FALL.state = "ready";
         BLOCK_FALL.board = Array.from({ length: BLOCK_FALL_H }, () => new Array(BLOCK_FALL_W).fill(null));
         BLOCK_FALL.piece = null; BLOCK_FALL.next = null; BLOCK_FALL.score = 0; BLOCK_FALL.lines = 0; BLOCK_FALL.level = 1;
+        BLOCK_FALL.pieces = 0; blockFallClearEvent();
         blockFallOverlay(t("block_fall_ready"), t("block_fall_start"));
         blockFallDraw();
       }

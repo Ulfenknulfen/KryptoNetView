@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  KryptoNetView – Heimnetzwerk-Topologie (Demo) V:2.1.2
+  KryptoNetView – Heimnetzwerk-Topologie (Demo) V:2.1.3
   ============================================================================
   Erste Schritte
     1. Anmelden (Standard-Master-Passwort: admin) und sofort ändern.
@@ -244,7 +244,8 @@
 
       /* Zusatzfunktion im Gerätedialog */
       #block-fall-panel > div:nth-child(2) { gap: .5rem; }
-      #block-fall-canvas { width: min(52vw, 240px); height: auto; aspect-ratio: 4/7; }
+      #block-fall-canvas { width: min(46vw, 240px); height: auto; aspect-ratio: 4/7; }
+      #block-fall-cannon { width: min(7.667vw, 40px); height: auto; aspect-ratio: 2/21; }
     }
 
     /* 5d) Tablet im Querformat: Seitenleiste links, Grafik rechts */
@@ -339,7 +340,7 @@
     Gespeicherter Zustand (Geräte, Rahmen, Kategorien, Ansichten, Passwort-Prüfwert).
     Der Block wird beim Speichern automatisch überschrieben. "null" = leere Vorlage.
   -->
-  <script id="embedded-state" type="application/json">{"format":"kryptonetview-embedded-v1","savedAt":1796107564643,"config":{"title":"Ulfenknulfen - GBit LAN","subnet":"192.168.178.0/24","switchModel":"Cisco WS-C2960S-48LPS-L","switchIp":"192.168.178.8","netColors":{"lan":"#71717a","ethernet":"#00bcef","wlan":"#3b82f6","guest":"#f59e0b"},"netTypes":[{"id":"lan","builtin":true,"name":"","color":"#71717a","dash":"0"},{"id":"ethernet","builtin":true,"name":"","color":"#00bcef","dash":"0"},{"id":"wlan","builtin":true,"name":"","color":"#3b82f6","dash":"3 3"},{"id":"guest","builtin":true,"name":"","color":"#f59e0b","dash":"4 3"}]},"categories":[{"id":"router","nameKey":"cat_label_router","name":"Router","icon":"fa-network-wired","color":"#00bcef"},{"id":"gateways","nameKey":"cat_label_gateways","name":"Gateways","icon":"fa-tower-broadcast","color":"#f59e0b"},{"id":"wlan_ap","nameKey":"cat_label_wlanap","name":"WLAN Access Point","icon":"fa-wifi","color":"#38bdf8"},{"id":"switch","nameKey":"cat_label_switch","name":"Switch","icon":"fa-sitemap","color":"#00bcef"},{"id":"server","nameKey":"cat_label_server","name":"Server","icon":"fa-server","color":"#818cf8"},{"id":"endgeraet","nameKey":"cat_label_endgeraet","name":"Endgerät","icon":"fa-laptop","color":"#06b6d4"},{"id":"infrastructure","nameKey":"cat_label_infra","name":"Infrastruktur","icon":"fa-sitemap","color":"#38bdf8"},{"id":"sensors","nameKey":"cat_label_sensors","name":"Sensoren","icon":"fa-gauge-high","color":"#10b981"},{"id":"voice","nameKey":"cat_label_voice","name":"VoIP Phones","icon":"fa-phone-flip","color":"#34d399"},{"id":"cameras","nameKey":"cat_label_cameras","name":"Smart IoT & Cam","icon":"fa-video","color":"#c084fc"},{"id":"printers","nameKey":"cat_label_printers","name":"Drucker","icon":"fa-print","color":"#f472b6"},{"id":"guest","nameKey":"cat_label_guest","name":"Gastnetz","icon":"fa-shield-halved","color":"#f59e0b"},{"id":"smarttv","nameKey":"cat_label_smarttv","name":"Smart TVs & Streaming","icon":"fa-tv","color":"#38bdf8"},{"id":"gaming","nameKey":"cat_label_gaming","name":"Gaming & Konsolen","icon":"fa-gamepad","color":"#ec4899"},{"id":"smarthome","nameKey":"cat_label_smarthome","name":"Smart Home Hubs","icon":"fa-house-signal","color":"#f59e0b"},{"id":"nas","nameKey":"cat_label_nas","name":"NAS & Backup-Speicher","icon":"fa-database","color":"#6366f1"},{"id":"firewall","nameKey":"cat_label_firewall","name":"Firewall & Security","icon":"fa-shield-halved","color":"#ef4444"},{"id":"solar","nameKey":"cat_label_solar","name":"Solar & Photovoltaik","icon":"fa-solar-panel","color":"#eab308"},{"id":"wallbox","nameKey":"cat_label_wallbox","name":"Wallbox & E-Mobilität","icon":"fa-charging-station","color":"#10b981"},{"id":"audio","nameKey":"cat_label_audio","name":"Audio & Multiroom","icon":"fa-music","color":"#a855f7"}],"frames":[{"id":"frame_apeg","title":"📡 AP-EG WLAN Hub (Xiaomi / Android / Sensoren)","x":1056,"y":-13,"width":346,"height":777,"strokeColor":"#00bcef","strokeDash":"5 3","headerBg":"#083344","textColor":"#38bdf8"},{"id":"frame_guest","title":"🛡️ GASTNETZ (VPN / VLAN 192.168.179.x)","x":711,"y":338,"width":330,"height":425,"strokeColor":"#f59e0b","strokeDash":"6 4","headerBg":"#78350f","textColor":"#fbbf24"}],"devices":[{"id":"gateway_main","parentId":"switch","name":"Fritz!Box 7590","ip":"192.168.178.1","cat":"router","icon":"fa-network-wired","color":"#f59e0b","desc":"Haupt-Internet Gateway & VDSL-Router an Cisco Switch.","poe":false,"loginUser":"{\"iv\":\"PbWdu8ItMYi4xkgP\",\"ciphertext\":\"4PZfTVUbVvgUNVFSswD4+sUMgkAT\"}","loginPass":"{\"iv\":\"x/v+I4vEaWToSC6n\",\"ciphertext\":\"OxQt1iWBslwjI5RXowTS/C2KxDS08pVOOdxE39D4xy8y\"}","hostname":"fritz.box","mac":"E0:28:00:00:00:00","vendor":"AVM Audiovisuelles Marketing und Computersysteme GmbH","scanType":"Router/DNS","ports":"53, 80, 443","pos":{"x":516,"y":5},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"6aW86vqP/CCZEtXt\",\"ciphertext\":\"Pay7Jugf+qFAuBdyKesEP+fg\"}","loginSets":"{\"iv\":\"JwPrkfaAY0XQBUCq\",\"ciphertext\":\"duwFGmGz6JzteP+IVrZUKIxP\"}"},{"id":"router_core","parentId":"gateway_main","name":"Core Router","ip":"192.168.178.2","cat":"router","icon":"fa-network-wired","color":"#00bcef","desc":"Zentraler Core Router zur internen Subnetz-Verteilung.","poe":false,"loginUser":"{\"iv\":\"ipd3MeiZtE1izJAW\",\"ciphertext\":\"aMbhqQNQciVCBqbGThKr9jztx3sS\"}","loginPass":"{\"iv\":\"AnDPdQYqaLPC3PTv\",\"ciphertext\":\"Y07LcW5cnDCqC7LJTX0ktHTpIb/JtbMF4bbXUGlB62M=\"}","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":296,"y":7},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"cqpDdOipUr9sMBi5\",\"ciphertext\":\"L9mlwmbC7aHxzgJSOBcZ5IvTClmcoSfEz8ZptfVAjb+I+e+q8prf6jeN/bGFfHU/fN6BNwMDW/JctvJkdTxPYA==\"}","loginSets":"{\"iv\":\"Nyo4ixVDlwAZG/ze\",\"ciphertext\":\"54QAMgAW5RB5VK6izldjrsH7\"}"},{"id":"switch","parentId":null,"name":"Cisco WS-C2960S-48LPS-L","ip":"192.168.178.8","cat":"switch","icon":"fa-sitemap","color":"#00bcef","desc":"Zentraler Gigabit 48-Port PoE+ Managed Switch\n","poe":true,"loginUser":"{\"iv\":\"4kk2cTq0/3L237X+\",\"ciphertext\":\"ebXmzk960rFk2sBba/p4rhu3JtGi\"}","loginPass":"{\"iv\":\"id8s2Br2zxEwL95Q\",\"ciphertext\":\"Fb1J44Q3cuxGyCkUflvu/lISee8v\"}","hostname":"","mac":"E8:ED:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":464,"y":305},"linkColor":"","netType":"ethernet","vlan":"","wlanNets":"{\"iv\":\"0bmI9cnHXjaiwY7I\",\"ciphertext\":\"/molr4anqtbqykXw6pdGWQjV\"}","loginSets":"{\"iv\":\"R0HVaXxbVo0n7xss\",\"ciphertext\":\"MeTXDzUF2yCGX1p2CD3+NjgU\"}"},{"id":"server_main","parentId":"switch","name":"Hauptserver","ip":"192.168.178.10","cat":"server","icon":"fa-server","color":"#818cf8","desc":"Zentraler Server & Speichersystem","poe":false,"loginUser":"{\"iv\":\"2Wnk8/wwYAWLEMSW\",\"ciphertext\":\"wTkja0/xuBAl/umCgTDe4DW1aOY=\"}","loginPass":"{\"iv\":\"0oLp9qpUd0W7hBIG\",\"ciphertext\":\"5PRgtj0qfCf2w9xWS+t9yGMsPbRhEAAU3iYy5nU=\"}","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":95,"y":199},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"/YEz2nrsHWPb/ypx\",\"ciphertext\":\"Ocr2KIwZcOL9pM+1WB/EmhO7\"}","loginSets":"{\"iv\":\"uKc1sLRJSDbzOeaq\",\"ciphertext\":\"K3NN3Qvd0BIWfJ68fQN5x7Mv\"}"},{"id":"dev_1793258588876_2","parentId":"switch","name":"Power Schalter - Aussen","ip":"192.168.178.11","cat":"endgeraet","icon":"fa-bolt","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"00:10:00:00:00:00","vendor":"RITTAL-WERK RUDOLF LOH GmbH & Co.","scanType":"Web Device","ports":"21, 80","pos":{"x":96,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"S6fYBqOF7B49N8pY\",\"ciphertext\":\"jij/fRjUE0mHtLAPgte3ofto\"}","loginSets":"{\"iv\":\"3hJgkMY/yLfqKHl7\",\"ciphertext\":\"18TxlQ0CzihwXwWRWSH2oMMY\"}"},{"id":"dev_1793258588877_3","parentId":"switch","name":"Power Schalter - Innen","ip":"192.168.178.12","cat":"endgeraet","icon":"fa-bolt","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"00:10:00:00:00:00","vendor":"RITTAL-WERK RUDOLF LOH GmbH & Co.","scanType":"Web Device","ports":"21, 80","pos":{"x":96,"y":95},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"l+cYF/4NPGc1ZfUN\",\"ciphertext\":\"4uhG5v1IsEOaacXwNbwTfFaY\"}","loginSets":"{\"iv\":\"qrsU0NzouVRnpD6e\",\"ciphertext\":\"57c/mqR/UOZlP0Vw4geVTwF9\"}"},{"id":"server_ipmi","parentId":"switch","name":"IPMI Remote Mgmt","ip":"192.168.178.15","cat":"server","icon":"fa-server","color":"#818cf8","desc":"Out-of-Band Remote Management Controller.","poe":false,"loginUser":"{\"iv\":\"+PpsGc7/UZGpagof\",\"ciphertext\":\"64Z5fuH5w2QRsurkBhkMhj3ttagM\"}","loginPass":"{\"iv\":\"ILE+5MJfGBrMc9Ty\",\"ciphertext\":\"c68otPRz/pv+tYcQMoZJbSeH7ORlt2Jyk8vkhq86WJo=\"}","hostname":"IPMI-Server.fritz.box","mac":"00:30:00:00:00:00","vendor":"Super Micro Computer, Inc.","scanType":"Linux/SSH","ports":"22, 80","pos":{"x":294,"y":143},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"2aFSrM/glVBKrS+h\",\"ciphertext\":\"9FofgJRtd4vXAht6zd+LEamj\"}","loginSets":"{\"iv\":\"mHISwv2vthEl9kzb\",\"ciphertext\":\"ltEVptKEkue75ljiZuMeRvR7\"}"},{"id":"dev_1793258588877_5","parentId":"switch","name":"Oneac Corporation .16","ip":"192.168.178.16","cat":"endgeraet","icon":"fa-laptop","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"00:20:00:00:00:00","vendor":"Oneac Corporation","scanType":"Web Device","ports":"80","pos":{"x":494,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"JEK076lymikl3xIH\",\"ciphertext\":\"2RQzKPAue8k3RbGtINLIXVFQ\"}","loginSets":"{\"iv\":\"++i0siYpRiW9F5zp\",\"ciphertext\":\"XnmO5W5gfUyCadc5UpFKwWRa\"}"},{"id":"cam_door","parentId":"switch","name":"Haustuer","ip":"192.168.178.20","cat":"cameras","icon":"fa-gauge-high","color":"#c084fc","desc":"IP-Kamera Haustür (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"GW1J5fkGvGr6DmSo\",\"ciphertext\":\"XI4lNPOzPmfssD9VyKrQIFdHKr3F\"}","loginPass":"{\"iv\":\"QNFqkQQv/NyqU7qT\",\"ciphertext\":\"u0lOeaK1HT3J4pK44tlklvi/NUWX7qz4Bag=\"}","hostname":"Cam-Haustuer.fritz.box","mac":"00:03:00:00:00:00","vendor":"Mobotix AG","scanType":"Web Device","ports":"80, 443","pos":{"x":792,"y":193},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"IRMRL/oFdf8NP55q\",\"ciphertext\":\"yPoOTFRbm5nupljM7Moz41/f\"}","loginSets":"{\"iv\":\"oRrms31b9jhcn85z\",\"ciphertext\":\"0tjGQ5kYPr81iX/YDWW0p7CJ\"}"},{"id":"cam_yard","parentId":"switch","name":"Hof","ip":"192.168.178.21","cat":"cameras","icon":"fa-gauge-high","color":"#c084fc","desc":"IP-Kamera Hof (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"FcgDgNUHu5BsbrBw\",\"ciphertext\":\"kdgCOnbY6i4AfZ1EwkCsZw+Okvzo\"}","loginPass":"{\"iv\":\"EhAFR/ShP8x9rzCB\",\"ciphertext\":\"xKdhQSGww2OCQ2GQsDlilUarpCErr/hA+n4=\"}","hostname":"Cam-Hof.fritz.box","mac":"00:03:00:00:00:00","vendor":"Mobotix AG","scanType":"Web Device","ports":"80","pos":{"x":942,"y":190},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"4a7bv37AiCcO+DAy\",\"ciphertext\":\"n/gktF378iEBIBTo9l1vGWcM\"}","loginSets":"{\"iv\":\"l8iM5hF/X1DEijj3\",\"ciphertext\":\"cKgZCpwOGNh4PSFcppW945p4\"}"},{"id":"cam_gh","parentId":"switch","name":"Gartenhaus","ip":"192.168.178.22","cat":"cameras","icon":"fa-video","color":"#c084fc","desc":"IP-Kamera Gartenhaus (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"3QnRvdpTEI+6DLHC\",\"ciphertext\":\"y5/FURmrfaqK69j1vcEQaSMblOVv\"}","loginPass":"{\"iv\":\"vWzxP9otYImrWkLm\",\"ciphertext\":\"CAjnYnE7+wbUdnza+cW3I38txU8b2vzBncA=\"}","hostname":"Cam-Gartenhaus.fritz.box","mac":"00:03:00:00:00:00","vendor":"Mobotix AG","scanType":"Web Device","ports":"80","pos":{"x":940,"y":267},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"eP59API7/nZj5q6V\",\"ciphertext\":\"FXozu6nR8hMErnGRjAD+F6e+\"}","loginSets":"{\"iv\":\"UMf05FhXnCF3zFo1\",\"ciphertext\":\"T02E7f6OxsUpCjyPsUcfG9Tz\"}"},{"id":"print_hp","parentId":"switch","name":"Drucker hp p3015","ip":"192.168.178.30","cat":"printers","icon":"fa-print","color":"#f472b6","desc":"HP LaserJet P3015 Netzdrucker.","poe":false,"loginUser":"","loginPass":"","hostname":"hpp3015drucker.fritz.box","mac":"9C:B6:00:00:00:00","vendor":"Hewlett Packard","scanType":"Printer","ports":"21, 23, 80, 443, 515, 631, 9100","pos":{"x":89,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"4t0WnFsKdNBYTYSS\",\"ciphertext\":\"riHqYCAMXXBD5o9tbM3Qxcux\"}","loginSets":"{\"iv\":\"YSNDNi2em/hert8O\",\"ciphertext\":\"CmlACo1kVn0tDQDYCAqAz3tc\"}"},{"id":"print_ricoh","parentId":"switch","name":"Drucker-Ricoh","ip":"192.168.178.31","cat":"printers","icon":"fa-print","color":"#f472b6","desc":"Ricoh Multifunktionsdrucker.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":219,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"XwCqVWv+MnwpHnhQ\",\"ciphertext\":\"+Pc54+hNq1+9dpX0rfGIVqzx\"}","loginSets":"{\"iv\":\"ClDltm4Zi2Z3ik6V\",\"ciphertext\":\"fYyv1IvbnBjMrSIVHyx4MTFe\"}"},{"id":"print_brother","parentId":"switch","name":"Drucker-BROTHER","ip":"192.168.178.32","cat":"printers","icon":"fa-print","color":"#f472b6","desc":"Brother Netzdrucker.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":349,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"hRoFBMoaA3K5XRYt\",\"ciphertext\":\"K0pl/cXScmEm5Ab/3LpFZWpT\"}","loginSets":"{\"iv\":\"ShCMzaYVaBPUEasY\",\"ciphertext\":\"P846RUYoHppeiByN0xJuxeSL\"}"},{"id":"phone_gh","parentId":"switch","name":"Cisco Phone GH","ip":"192.168.178.80","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Gartenhaus (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-GH.fritz.box","mac":"64:A0:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":89,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"oUHyc8P9mN5C6ax6\",\"ciphertext\":\"oiysrplRQqucmUu59fBt9ZV1\"}","loginSets":"{\"iv\":\"En+x/ArPyfkEnfjl\",\"ciphertext\":\"WEMWXUXlrKch3Akdtcv38kil\"}"},{"id":"phone_sz","parentId":"switch","name":"Cisco Phone SZ","ip":"192.168.178.81","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Schlafzimmer (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-SZ.fritz.box","mac":"C8:F9:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":219,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"EQ6ZV0f31KFRPXN7\",\"ciphertext\":\"zl9qutok4I3iaFdSsZHHNjgN\"}","loginSets":"{\"iv\":\"tUExQ83PuCMiASMQ\",\"ciphertext\":\"u0p5XMp2TseJ+g3cbTcoTQVX\"}"},{"id":"phone_wz2","parentId":"switch","name":"Cisco Phone WZ2","ip":"192.168.178.82","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Wohnzimmer 2 (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-WZ2.fritz.box","mac":"C8:F9:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":349,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"/GiYx1PF9xQvM2Qu\",\"ciphertext\":\"mhG6HHktTW4cI48S32lcwjlV\"}","loginSets":"{\"iv\":\"7VeVLnIqPoH+CWA7\",\"ciphertext\":\"rFf3d+J+nGgny54SpSKB/DE7\"}"},{"id":"phone_wz1","parentId":"switch","name":"Cisco Phone WZ1","ip":"192.168.178.83","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Wohnzimmer 1 (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-WZ1.fritz.box","mac":"DC:A5:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80, 443","pos":{"x":479,"y":556},"linkColor":"","netType":"ethernet","vlan":"","wlanNets":"{\"iv\":\"Uo2tAnNVHcPcT8N+\",\"ciphertext\":\"hVa0W+MyYAKr2M75SzIaNZBm\"}","loginSets":"{\"iv\":\"0bpCvYeUJGWcCcQs\",\"ciphertext\":\"BlguQD4gU+59/2aFZU7TyU9y\"}"},{"id":"ap_og","parentId":"switch","name":"Cisco AP OG","ip":"192.168.178.90","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Cisco Access Point Obergeschoss (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"+d73dpB+xXUfnsZ/\",\"ciphertext\":\"8ocjEMCnxa3AfsEgQAgGrvIEzqZQ\"}","loginPass":"{\"iv\":\"xlX1NtQTjucLrFvE\",\"ciphertext\":\"sTUYDPUuq4Q9y6gNJ6BSmfXL6XpOewO5edM=\"}","hostname":"Cisco-AP-OG.fritz.box","mac":"84:B2:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80","pos":{"x":98,"y":317},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"iBK7hQTMvbhR9CLu\",\"ciphertext\":\"P3qKDYJVwxovSU1JjopGctYteY8mY0aZYX69SNjeyZHnClwdTrylqV973UX9iVSbO9DiclA=\"}","loginSets":"{\"iv\":\"7X8GXpqJa7kiC3tf\",\"ciphertext\":\"kVMjPUBRSS/XHoZNkix79mEz\"}"},{"id":"ap_eg","parentId":"switch","name":"Cisco AP EG","ip":"192.168.178.92","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Cisco Access Point Erdgeschoss (Zentraler WLAN Hub).","poe":true,"loginUser":"{\"iv\":\"ND555BSsVecKifLo\",\"ciphertext\":\"I2XKpRQmDFPuPnN2m+COZglCKBy7\"}","loginPass":"{\"iv\":\"uVKORFxUskG/TI3w\",\"ciphertext\":\"xCwQICPLwo+8S7I63Pm2R1UX0mAP5Dck+Ks=\"}","hostname":"Cisco-AP-EG.fritz.box","mac":"84:B2:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80","pos":{"x":1218,"y":77},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"8YHr5vdEEGtG6Jgx\",\"ciphertext\":\"kRojO30yLpF2Y55m7RueLis+wWF90rTh/Gldf+m5hiWPuL8u/4jbUgPb1bFAGwyu/avz6WQ=\"}","loginSets":"{\"iv\":\"4gQZa6ajJYRF5Frb\",\"ciphertext\":\"B/aDUQEOFz6MUClEvU7YTLpF\"}"},{"id":"ap_gh","parentId":"switch","name":"Cisco AP GH","ip":"192.168.178.94","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Cisco Access Point Gartenhaus (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"Hcc2Feb7KiYp18AP\",\"ciphertext\":\"zWXKBA7mX3rPN4YZ9fgGTbYJzLyC\"}","loginPass":"{\"iv\":\"iMxIYRiJLlnGIt5U\",\"ciphertext\":\"92bZhnH7rCm66gDR4+dHGi6wQUuZ5YVUoCA=\"}","hostname":"Cisco-AP-GH.fritz.box","mac":"84:B2:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80","pos":{"x":98,"y":392},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"b7xshSM/hj/Mo5VL\",\"ciphertext\":\"g/jyzYA3Y6RaRENIp79DfNSzYwFhgP+MVrD5DioV882oR54vBYM5syNSnL1GttmWDVzVbW4/3ugv\"}","loginSets":"{\"iv\":\"kgOAo7ms/EODslLz\",\"ciphertext\":\"a1I5ESajRlmgphXEVqhRL7as\"}"},{"id":"gas_sensor","parentId":"ap_eg","name":"GasSensor","ip":"192.168.178.100","cat":"sensors","icon":"fa-gauge-high","color":"#84cc16","desc":"Sicherheits-GasSensor. Drahtlos angebunden an Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1149,"y":166},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"TPGsdsgINrun8p+1\",\"ciphertext\":\"8WFQOJYnJvSnxAxCeecIK87z\"}","loginSets":"{\"iv\":\"PGZayHkBIsWMYuXN\",\"ciphertext\":\"Bgt+BmxcW5OKacUVncl6wSEG\"}"},{"id":"zisterne_sensor","parentId":"ap_eg","name":"Zisterne Sensor","ip":"192.168.178.101","cat":"sensors","icon":"fa-gauge-high","color":"#84cc16","desc":"Wasserstands-Zisterne Sensor. Drahtlos angebunden an Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1312,"y":164},"linkColor":"#84cc16","vlan":"","wlanNets":"{\"iv\":\"+0KFHhBjrLKr60Ih\",\"ciphertext\":\"wlnjfX9WsKALQTJq+elD6K15\"}","loginSets":"{\"iv\":\"k2Z6ZxNPgCCAGGsB\",\"ciphertext\":\"4v959+GQ76gE3Pta+qzzs/AG\"}"},{"id":"poco_x4","parentId":"ap_eg","name":"POCO X4 Pro 5G","ip":"192.168.178.154","cat":"endgeraet","icon":"fa-mobile-screen-button","color":"#06b6d4","desc":"POCO X4 Pro Smartphone. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1148,"y":276},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"7QCfDsu/4w50tmRc\",\"ciphertext\":\"nEhXtr6031ubGas4LKUPDi6l\"}","loginSets":"{\"iv\":\"Rb+0M/TVyuGlSOAy\",\"ciphertext\":\"5PsUhNQ81MvTqavvSysI0eVX\"}"},{"id":"patrick_redmi9","parentId":"ap_eg","name":"Redmi 9","ip":"192.168.178.177","cat":"endgeraet","icon":"fa-mobile-screen-button","color":"#06b6d4","desc":"Patrick Redmi 9 Smartphone. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"patrickredmi-9.fritz.box","mac":"1E:DA:00:00:00:00","vendor":"(Randomized)","scanType":"Mobile","ports":"-","pos":{"x":1149,"y":384},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"Tu6v88R1zYMnMJDP\",\"ciphertext\":\"UQI/LcjykDhNjWqlkyTY8j0v\"}","loginSets":"{\"iv\":\"xokI6otz7V/AaRx+\",\"ciphertext\":\"ircpplArHcUkzGesTWiFhtlk\"}"},{"id":"dev_1793258588877_20","parentId":"switch","name":"net-a1-115C","ip":"192.168.178.180","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"net-a1-115C.fritz.box","mac":"AC:93:00:00:00:00","vendor":"GD Midea Air-Conditioning Equipment Co.,Ltd.","scanType":"IoT","ports":"-","pos":{"x":722,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"zomKH/wrFNztAwc2\",\"ciphertext\":\"94+msj017r6ykuGGLHsc3wvH\"}","loginSets":"{\"iv\":\"8CrQ/T+d5HHThUDU\",\"ciphertext\":\"D8/XPolYaBAMLIGEyQjGg03u\"}"},{"id":"dev_1793258588877_21","parentId":"switch","name":"ESP-E3F2CB","ip":"192.168.178.181","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"ESP-E3F2CB.fritz.box","mac":"E8:DB:00:00:00:00","vendor":"Espressif Inc.","scanType":"IoT","ports":"-","pos":{"x":890,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"HFqOP9QanRtbCkv1\",\"ciphertext\":\"TzS/51Q2eKvNCixGRfg7ejur\"}","loginSets":"{\"iv\":\"6fR+P3M/mN0ZMS9y\",\"ciphertext\":\"VCNN7Gkx7HeUUPOUrTELQKH4\"}"},{"id":"dev_1793258588877_22","parentId":"switch","name":"I16Plus","ip":"192.168.178.188","cat":"endgeraet","icon":"fa-desktop","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"I16Plus.fritz.box","mac":"8C:E9:00:00:00:00","vendor":"Intel Corporate","scanType":"Windows","ports":"135, 445","pos":{"x":626,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"Irfz6DCq2pV7ZcmP\",\"ciphertext\":\"FbbtRytgmDJbynZX2xTzBTY5\"}","loginSets":"{\"iv\":\"Z3+M5RVTpnyZvoD+\",\"ciphertext\":\"nZzxkw3SfRsGjOmwqx1zWzN6\"}"},{"id":"andrea_nb_wlan","parentId":"ap_eg","name":"Notebook (WLAN)","ip":"192.168.178.190","cat":"endgeraet","icon":"fa-laptop","color":"#06b6d4","desc":"Andrea Notebook WLAN-Verbindung über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1153,"y":611},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"b7d0WWu0gz1ulKng\",\"ciphertext\":\"YWWhUXrkiBELXUZNjeIEvd3u\"}","loginSets":"{\"iv\":\"xIA2IndqhFWY0+X7\",\"ciphertext\":\"85M3kv8zVWQ+2coT9oqrpHO2\"}"},{"id":"dev_1793258588877_23","parentId":"switch","name":"hoymilessolar","ip":"192.168.178.201","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"hoymilessolar.fritz.box","mac":"A4:E5:00:00:00:00","vendor":"Espressif Inc.","scanType":"IoT","ports":"-","pos":{"x":791,"y":101},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"faTKwY+IjoIhXOP8\",\"ciphertext\":\"S8u+XBeO7IOUeIhBFJVR1ft3\"}","loginSets":"{\"iv\":\"pJE9kLCtqKEfG4qx\",\"ciphertext\":\"vxqfKsRtLlSTU5V6VYMzsvfb\"}"},{"id":"lee_pad","parentId":"ap_eg","name":"Redmi Pad 2 Pro","ip":"192.168.178.233","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Lee Redmi Pad 2 Pro Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1312,"y":277},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"4RXveyss54UmkHY0\",\"ciphertext\":\"B7EfhpLB2t5ekBsQEJUyyoin\"}","loginSets":"{\"iv\":\"KFMDejC0bDXRg53d\",\"ciphertext\":\"+coucNV1NcD0f5RB9z9kUGj5\"}"},{"id":"andrea_pad","parentId":"ap_eg","name":"Redmi Pad 2 Pro","ip":"192.168.178.234","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Andrea Redmi Pad 2 Pro Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"andrearedmi-pad-2-pro.fritz.box","mac":"76:14:00:00:00:00","vendor":"(Randomized)","scanType":"Mobile","ports":"-","pos":{"x":1312,"y":386},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"AOs1Ec99Ytr8WyrC\",\"ciphertext\":\"iCd5NJ71tryk+va0EME1wa9j\"}","loginSets":"{\"iv\":\"x+mYaWix0XqCMJ+D\",\"ciphertext\":\"Tj3qYSZLLlEn/yuT8BTzL8+y\"}"},{"id":"redmi_pad_se","parentId":"ap_eg","name":"Redmi Pad SE","ip":"192.168.178.235","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Redmi Pad SE Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"Redmi-Pad-SE.fritz.box","mac":"D2:13:00:00:00:00","vendor":"(Randomized)","scanType":"Mobile","ports":"-","pos":{"x":1307,"y":497},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"j9+0JHJeaDoYsTPC\",\"ciphertext\":\"2sf5crQMe5W+lHL3KyUBiZKH\"}","loginSets":"{\"iv\":\"hUbz16xHLoFxzwmZ\",\"ciphertext\":\"vIrve1zLGc7yPk/zcRFoHboj\"}"},{"id":"andrea_pocof1","parentId":"ap_eg","name":"POCO F1","ip":"192.168.178.241","cat":"endgeraet","icon":"fa-mobile-screen-button","color":"#06b6d4","desc":"Andrea Poco F1 Smartphone. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"Andrea-PocoF1.fritz.box","mac":"A4:50:00:00:00:00","vendor":"Xiaomi Communications Co Ltd","scanType":"Android","ports":"-","pos":{"x":1145,"y":495},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"9Use+ajC3DXniV6L\",\"ciphertext\":\"HgyKAp+oGKMNo0kRQJJl70sB\"}","loginSets":"{\"iv\":\"Z5BvtzmMp7UB7ibS\",\"ciphertext\":\"lDFukwk4enaysrDpU5imwpqU\"}"},{"id":"dev_1793258588877_27","parentId":"switch","name":"xiaomismarttv","ip":"192.168.178.247","cat":"smarttv","icon":"fa-tv","color":"#38bdf8","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"xiaomismarttv.fritz.box","mac":"94:62:00:00:00:00","vendor":"Beijing Xiaomi Electronics Co.,Ltd","scanType":"Smart TV","ports":"-","pos":{"x":631,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"EHw42NPhJEG4mlqb\",\"ciphertext\":\"isx7Gh+ZY2YNCBErQXKAToEv\"}","loginSets":"{\"iv\":\"YxPsUYmG+AVzSVjl\",\"ciphertext\":\"TG0pEC3Mm+GZ4Z5k5dzHZu3B\"}"},{"id":"dev_1793258588877_28","parentId":"switch","name":"buderusmx400","ip":"192.168.178.248","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"buderusmx400.fritz.box","mac":"F0:4A:00:00:00:00","vendor":"Bosch Thermotechnik GmbH","scanType":"IoT","ports":"-","pos":{"x":946,"y":103},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"uRhDv4+/UdjbJuvI\",\"ciphertext\":\"c2YSpHT/ZJsCKn14yQPRYLT+\"}","loginSets":"{\"iv\":\"zfzERJ9vGGmgNATN\",\"ciphertext\":\"ZJUyWlkuy6SYxO4fJtVINl5p\"}"},{"id":"redmi_pad_2pro","parentId":"ap_eg","name":"Redmi Pad 2 Pro","ip":"192.168.178.249","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Redmi Pad 2 Pro Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1306,"y":614},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"8iF7vpvItfGKab3n\",\"ciphertext\":\"V1SUlBJzS+YEJMKeJmWUxUV3\"}","loginSets":"{\"iv\":\"Idf772xpcAJejMff\",\"ciphertext\":\"CReGeisgl1GfrWnn3zvJ4lnr\"}"},{"id":"gateway_guest","parentId":"switch","name":"Fritz!Box Gast-Gateway","ip":"192.168.179.1","cat":"gateways","icon":"fa-tower-broadcast","color":"#f59e0b","desc":"Fritz!Box Gastnetz (VPN / Subnetz 192.168.179.1).","poe":false,"loginUser":"{\"iv\":\"Rx+7Eks+vOh8OykA\",\"ciphertext\":\"qQNoHERfPzQkLWEpFr98jGCLtt7+\"}","loginPass":"{\"iv\":\"KbMdovJhew6d7qO2\",\"ciphertext\":\"YfIZ4TtlGhpK2i47BcGFLa+MYk3T\"}","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":888,"y":443},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"fgPXu2EsQGyh3nOp\",\"ciphertext\":\"3Ol9oPeeUi0sKl9fpueZfKSv\"}","loginSets":"{\"iv\":\"Ln+q2LzOD/dkQ78L\",\"ciphertext\":\"hQpPJ6exSQ66OptMoVKkt3CS\"}"},{"id":"ap_eg_guest","parentId":"gateway_guest","name":"Cisco AP EG (Gast-Trunk)","ip":"192.168.179.20","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Gast-VLAN Trunk vom Cisco Switch an Cisco EG.","poe":true,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":888,"y":550},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"u5aOVaaFq7hbpNI0\",\"ciphertext\":\"p5TWme68eTLnEeNPwEOHTQvbudPbXCE8xKOJG0IE455ohGd356gM9n54Gr/166uBpQZfcWAlxjy7wGJBbop/\"}","loginSets":"{\"iv\":\"U6Q85qOA4N0Ub6Fp\",\"ciphertext\":\"BMji22nnrA77VgT3KkkyMJ2V\"}"},{"id":"school_tab_1","parentId":"ap_eg_guest","name":"Schultablet 1","ip":"192.168.179.20","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Schultablet 1 im Gastnetzwerk.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":805,"y":692},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"tfHUtxJZZjDUPNAo\",\"ciphertext\":\"q4wM6+yuYwsqG1C7BRK4/Tls\"}","loginSets":"{\"iv\":\"kLwWQ2hC5DnLz7E/\",\"ciphertext\":\"TkIhg3O9hHOcvNuEcmDhq/W3\"}"},{"id":"school_tab_2","parentId":"ap_eg_guest","name":"Schultablet 2","ip":"192.168.179.21","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Schultablet 2 im Gastnetzwerk.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":967,"y":690},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"YkRf9tNOCTTN8Ug1\",\"ciphertext\":\"dmkiGtRnC9h12n1eJTIq05oH\"}","loginSets":"{\"iv\":\"2gLOBZY/nAB0n+Yb\",\"ciphertext\":\"mHwrg05IwXDX7VQ0MZvoFIFL\"}"}],"viewState":{"net":{"view":{"x":6.117150997018216,"y":-89.99090658770439,"w":1448.0000038146973,"h":1292.4965166546808},"circleRadius":200,"n":41},"__meta":{"active":"net"},"circle":{"manualRadius":true,"circleRadius":430}},"crypto":{"salt":"eiNnfXEd7Cy11U/X5hqeEQ==","verifier":"fgPamuUsLLEVnoBIcW4Zcefhm8D/cE/2Mb7QIJAmxnM=","version":2}}</script>
+  <script id="embedded-state" type="application/json">{"format":"kryptonetview-embedded-v1","savedAt":1796376325032,"config":{"title":"Ulfenknulfen - GBit LAN","subnet":"192.168.178.0/24","switchModel":"Cisco WS-C2960S-48LPS-L","switchIp":"192.168.178.8","netColors":{"lan":"#71717a","ethernet":"#00bcef","wlan":"#3b82f6","guest":"#f59e0b"},"netTypes":[{"id":"lan","builtin":true,"name":"","color":"#71717a","dash":"0"},{"id":"ethernet","builtin":true,"name":"","color":"#00bcef","dash":"0"},{"id":"wlan","builtin":true,"name":"","color":"#3b82f6","dash":"3 3"},{"id":"guest","builtin":true,"name":"","color":"#f59e0b","dash":"4 3"}]},"categories":[{"id":"router","nameKey":"cat_label_router","name":"Router","icon":"fa-network-wired","color":"#00bcef"},{"id":"gateways","nameKey":"cat_label_gateways","name":"Gateways","icon":"fa-tower-broadcast","color":"#f59e0b"},{"id":"wlan_ap","nameKey":"cat_label_wlanap","name":"WLAN Access Point","icon":"fa-wifi","color":"#38bdf8"},{"id":"switch","nameKey":"cat_label_switch","name":"Switch","icon":"fa-sitemap","color":"#00bcef"},{"id":"server","nameKey":"cat_label_server","name":"Server","icon":"fa-server","color":"#818cf8"},{"id":"endgeraet","nameKey":"cat_label_endgeraet","name":"Endgerät","icon":"fa-laptop","color":"#06b6d4"},{"id":"infrastructure","nameKey":"cat_label_infra","name":"Infrastruktur","icon":"fa-sitemap","color":"#38bdf8"},{"id":"sensors","nameKey":"cat_label_sensors","name":"Sensoren","icon":"fa-gauge-high","color":"#10b981"},{"id":"voice","nameKey":"cat_label_voice","name":"VoIP Phones","icon":"fa-phone-flip","color":"#34d399"},{"id":"cameras","nameKey":"cat_label_cameras","name":"Smart IoT & Cam","icon":"fa-video","color":"#c084fc"},{"id":"printers","nameKey":"cat_label_printers","name":"Drucker","icon":"fa-print","color":"#f472b6"},{"id":"guest","nameKey":"cat_label_guest","name":"Gastnetz","icon":"fa-shield-halved","color":"#f59e0b"},{"id":"smarttv","nameKey":"cat_label_smarttv","name":"Smart TVs & Streaming","icon":"fa-tv","color":"#38bdf8"},{"id":"gaming","nameKey":"cat_label_gaming","name":"Gaming & Konsolen","icon":"fa-gamepad","color":"#ec4899"},{"id":"smarthome","nameKey":"cat_label_smarthome","name":"Smart Home Hubs","icon":"fa-house-signal","color":"#f59e0b"},{"id":"nas","nameKey":"cat_label_nas","name":"NAS & Backup-Speicher","icon":"fa-database","color":"#6366f1"},{"id":"firewall","nameKey":"cat_label_firewall","name":"Firewall & Security","icon":"fa-shield-halved","color":"#ef4444"},{"id":"solar","nameKey":"cat_label_solar","name":"Solar & Photovoltaik","icon":"fa-solar-panel","color":"#eab308"},{"id":"wallbox","nameKey":"cat_label_wallbox","name":"Wallbox & E-Mobilität","icon":"fa-charging-station","color":"#10b981"},{"id":"audio","nameKey":"cat_label_audio","name":"Audio & Multiroom","icon":"fa-music","color":"#a855f7"}],"frames":[{"id":"frame_apeg","title":"📡 AP-EG WLAN Hub (Xiaomi / Android / Sensoren)","x":1056,"y":-13,"width":346,"height":777,"strokeColor":"#00bcef","strokeDash":"5 3","headerBg":"#083344","textColor":"#38bdf8"},{"id":"frame_guest","title":"🛡️ GASTNETZ (VPN / VLAN 192.168.179.x)","x":711,"y":338,"width":330,"height":425,"strokeColor":"#f59e0b","strokeDash":"6 4","headerBg":"#78350f","textColor":"#fbbf24"}],"devices":[{"id":"gateway_main","parentId":"switch","name":"Fritz!Box 7590","ip":"192.168.178.1","cat":"router","icon":"fa-network-wired","color":"#f59e0b","desc":"Haupt-Internet Gateway & VDSL-Router an Cisco Switch.","poe":false,"loginUser":"{\"iv\":\"isTllyusr4khBKm2\",\"ciphertext\":\"PlIlN7jiDobZz4FLchuZeiGEBYoE\"}","loginPass":"{\"iv\":\"DGmq2vD5LU8lxZif\",\"ciphertext\":\"9vOrzRdP54RFA4GCL8OgBN4h0ZjnXaAPlDhsiVI2htmY\"}","hostname":"fritz.box","mac":"E0:28:00:00:00:00","vendor":"AVM Audiovisuelles Marketing und Computersysteme GmbH","scanType":"Router/DNS","ports":"53, 80, 443","pos":{"x":516,"y":5},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"/Jsa0LMikd2sO/Se\",\"ciphertext\":\"sQd+7LbSD1D6VggJj0oZKrwl\"}","loginSets":"{\"iv\":\"zc/5PUzpXDbSvznj\",\"ciphertext\":\"+9rAsSJpJtXZLfG5Oi+oQdKU\"}"},{"id":"router_core","parentId":"gateway_main","name":"Core Router","ip":"192.168.178.2","cat":"router","icon":"fa-network-wired","color":"#00bcef","desc":"Zentraler Core Router zur internen Subnetz-Verteilung.","poe":false,"loginUser":"{\"iv\":\"qw3Vt90gk7memQgM\",\"ciphertext\":\"3DHmhWsVvb7Vfds2r3BXO44vBp4E\"}","loginPass":"{\"iv\":\"zbjiSahm7w2rFVSN\",\"ciphertext\":\"ZIG7nXsuYMHfo6vubDwR+YWZAHwg5NJU6HTfgrBpn2E=\"}","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":296,"y":7},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"WDH8r7ABamN0E9eT\",\"ciphertext\":\"Jc/40bZDTlEYjtYyh32DG+SjavgUZxjTwkq7p5TKhf+Kv9BT/qFvyVYTZJMVnq7V0QcPxxPCIoWP0DPvo9+MIQ==\"}","loginSets":"{\"iv\":\"v5H+CqP7HBYZfpwD\",\"ciphertext\":\"0jXEKWh2syZSlzEW/Lo6WEd8\"}"},{"id":"switch","parentId":null,"name":"Cisco WS-C2960S-48LPS-L","ip":"192.168.178.8","cat":"switch","icon":"fa-sitemap","color":"#00bcef","desc":"Zentraler Gigabit 48-Port PoE+ Managed Switch\n","poe":true,"loginUser":"{\"iv\":\"d2cxOs/6UhsWmkea\",\"ciphertext\":\"EBXzrPtFQeNrfNsztt4eNupxue3g\"}","loginPass":"{\"iv\":\"oaAYeDCpU5asqd++\",\"ciphertext\":\"jk9uSd5zPz7jbr22HpSj8ReTfKty\"}","hostname":"","mac":"E8:ED:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":464,"y":305},"linkColor":"","netType":"ethernet","vlan":"","wlanNets":"{\"iv\":\"W9HoY1PJkbbazWrS\",\"ciphertext\":\"Esq8lDb7Pd6zDYt2pRwWg0QH\"}","loginSets":"{\"iv\":\"LYnjeFVhG+76YI+b\",\"ciphertext\":\"4QlzBGKTBQcvnCXH9gn1aHhr\"}"},{"id":"server_main","parentId":"switch","name":"Hauptserver","ip":"192.168.178.10","cat":"server","icon":"fa-server","color":"#818cf8","desc":"Zentraler Server & Speichersystem","poe":false,"loginUser":"{\"iv\":\"dNQFUBx9rNwQDdHI\",\"ciphertext\":\"S8Zcxw10v+sngRPBXsJ8kjmtqxE=\"}","loginPass":"{\"iv\":\"1iFXKfeIzVwi9Moa\",\"ciphertext\":\"Mva9+JZCo9GWRa8YEjuyxrTdbSgHh8ZfDdj0+ec=\"}","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":95,"y":199},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"xrXRnr+GP38ZyWrF\",\"ciphertext\":\"wS5HMsRnFTSreJT6VuaNol59\"}","loginSets":"{\"iv\":\"3cDz1ANtvO/BLVei\",\"ciphertext\":\"qhusVTAgfp1ibF+TK5EIcV69\"}"},{"id":"dev_1793258588876_2","parentId":"switch","name":"Power Schalter - Aussen","ip":"192.168.178.11","cat":"endgeraet","icon":"fa-bolt","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"00:10:00:00:00:00","vendor":"RITTAL-WERK RUDOLF LOH GmbH & Co.","scanType":"Web Device","ports":"21, 80","pos":{"x":96,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"JNlBKbSF+MNwvy28\",\"ciphertext\":\"dQY6GX4nWdNc7FVjhD0M4hAj\"}","loginSets":"{\"iv\":\"sZXG7e0s6v8W1OE0\",\"ciphertext\":\"l2Vc9I8YxK0D2HlXjB84I+Vs\"}"},{"id":"dev_1793258588877_3","parentId":"switch","name":"Power Schalter - Innen","ip":"192.168.178.12","cat":"endgeraet","icon":"fa-bolt","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"00:10:00:00:00:00","vendor":"RITTAL-WERK RUDOLF LOH GmbH & Co.","scanType":"Web Device","ports":"21, 80","pos":{"x":96,"y":95},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"IrXAAbb0pVuoYnfT\",\"ciphertext\":\"iJwUR5bgZUgyiWheS5nlejqb\"}","loginSets":"{\"iv\":\"4YmpJbdycVzV6E2y\",\"ciphertext\":\"QJ9WFCiyE8SXUoCcjACuvm0q\"}"},{"id":"server_ipmi","parentId":"switch","name":"IPMI Remote Mgmt","ip":"192.168.178.15","cat":"server","icon":"fa-server","color":"#818cf8","desc":"Out-of-Band Remote Management Controller.","poe":false,"loginUser":"{\"iv\":\"A0XmaRhzu6wThcXf\",\"ciphertext\":\"0tygM37GiREGwUVd6emgyZhhzt8O\"}","loginPass":"{\"iv\":\"vLwEGX0dvwOX+cxu\",\"ciphertext\":\"MVZZj2mzuT1Ha5zuAz121nNcvPvyoWd3y9269NK6mj4=\"}","hostname":"IPMI-Server.fritz.box","mac":"00:30:00:00:00:00","vendor":"Super Micro Computer, Inc.","scanType":"Linux/SSH","ports":"22, 80","pos":{"x":294,"y":143},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"yDYB9eABOvMJVC+T\",\"ciphertext\":\"7OwVmi26zeGw8cQbr2gj8s+B\"}","loginSets":"{\"iv\":\"rZajeQH4AvRf0GcS\",\"ciphertext\":\"U2gF2hAtR/dUZ8HFuztFcrp8\"}"},{"id":"dev_1793258588877_5","parentId":"switch","name":"Oneac Corporation .16","ip":"192.168.178.16","cat":"endgeraet","icon":"fa-laptop","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"00:20:00:00:00:00","vendor":"Oneac Corporation","scanType":"Web Device","ports":"80","pos":{"x":494,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"yCgLmGUgPQHrFk50\",\"ciphertext\":\"tLmselZdvf1mpNQSCb16HcRx\"}","loginSets":"{\"iv\":\"G1mYDWV0zApKynxq\",\"ciphertext\":\"jfc8sbS/w+Qbufxc5gJW081u\"}"},{"id":"cam_door","parentId":"switch","name":"Haustuer","ip":"192.168.178.20","cat":"cameras","icon":"fa-gauge-high","color":"#c084fc","desc":"IP-Kamera Haustür (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"Jxw66mOsJI3QHHvS\",\"ciphertext\":\"Q/qAxXpoBCO682RCdrGwOY1AQRD1\"}","loginPass":"{\"iv\":\"kEh+YR+ugJWuE3fd\",\"ciphertext\":\"KyP5CLBgerZqyg90ro1Vk6pnRmhLEUUk+xg=\"}","hostname":"Cam-Haustuer.fritz.box","mac":"00:03:00:00:00:00","vendor":"Mobotix AG","scanType":"Web Device","ports":"80, 443","pos":{"x":792,"y":193},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"Z7nQke/TLha7nvI/\",\"ciphertext\":\"NSpVfaKfsKEU5F+3xxb78Tym\"}","loginSets":"{\"iv\":\"Y9y95m5aihOG/aQt\",\"ciphertext\":\"S7lQH6WMfTlKNghlnR9w3z/t\"}"},{"id":"cam_yard","parentId":"switch","name":"Hof","ip":"192.168.178.21","cat":"cameras","icon":"fa-gauge-high","color":"#c084fc","desc":"IP-Kamera Hof (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"XUDq/CstsABjSd97\",\"ciphertext\":\"2lNO+6HHJuWhgvujFC09bDHCOS0c\"}","loginPass":"{\"iv\":\"vv9CmbYxWqrds/+l\",\"ciphertext\":\"Ls7i2XUG3e7mOLcH5C8W7xMpiQA2FiJK2UQ=\"}","hostname":"Cam-Hof.fritz.box","mac":"00:03:00:00:00:00","vendor":"Mobotix AG","scanType":"Web Device","ports":"80","pos":{"x":942,"y":190},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"+5YRN9U8/HS0t8ms\",\"ciphertext\":\"TwbsunYTAj0oFeB98JgR5ivf\"}","loginSets":"{\"iv\":\"e4zTGFYRv9mgLzc0\",\"ciphertext\":\"kmEcuUqx6h4nqr/jydCDSS1M\"}"},{"id":"cam_gh","parentId":"switch","name":"Gartenhaus","ip":"192.168.178.22","cat":"cameras","icon":"fa-video","color":"#c084fc","desc":"IP-Kamera Gartenhaus (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"F9liw2drDs63Frzw\",\"ciphertext\":\"jY12cTmGiN/QABJ2nZ12GyLxKfmJ\"}","loginPass":"{\"iv\":\"rWJrd/D2xy3FUrNj\",\"ciphertext\":\"+idqkEJ+97g3om7rqOcAwZcF0VcUlQGlGCI=\"}","hostname":"Cam-Gartenhaus.fritz.box","mac":"00:03:00:00:00:00","vendor":"Mobotix AG","scanType":"Web Device","ports":"80","pos":{"x":940,"y":267},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"HNMvp8+21/KT9xyL\",\"ciphertext\":\"JiGFcq0fjk1MNubO3OyTr6Yi\"}","loginSets":"{\"iv\":\"II4npmClvqz2w56U\",\"ciphertext\":\"+ngIuYig20kwle2kYaxFPQFo\"}"},{"id":"print_hp","parentId":"switch","name":"Drucker hp p3015","ip":"192.168.178.30","cat":"printers","icon":"fa-print","color":"#f472b6","desc":"HP LaserJet P3015 Netzdrucker.","poe":false,"loginUser":"","loginPass":"","hostname":"hpp3015drucker.fritz.box","mac":"9C:B6:00:00:00:00","vendor":"Hewlett Packard","scanType":"Printer","ports":"21, 23, 80, 443, 515, 631, 9100","pos":{"x":89,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"yrEe3UZZg2Ui8gSN\",\"ciphertext\":\"PhTzTc0Tbd5hF9eD2b5irm53\"}","loginSets":"{\"iv\":\"PTbTlSuYZ79fhhEe\",\"ciphertext\":\"UIOGc4/4FyG4cKEm2KK2/T+c\"}"},{"id":"print_ricoh","parentId":"switch","name":"Drucker-Ricoh","ip":"192.168.178.31","cat":"printers","icon":"fa-print","color":"#f472b6","desc":"Ricoh Multifunktionsdrucker.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":219,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"w+nA1DZAXTUGY0YB\",\"ciphertext\":\"y/T/F16dJrzQoPkp5RKFcnDd\"}","loginSets":"{\"iv\":\"Qta3MUwOHi5M22aj\",\"ciphertext\":\"UXc9hbTZlUNdr1bC58uyCIQN\"}"},{"id":"print_brother","parentId":"switch","name":"Drucker-BROTHER","ip":"192.168.178.32","cat":"printers","icon":"fa-print","color":"#f472b6","desc":"Brother Netzdrucker.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":349,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"Yy/d+oYK4E343Syv\",\"ciphertext\":\"9ch0/GYT206Ut9iD6zZIrByi\"}","loginSets":"{\"iv\":\"k9DRN+apVPpbMTOk\",\"ciphertext\":\"ecEkMxZffE6Ron2PFoTY4uyM\"}"},{"id":"phone_gh","parentId":"switch","name":"Cisco Phone GH","ip":"192.168.178.80","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Gartenhaus (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-GH.fritz.box","mac":"64:A0:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":89,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"vCq9ebudUoKmifj9\",\"ciphertext\":\"jHip3adY31iQqrQGnHi1J73z\"}","loginSets":"{\"iv\":\"3hw0dUz5RSZluRhb\",\"ciphertext\":\"omqHu8SCZW09gKpy5OsGNKGO\"}"},{"id":"phone_sz","parentId":"switch","name":"Cisco Phone SZ","ip":"192.168.178.81","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Schlafzimmer (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-SZ.fritz.box","mac":"C8:F9:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":219,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"JtHOmHa++g8B6Plo\",\"ciphertext\":\"Q7hhGcd1Fli4GOHMknl8nW2T\"}","loginSets":"{\"iv\":\"P+wyYQklHHXOzshL\",\"ciphertext\":\"5EU/xCQzizPUrkVuVhnPSjw7\"}"},{"id":"phone_wz2","parentId":"switch","name":"Cisco Phone WZ2","ip":"192.168.178.82","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Wohnzimmer 2 (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-WZ2.fritz.box","mac":"C8:F9:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"22, 80, 443","pos":{"x":349,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"G/V1+itQHBhOyqhJ\",\"ciphertext\":\"I9o8rRldlHZ1tLpTGM8MHSgB\"}","loginSets":"{\"iv\":\"+oOBHfO8rps8jvT2\",\"ciphertext\":\"Ulr7uQUxWc3gDza3M/0RBWS3\"}"},{"id":"phone_wz1","parentId":"switch","name":"Cisco Phone WZ1","ip":"192.168.178.83","cat":"voice","icon":"fa-phone-flip","color":"#34d399","desc":"Cisco SIP Telefon Wohnzimmer 1 (PoE am Switch).","poe":true,"loginUser":"","loginPass":"","hostname":"Cisco-Phone-WZ1.fritz.box","mac":"DC:A5:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80, 443","pos":{"x":479,"y":556},"linkColor":"","netType":"ethernet","vlan":"","wlanNets":"{\"iv\":\"PiSeUTHFIfi5wRbx\",\"ciphertext\":\"fCReOv6+vMvs4jv5DQQe8G4u\"}","loginSets":"{\"iv\":\"3PshvoMDDRJ1uIQG\",\"ciphertext\":\"EgUnGWpdome1LPE4HBr37MOO\"}"},{"id":"ap_og","parentId":"switch","name":"Cisco AP OG","ip":"192.168.178.90","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Cisco Access Point Obergeschoss (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"eY/+0xnXxfwEfd+o\",\"ciphertext\":\"QPRNSgLg/1Y+frL+vU0r4GFTSNiZ\"}","loginPass":"{\"iv\":\"6QgmfIZYg4riqw+0\",\"ciphertext\":\"Hyci+TsfQ6cDmpbmMQKr/aAvAPeW3lpZZdk=\"}","hostname":"Cisco-AP-OG.fritz.box","mac":"84:B2:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80","pos":{"x":98,"y":317},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"RiwVn1ga4Lavs/I6\",\"ciphertext\":\"uBK6ArHKM0zrSo/kY1GSBq7qYPdIC47O3oJJFyF0U6ydsuJcm3wCwmIJhZnphYZgEqEFcis=\"}","loginSets":"{\"iv\":\"C171dXfR/Z2j8k3s\",\"ciphertext\":\"wggXcFhmmyE6Omt1QCKxK2Wv\"}"},{"id":"ap_eg","parentId":"switch","name":"Cisco AP EG","ip":"192.168.178.92","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Cisco Access Point Erdgeschoss (Zentraler WLAN Hub).","poe":true,"loginUser":"{\"iv\":\"IISVibEtwH8cruOk\",\"ciphertext\":\"92fghURGEySP2TUjYsAM2DdNo7td\"}","loginPass":"{\"iv\":\"rDB0BsFNcl9wRCf7\",\"ciphertext\":\"XA9nA5vyJc7ZNY3mZg4Es6aggzjwd7ZZAiQ=\"}","hostname":"Cisco-AP-EG.fritz.box","mac":"84:B2:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80","pos":{"x":1218,"y":77},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"6/Hrcoy9ZjgihBJi\",\"ciphertext\":\"CuzdntgAWF5dgo55w1w+CxhL7CcSNkDyMjWVqIOYF05/V2T5MmECdPzV6LLvHjK99cM+RBE=\"}","loginSets":"{\"iv\":\"RVxc7eoMwko9c02U\",\"ciphertext\":\"abF28W5lbMP8C4fK0zFnAVUn\"}"},{"id":"ap_gh","parentId":"switch","name":"Cisco AP GH","ip":"192.168.178.94","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Cisco Access Point Gartenhaus (PoE am Switch).","poe":true,"loginUser":"{\"iv\":\"KoesdttFALIWBXCH\",\"ciphertext\":\"UomSNetkx8dMzB4LtsYTcEYrN5MJ\"}","loginPass":"{\"iv\":\"fPNMUJZdP2f7o/aM\",\"ciphertext\":\"lnhMu6Yg8UED2mHHIxtZx6hLFIvp0TFzNs8=\"}","hostname":"Cisco-AP-GH.fritz.box","mac":"84:B2:00:00:00:00","vendor":"Cisco Systems, Inc","scanType":"Switch/AP","ports":"80","pos":{"x":98,"y":392},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"065+UeiQXcW02Mde\",\"ciphertext\":\"GxsQEiL5hM/xeWL5cDs36eefqWQQARu41kmrMsW7DmNlZxG2qN/W2Px2MDjQ250agnX2RPsO9jUA\"}","loginSets":"{\"iv\":\"aTfaHF/35doG5zQY\",\"ciphertext\":\"aZGB8fNVF0vKP+9tK680wzMf\"}"},{"id":"gas_sensor","parentId":"ap_eg","name":"GasSensor","ip":"192.168.178.100","cat":"sensors","icon":"fa-gauge-high","color":"#84cc16","desc":"Sicherheits-GasSensor. Drahtlos angebunden an Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1149,"y":166},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"+yfu8m9yMkVm7zUh\",\"ciphertext\":\"aKHKu1ayQqpv5KH3QvcXFraY\"}","loginSets":"{\"iv\":\"trIUxM/AB6PUMT7F\",\"ciphertext\":\"5eG7R4WAcB32oF7JB+Pl6Tr8\"}"},{"id":"zisterne_sensor","parentId":"ap_eg","name":"Zisterne Sensor","ip":"192.168.178.101","cat":"sensors","icon":"fa-gauge-high","color":"#84cc16","desc":"Wasserstands-Zisterne Sensor. Drahtlos angebunden an Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1312,"y":164},"linkColor":"#84cc16","vlan":"","wlanNets":"{\"iv\":\"FnU9SV3rz9SwOHFv\",\"ciphertext\":\"aKjrHcyt12GvDbY7H2edCzJK\"}","loginSets":"{\"iv\":\"FrJuv+K4R+aN3TZu\",\"ciphertext\":\"UomEk9sqAlMvqOCqCqWByppl\"}"},{"id":"poco_x4","parentId":"ap_eg","name":"POCO X4 Pro 5G","ip":"192.168.178.154","cat":"endgeraet","icon":"fa-mobile-screen-button","color":"#06b6d4","desc":"POCO X4 Pro Smartphone. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1148,"y":276},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"398JINAlak51xWZd\",\"ciphertext\":\"UyPOTksDxdVGM8ucGIHislnT\"}","loginSets":"{\"iv\":\"Ay+JVO/iIAqKQTJ8\",\"ciphertext\":\"2i/qFMdl8aUroW79DJZjehfk\"}"},{"id":"patrick_redmi9","parentId":"ap_eg","name":"Redmi 9","ip":"192.168.178.177","cat":"endgeraet","icon":"fa-mobile-screen-button","color":"#06b6d4","desc":"Patrick Redmi 9 Smartphone. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"patrickredmi-9.fritz.box","mac":"1E:DA:00:00:00:00","vendor":"(Randomized)","scanType":"Mobile","ports":"-","pos":{"x":1149,"y":384},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"eEruIpTzs/Bt+4Rp\",\"ciphertext\":\"f4zO1Lc4SHRiQr/imcLzmqGB\"}","loginSets":"{\"iv\":\"gK+kJ/C2emHv0JbS\",\"ciphertext\":\"GZfnu1voIG4/MXsRp9soaM3/\"}"},{"id":"dev_1793258588877_20","parentId":"switch","name":"net-a1-115C","ip":"192.168.178.180","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"net-a1-115C.fritz.box","mac":"AC:93:00:00:00:00","vendor":"GD Midea Air-Conditioning Equipment Co.,Ltd.","scanType":"IoT","ports":"-","pos":{"x":722,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"04plJw2SyH3YXoWM\",\"ciphertext\":\"aCtqJT6VySNidipg5ulmeYRJ\"}","loginSets":"{\"iv\":\"9xUHni+fqJUG5GC+\",\"ciphertext\":\"tBT6y0EFmPfTZlMbWFRIpHQO\"}"},{"id":"dev_1793258588877_21","parentId":"switch","name":"ESP-E3F2CB","ip":"192.168.178.181","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"ESP-E3F2CB.fritz.box","mac":"E8:DB:00:00:00:00","vendor":"Espressif Inc.","scanType":"IoT","ports":"-","pos":{"x":890,"y":6},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"oE+XbhZD3rJxv+l8\",\"ciphertext\":\"iOIAIwGeajuTfgJgOhHs2DkY\"}","loginSets":"{\"iv\":\"g5izd80CAD1Ho6l1\",\"ciphertext\":\"8hnwpGYd5xOnmDqBNb9JAzYp\"}"},{"id":"dev_1793258588877_22","parentId":"switch","name":"I16Plus","ip":"192.168.178.188","cat":"endgeraet","icon":"fa-desktop","color":"#06b6d4","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"I16Plus.fritz.box","mac":"8C:E9:00:00:00:00","vendor":"Intel Corporate","scanType":"Windows","ports":"135, 445","pos":{"x":626,"y":556},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"7xVpORVP4CpovzR0\",\"ciphertext\":\"RnSXkTnbcQQAU+Z5t5jcg/V6\"}","loginSets":"{\"iv\":\"XUIRO0IkD6fJbvVK\",\"ciphertext\":\"uq5qWSA1NWN8VeJcDGxk2bt6\"}"},{"id":"andrea_nb_wlan","parentId":"ap_eg","name":"Notebook (WLAN)","ip":"192.168.178.190","cat":"endgeraet","icon":"fa-laptop","color":"#06b6d4","desc":"Andrea Notebook WLAN-Verbindung über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1153,"y":611},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"tCSyRcsSavrmbXz8\",\"ciphertext\":\"mzdD+cDX2R4t13V7sykRJdUc\"}","loginSets":"{\"iv\":\"PfhDZygwiXXkeUwm\",\"ciphertext\":\"Ck1KmmYVl0XBpGIANfkgoqXt\"}"},{"id":"dev_1793258588877_23","parentId":"switch","name":"hoymilessolar","ip":"192.168.178.201","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"hoymilessolar.fritz.box","mac":"A4:E5:00:00:00:00","vendor":"Espressif Inc.","scanType":"IoT","ports":"-","pos":{"x":791,"y":101},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"Chgcmndsieh4hjXO\",\"ciphertext\":\"A7QFENOdgKZ97cMBkd5Biiey\"}","loginSets":"{\"iv\":\"bXEd0Nd6xeQzvGTF\",\"ciphertext\":\"B/1sMz8StEIgIxiumBXG2Se7\"}"},{"id":"lee_pad","parentId":"ap_eg","name":"Redmi Pad 2 Pro","ip":"192.168.178.233","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Lee Redmi Pad 2 Pro Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1312,"y":277},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"QPWTUhezNCem//zZ\",\"ciphertext\":\"7ivDaSUg1SpZLd63XcIjZa8b\"}","loginSets":"{\"iv\":\"SUNlnDQSjOtCa3Xy\",\"ciphertext\":\"fUuMYENWcmffPGKWnruhzTq3\"}"},{"id":"andrea_pad","parentId":"ap_eg","name":"Redmi Pad 2 Pro","ip":"192.168.178.234","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Andrea Redmi Pad 2 Pro Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"andrearedmi-pad-2-pro.fritz.box","mac":"76:14:00:00:00:00","vendor":"(Randomized)","scanType":"Mobile","ports":"-","pos":{"x":1312,"y":386},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"bJq64r1/i7O84iol\",\"ciphertext\":\"+jVX1+UY3Goxrl6c9kOmiESi\"}","loginSets":"{\"iv\":\"MXGJJhvwcdjqEshl\",\"ciphertext\":\"jo3yBXWqyRwXLaWdkGYLxtA5\"}"},{"id":"redmi_pad_se","parentId":"ap_eg","name":"Redmi Pad SE","ip":"192.168.178.235","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Redmi Pad SE Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"Redmi-Pad-SE.fritz.box","mac":"D2:13:00:00:00:00","vendor":"(Randomized)","scanType":"Mobile","ports":"-","pos":{"x":1307,"y":497},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"NGa3Ib/sECHqoM4G\",\"ciphertext\":\"ZubpGh/C6xUGe/Iy8Yd/UVRF\"}","loginSets":"{\"iv\":\"0b0uTrzVvbfyqqHr\",\"ciphertext\":\"apeL4sQLlq7IBB9YSGbeBBJG\"}"},{"id":"andrea_pocof1","parentId":"ap_eg","name":"POCO F1","ip":"192.168.178.241","cat":"endgeraet","icon":"fa-mobile-screen-button","color":"#06b6d4","desc":"Andrea Poco F1 Smartphone. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"Andrea-PocoF1.fritz.box","mac":"A4:50:00:00:00:00","vendor":"Xiaomi Communications Co Ltd","scanType":"Android","ports":"-","pos":{"x":1145,"y":495},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"z/mE9XtNirdp2Xxi\",\"ciphertext\":\"P7Pf2MUmH5HgSPX7pG8yXUhG\"}","loginSets":"{\"iv\":\"GaSn7o60WkopJrY/\",\"ciphertext\":\"WVUmZ9WbkgVMnEnP7DSZiKvc\"}"},{"id":"dev_1793258588877_27","parentId":"switch","name":"xiaomismarttv","ip":"192.168.178.247","cat":"smarttv","icon":"fa-tv","color":"#38bdf8","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"xiaomismarttv.fritz.box","mac":"94:62:00:00:00:00","vendor":"Beijing Xiaomi Electronics Co.,Ltd","scanType":"Smart TV","ports":"-","pos":{"x":631,"y":696},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"ASe5e8u5SqE4S8Bs\",\"ciphertext\":\"GE9+IASAUbTu5le9MzTB7fWA\"}","loginSets":"{\"iv\":\"uDE65rCTyuoQCTrn\",\"ciphertext\":\"mOZFhOJwou5MXxCVi8zvAHkx\"}"},{"id":"dev_1793258588877_28","parentId":"switch","name":"buderusmx400","ip":"192.168.178.248","cat":"smarthome","icon":"fa-house-signal","color":"#f59e0b","desc":"Per KillerScan-Import hinzugefügt.","poe":false,"loginUser":"","loginPass":"","hostname":"buderusmx400.fritz.box","mac":"F0:4A:00:00:00:00","vendor":"Bosch Thermotechnik GmbH","scanType":"IoT","ports":"-","pos":{"x":946,"y":103},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"tD2hZjMJrrVkM+Ka\",\"ciphertext\":\"j05htasW7oiU4pcl5HP6IHv7\"}","loginSets":"{\"iv\":\"EIU9I+72Si2N3Nnm\",\"ciphertext\":\"44JKfnrTrWR7UIod+uVSqOkM\"}"},{"id":"redmi_pad_2pro","parentId":"ap_eg","name":"Redmi Pad 2 Pro","ip":"192.168.178.249","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Redmi Pad 2 Pro Tablet. Drahtlos über Cisco AP-EG.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":1306,"y":614},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"cD4Mdd2lE719dwCw\",\"ciphertext\":\"W1e5fLOGoPcqGZHRDTebrfe3\"}","loginSets":"{\"iv\":\"gyIDiiIvcSLGItaP\",\"ciphertext\":\"4Xl7sekr5WhjNgFlp7oVefkX\"}"},{"id":"gateway_guest","parentId":"switch","name":"Fritz!Box Gast-Gateway","ip":"192.168.179.1","cat":"gateways","icon":"fa-tower-broadcast","color":"#f59e0b","desc":"Fritz!Box Gastnetz (VPN / Subnetz 192.168.179.1).","poe":false,"loginUser":"{\"iv\":\"CxSymsb+K5fv25vt\",\"ciphertext\":\"mcsmm6dm6Tzmqgw7Ijls2sopCBuQ\"}","loginPass":"{\"iv\":\"JZlblPBdoaBJmAln\",\"ciphertext\":\"7T8/NdUgy91jgElbKDG6JoJ2TLAO\"}","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":888,"y":443},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"R2oPiQEW8BvYmcED\",\"ciphertext\":\"DeDhRYdLiRK22uzcNcljP2Y/\"}","loginSets":"{\"iv\":\"H4dGzSei/q6WbZaw\",\"ciphertext\":\"aCXxexvFyIf+8WT0z955Wnx8\"}"},{"id":"ap_eg_guest","parentId":"gateway_guest","name":"Cisco AP EG (Gast-Trunk)","ip":"192.168.179.20","cat":"wlan_ap","icon":"fa-wifi","color":"#38bdf8","desc":"Gast-VLAN Trunk vom Cisco Switch an Cisco EG.","poe":true,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":888,"y":550},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"yfdISxB5xYj8t1p4\",\"ciphertext\":\"hKZtmND0Wk1yXFBW9jkiJ1hH/q4mZqBBbmfCB7tU1HGPmiLB1B0sWavWxdLqOK/KKOBlJjb5tfpsF/Kqtz2j\"}","loginSets":"{\"iv\":\"2TqdkvtbFHhI9qvR\",\"ciphertext\":\"Y4qTi12x9GQJn3H2Dy5dUqP9\"}"},{"id":"school_tab_1","parentId":"ap_eg_guest","name":"Schultablet 1","ip":"192.168.179.20","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Schultablet 1 im Gastnetzwerk.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":805,"y":692},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"D8eDa/6tti2ruR66\",\"ciphertext\":\"BsKxKc/LnH2lNTW6GNNX2HzE\"}","loginSets":"{\"iv\":\"5rOxNIQHVl3mT/mN\",\"ciphertext\":\"hTlEL55uAt+KOrnhUUhaiJrR\"}"},{"id":"school_tab_2","parentId":"ap_eg_guest","name":"Schultablet 2","ip":"192.168.179.21","cat":"endgeraet","icon":"fa-tablet-screen-button","color":"#06b6d4","desc":"Schultablet 2 im Gastnetzwerk.","poe":false,"loginUser":"","loginPass":"","hostname":"","mac":"","vendor":"","scanType":"","ports":"","pos":{"x":967,"y":690},"linkColor":"","vlan":"","wlanNets":"{\"iv\":\"jzjwgOmAI2DX0idt\",\"ciphertext\":\"WKpxlM6Zy3Iruxgk1lC2VYsV\"}","loginSets":"{\"iv\":\"dXT9J3mKw8ZAGrtl\",\"ciphertext\":\"UxkPeY/vwyMLo6QNbTawTjEO\"}"}],"viewState":{"net":{"view":{"x":-6,"y":-127.32832856444332,"w":1448,"h":1003.6566523605151},"circleRadius":200,"n":41},"__meta":{"active":"net"},"circle":{"manualRadius":true,"circleRadius":430}},"crypto":{"salt":"eiNnfXEd7Cy11U/X5hqeEQ==","verifier":"fgPamuUsLLEVnoBIcW4Zcefhm8D/cE/2Mb7QIJAmxnM=","version":2}}</script>
 
   <style id="hide-native-password-reveal">
     /* Browser-eigenes, erst bei Eingabe erscheinendes Passwort-Auge ausblenden.
@@ -577,7 +578,7 @@
           <a href="https://github.com/ulfenknulfen/kryptonetview" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-zinc-400 hover:text-ciscocyan transition flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="GitHub Repository">
             <i class="fa-brands fa-github text-sm"></i> github.com/ulfenknulfen/kryptonetview
           </a>
-          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.1.2</span>
+          <span id="app-version" class="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg shadow-inner" title="Version">v2.1.3</span>
         </div>
       </div>
     </main>
@@ -1073,6 +1074,7 @@
             <span class="font-mono text-zinc-400"><span>High Score:</span> <strong id="block-fall-high-score" class="text-ciscocyan">0</strong> · <span data-i18n="block_fall_score">Punkte</span> <strong id="block-fall-score" class="text-ciscocyan">0</strong> · <span data-i18n="block_fall_lines">Zeilen</span> <strong id="block-fall-lines" class="text-ciscocyan">0</strong> · <span data-i18n="block_fall_level">Level</span> <strong id="block-fall-level" class="text-ciscocyan">1</strong></span>
           </div>
           <div class="flex gap-3 justify-center items-start">
+            <canvas id="block-fall-cannon" width="40" height="420" aria-hidden="true" style="visibility:hidden;margin-right:-8px;border:1px solid transparent"></canvas>
             <div class="relative">
               <canvas id="block-fall-canvas" width="240" height="420" class="rounded-lg border border-zinc-700" style="background:#0b0b0e;touch-action:none"></canvas>
               <div id="block-fall-overlay" class="absolute inset-0 flex flex-col items-center justify-center rounded-lg text-center text-xs font-semibold text-white" style="background:rgba(0,0,0,.65)">
@@ -1083,11 +1085,13 @@
             <div class="flex flex-col items-center gap-2 text-[11px] text-zinc-400">
               <span data-i18n="block_fall_next">Nächster Stein</span>
               <canvas id="block-fall-next" width="80" height="80" class="rounded-lg border border-zinc-700" style="background:#0b0b0e"></canvas>
-              <div class="mt-1 leading-relaxed text-center" data-i18n="block_fall_controls">← → bewegen<br>↑ drehen<br>↓ schneller<br>Leertaste: fallen lassen<br>P: Pause</div>
+              <div class="mt-1 leading-relaxed text-center" data-i18n="block_fall_controls">← → bewegen<br>↑ drehen<br>↓ schneller<br>Leertaste: fallen lassen<br>P: Pause<br>Kanone: ↑ ↓ zielen,<br>→ schießen</div>
+              <button type="button" id="block-fall-music" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg py-1.5 text-xs" style="width:80px">🔊 Ton (M)</button>
             </div>
           </div>
           <div class="grid grid-cols-5 gap-1.5">
             <button type="button" data-block-fall="left" data-i18n-title="block_fall_left_tip" title="Nach links bewegen" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg py-2 text-sm"><i class="fa-solid fa-arrow-left"></i></button>
+            <button type="button" data-block-fall="up" title="Kanone hoch" aria-label="Kanone hoch" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg py-2 text-sm" style="display:none"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5"/></svg></button>
             <button type="button" data-block-fall="rotate" data-i18n-title="block_fall_rotate_tip" title="Stein drehen" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg py-2 text-sm"><i class="fa-solid fa-rotate-right"></i></button>
             <button type="button" data-block-fall="right" data-i18n-title="block_fall_right_tip" title="Nach rechts bewegen" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg py-2 text-sm"><i class="fa-solid fa-arrow-right"></i></button>
             <button type="button" data-block-fall="down" data-i18n-title="block_fall_down_tip" title="Schneller absenken" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg py-2 text-sm"><i class="fa-solid fa-arrow-down"></i></button>
@@ -1492,7 +1496,8 @@
         block_fall_lines: "Zeilen",
         block_fall_level: "Level",
         block_fall_next: "Nächster Stein",
-        block_fall_controls: "← → bewegen<br>↑ drehen<br>↓ schneller<br>Leertaste: fallen lassen<br>P: Pause",
+        block_fall_controls: "← → bewegen<br>↑ drehen<br>↓ schneller<br>Leertaste: fallen lassen<br>P: Pause<br>Kanone: ↑ ↓ zielen,<br>→ schießen",
+        block_fall_cannon_hint: "Kanone: ↑ ↓  und  → Feuer",
         block_fall_ready: "Bereit?",
         block_fall_start: "Start",
         block_fall_pause: "Pause",
@@ -1897,7 +1902,8 @@
         block_fall_lines: "Lines",
         block_fall_level: "Level",
         block_fall_next: "Next",
-        block_fall_controls: "← → move<br>↑ rotate<br>↓ soft drop<br>Space: hard drop<br>P: pause",
+        block_fall_controls: "← → move<br>↑ rotate<br>↓ soft drop<br>Space: hard drop<br>P: pause<br>Cannon: ↑ ↓ aim,<br>→ fire",
+        block_fall_cannon_hint: "Cannon: ↑ ↓  and  → fire",
         block_fall_ready: "Ready?",
         block_fall_start: "Start",
         block_fall_pause: "Paused",
@@ -2298,6 +2304,7 @@
       renderDeviceList();
       renderTopologySVG();
       if (BLOCK_FALL.shown) {
+        blockFallMusicLabel();
         if (BLOCK_FALL.state === "ready") blockFallOverlay(t("block_fall_ready"), t("block_fall_start"));
         else if (BLOCK_FALL.state === "paused") blockFallOverlay(t("block_fall_pause"), t("block_fall_resume"));
         else if (BLOCK_FALL.state === "over") blockFallOverlay(t("block_fall_game_over") + "<br><span class='font-mono text-ciscocyan'>" + t("block_fall_score") + " " + BLOCK_FALL.score + "</span>", t("block_fall_new_game"));
@@ -6144,12 +6151,106 @@
       Z: "#FF9638", J: "#3478F6", L: "#FFD447", U: "#00B878",
       D: "#F0445E", E: "#F2F4F8"
     };
-    const BLOCK_FALL = { shown: false, state: "idle", board: null, piece: null, next: null, score: 0, lines: 0, level: 1, timer: null, bound: false };
+    const BLOCK_FALL = { shown: false, state: "idle", board: null, piece: null, next: null, score: 0, lines: 0, level: 1, timer: null, bound: false, pieces: 0, event: null, fx: null };
+    const BLOCK_FALL_EVENT_EVERY = 25; // abwechselnd: Ufo (25, 75, ...), Kanone (50, 100, ...)
     document.getElementById("block-fall-high-score").textContent = localStorage.getItem("block-fall-high-score") || "0";
 
     function isBlockFallHost(dev) {
       // Deliberately require the complete value; "Ulfenknulfen" alone must not reveal the game.
       return !!dev && String(dev.hostname || "").trim().toLocaleLowerCase("de-DE") === "ulfenknulfen=patrick bonner";
+    }
+    // --- Hintergrundmelodie (eigene Komposition, per WebAudio erzeugt; keine Audiodatei nötig) ---
+    // MIDI-Notennummern in Achteln, 0 = Pause. Vier Takte (Am, F, C, G) in zwei Varianten.
+    const BLOCK_FALL_MELODY = [
+      69,0,72,76, 74,72,71,72,  65,0,69,72, 74,72,69,0,  67,0,72,76, 79,76,74,72,  71,74,79,74, 71,0,67,0,
+      81,0,76,72, 74,76,72,69,  77,0,72,69, 72,74,77,0,  76,79,76,72, 67,72,76,0,  74,0,71,67, 69,71,68,0
+    ];
+    const BLOCK_FALL_BASS = [45, 41, 48, 43, 45, 41, 48, 43]; // Grundton je Takt
+    const BLOCK_FALL_AUDIO = { ctx: null, timer: null, step: 0, time: 0, on: localStorage.getItem("block-fall-music") !== "off" };
+    function blockFallTone(midi, at, dur, type, volume) {
+      const ctx = BLOCK_FALL_AUDIO.ctx, osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+      gain.gain.setValueAtTime(volume, at);
+      gain.gain.exponentialRampToValueAtTime(0.001, at + dur);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(at);
+      osc.stop(at + dur);
+    }
+    function blockFallMusicTick() {
+      const a = BLOCK_FALL_AUDIO;
+      if (!a.on || !BLOCK_FALL.shown || BLOCK_FALL.state !== "running") return;
+      if (a.time < a.ctx.currentTime) a.time = a.ctx.currentTime + 0.05;
+      const eighth = Math.max(0.15, 0.22 - (BLOCK_FALL.level - 1) * 0.008); // wird mit dem Level schneller
+      while (a.time < a.ctx.currentTime + 0.12) {
+        const i = a.step % BLOCK_FALL_MELODY.length;
+        if (BLOCK_FALL_MELODY[i]) blockFallTone(BLOCK_FALL_MELODY[i], a.time, eighth * 0.9, "square", 0.035);
+        if (i % 2 === 0) blockFallTone(BLOCK_FALL_BASS[Math.floor(i / 8)] + (i % 4 === 2 ? 12 : 0), a.time, eighth * 1.6, "triangle", 0.09);
+        a.step++;
+        a.time += eighth;
+      }
+    }
+    function blockFallMusicStart() { // nur nach Klick/Taste aufrufen (Browser-Autoplay-Sperre)
+      const a = BLOCK_FALL_AUDIO, AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!a.ctx) a.ctx = new AC();
+      if (a.ctx.state === "suspended") a.ctx.resume();
+      if (!a.timer) a.timer = setInterval(blockFallMusicTick, 25);
+    }
+    function blockFallMusicStop() {
+      clearInterval(BLOCK_FALL_AUDIO.timer);
+      BLOCK_FALL_AUDIO.timer = null;
+    }
+    // --- Soundeffekte (ebenfalls synthetisch) ---
+    function blockFallSweep(type, from, to, dur, volume) {
+      const a = BLOCK_FALL_AUDIO;
+      if (!a.on || !a.ctx) return;
+      const at = a.ctx.currentTime, osc = a.ctx.createOscillator(), gain = a.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(from, at);
+      osc.frequency.exponentialRampToValueAtTime(to, at + dur);
+      gain.gain.setValueAtTime(volume, at);
+      gain.gain.exponentialRampToValueAtTime(0.001, at + dur);
+      osc.connect(gain).connect(a.ctx.destination);
+      osc.start(at);
+      osc.stop(at + dur);
+    }
+    function blockFallNoise(dur, cutoff, volume) { // gefiltertes Rauschen für Explosionen
+      const a = BLOCK_FALL_AUDIO;
+      if (!a.on || !a.ctx) return;
+      const at = a.ctx.currentTime, buf = a.ctx.createBuffer(1, Math.ceil(a.ctx.sampleRate * dur), a.ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const src = a.ctx.createBufferSource(), filter = a.ctx.createBiquadFilter(), gain = a.ctx.createGain();
+      src.buffer = buf;
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(cutoff, at);
+      filter.frequency.exponentialRampToValueAtTime(80, at + dur);
+      gain.gain.setValueAtTime(volume, at);
+      gain.gain.exponentialRampToValueAtTime(0.001, at + dur);
+      src.connect(filter).connect(gain).connect(a.ctx.destination);
+      src.start(at);
+    }
+    const BLOCK_FALL_SFX = {
+      ufo: up => blockFallSweep("sine", up ? 500 : 900, up ? 900 : 500, 0.14, 0.12),   // Wabern
+      bomb: () => blockFallSweep("square", 1400, 200, 0.5, 0.06),                      // Pfeifen
+      boom: () => { blockFallNoise(0.6, 1800, 0.35); blockFallSweep("sine", 120, 35, 0.5, 0.3); },
+      load: () => { blockFallSweep("square", 110, 220, 0.12, 0.1); blockFallSweep("triangle", 330, 660, 0.25, 0.12); },
+      aim: () => blockFallSweep("square", 700, 500, 0.04, 0.05),
+      line: n => { // aufsteigende Fanfare, bei mehreren Reihen länger
+        [523, 659, 784, 1047, 1319, 1568].slice(0, 2 + n).forEach((hz, i) => setTimeout(() => blockFallSweep("square", hz, hz, 0.14, 0.09), i * 70));
+      },
+      fire: () => { blockFallNoise(0.45, 4000, 0.35); blockFallSweep("sawtooth", 600, 50, 0.4, 0.18); }
+    };
+    function blockFallMusicLabel() {
+      const b = document.getElementById("block-fall-music");
+      if (b) b.textContent = (BLOCK_FALL_AUDIO.on ? "🔊" : "🔇") + " " + (currentLang === "de" ? "Ton (M)" : "Sound (M)");
+    }
+    function blockFallMusicToggle() {
+      BLOCK_FALL_AUDIO.on = !BLOCK_FALL_AUDIO.on;
+      localStorage.setItem("block-fall-music", BLOCK_FALL_AUDIO.on ? "on" : "off");
+      if (BLOCK_FALL_AUDIO.on && BLOCK_FALL.state !== "ready") blockFallMusicStart();
+      blockFallMusicLabel();
     }
     function blockFallRandom() {
       const keys = Object.keys(BLOCK_FALL_SHAPES);
@@ -6185,24 +6286,177 @@
         if (BLOCK_FALL.board[r].every(Boolean)) { BLOCK_FALL.board.splice(r, 1); BLOCK_FALL.board.unshift(new Array(BLOCK_FALL_W).fill(null)); cleared++; r++; }
       }
       if (cleared) {
+        BLOCK_FALL_SFX.line(cleared);
         BLOCK_FALL.score += [0, 100, 300, 500, 800][cleared] * BLOCK_FALL.level;
         BLOCK_FALL.lines += cleared;
         BLOCK_FALL.level = 1 + Math.floor(BLOCK_FALL.lines / 10);
       }
+      BLOCK_FALL.pieces++;
+      if (BLOCK_FALL.pieces % BLOCK_FALL_EVENT_EVERY === 0) {
+        BLOCK_FALL.piece = null; // der nächste Stein kommt erst nach dem Ereignis
+        if ((BLOCK_FALL.pieces / BLOCK_FALL_EVENT_EVERY) % 2 === 1) blockFallStartUfo(); else blockFallStartCannon();
+        return;
+      }
       blockFallSpawn();
     }
+    // --- Ereignisse: Ufo mit Bombe und steuerbare Kanone ---
+    function blockFallClearEvent() {
+      clearInterval(BLOCK_FALL.fx);
+      BLOCK_FALL.fx = null;
+      BLOCK_FALL.event = null;
+    }
+    function blockFallRunFx(tick) {
+      clearInterval(BLOCK_FALL.fx);
+      BLOCK_FALL.fx = setInterval(() => {
+        if (BLOCK_FALL.state !== "running" || !BLOCK_FALL.event) return; // Pause hält die Animation an
+        tick(BLOCK_FALL.event);
+        blockFallDraw();
+      }, 30);
+    }
+    function blockFallFinishEvent() {
+      blockFallClearEvent();
+      blockFallSpawn();
+      blockFallDraw();
+      blockFallSchedule();
+    }
+    // Ziel: der oberste Block einer zufälligen Spalte plus die zwei nächstgelegenen Blöcke.
+    function blockFallUfoTargets() {
+      const cells = [], tops = [];
+      for (let c = 0; c < BLOCK_FALL_W; c++) {
+        let top = true;
+        for (let r = 0; r < BLOCK_FALL_H; r++) {
+          if (!BLOCK_FALL.board[r][c]) continue;
+          cells.push({ r, c });
+          if (top) { tops.push({ r, c }); top = false; }
+        }
+      }
+      if (!tops.length) return [];
+      const hit = tops[Math.floor(Math.random() * tops.length)];
+      const dist = p => (p.r - hit.r) ** 2 + (p.c - hit.c) ** 2;
+      return cells.sort((a, b) => dist(a) - dist(b)).slice(0, 3);
+    }
+    function blockFallStartUfo() {
+      const targets = blockFallUfoTargets();
+      const aim = targets[0] || { r: BLOCK_FALL_H - 1, c: Math.floor(BLOCK_FALL_W / 2) };
+      BLOCK_FALL.event = { type: "ufo", phase: "arrive", x: -40, y: 22, targets,
+        tx: (aim.c + .5) * BLOCK_FALL_CELL, ty: (aim.r + .5) * BLOCK_FALL_CELL, by: 0, boom: 0 };
+      let frame = 0;
+      blockFallRunFx(ev => {
+        if (ev.phase !== "boom" && frame++ % 5 === 0) BLOCK_FALL_SFX.ufo(frame % 10 === 1);
+        if (ev.phase === "arrive") {
+          ev.x = Math.min(ev.tx, ev.x + 6);
+          if (ev.x >= ev.tx) { ev.phase = "bomb"; ev.by = ev.y + 10; BLOCK_FALL_SFX.bomb(); }
+        } else if (ev.phase === "bomb") {
+          ev.by = Math.min(ev.ty, ev.by + 9);
+          if (ev.by >= ev.ty) {
+            ev.targets.forEach(p => { BLOCK_FALL.board[p.r][p.c] = null; });
+            ev.phase = "boom";
+            BLOCK_FALL_SFX.boom();
+          }
+        } else if (ev.phase === "boom") {
+          if (++ev.boom > 14) ev.phase = "leave";
+        } else {
+          ev.x += 8;
+          if (ev.x > BLOCK_FALL_W * BLOCK_FALL_CELL + 40) blockFallFinishEvent();
+        }
+      });
+    }
+    function blockFallStartCannon() {
+      BLOCK_FALL.event = { type: "cannon", phase: "aim", row: BLOCK_FALL_H - 1, shot: 0 };
+      blockFallRunFx(ev => {
+        if (ev.phase !== "fire") return;
+        ev.shot += 16;
+        if (ev.shot < BLOCK_FALL_W * BLOCK_FALL_CELL) return;
+        // Reihe löschen, alles darüber rückt nach
+        BLOCK_FALL.board.splice(ev.row, 1);
+        BLOCK_FALL.board.unshift(new Array(BLOCK_FALL_W).fill(null));
+        BLOCK_FALL.score += 100 * BLOCK_FALL.level;
+        blockFallFinishEvent();
+      });
+      BLOCK_FALL_SFX.load();
+      blockFallDraw();
+    }
+    function blockFallCannonMove(dy) {
+      const ev = BLOCK_FALL.event;
+      if (BLOCK_FALL.state !== "running" || !ev || ev.type !== "cannon" || ev.phase !== "aim") return;
+      ev.row = Math.max(0, Math.min(BLOCK_FALL_H - 1, ev.row + dy));
+      BLOCK_FALL_SFX.aim();
+      blockFallDraw();
+    }
+    function blockFallCannonFire() {
+      const ev = BLOCK_FALL.event;
+      if (BLOCK_FALL.state !== "running" || !ev || ev.type !== "cannon" || ev.phase !== "aim") return;
+      ev.phase = "fire";
+      BLOCK_FALL_SFX.fire();
+    }
+    function blockFallDrawEvent(ctx) {
+      const ev = BLOCK_FALL.event, size = BLOCK_FALL_CELL, width = BLOCK_FALL_W * size;
+      const side = document.getElementById("block-fall-cannon");
+      const cannon = !!ev && ev.type === "cannon";
+      if (side) {
+        side.style.visibility = cannon ? "visible" : "hidden";
+        const g = side.getContext("2d");
+        g.clearRect(0, 0, side.width, side.height);
+        if (cannon) {
+          const y = (ev.row + .5) * size;
+          g.fillStyle = "#9ca3af"; g.fillRect(14, y - 5, 26, 10);          // Rohr
+          g.fillStyle = "#F0445E"; g.fillRect(36, y - 6, 4, 12);           // Mündung
+          g.fillStyle = "#4b5563"; g.beginPath(); g.arc(14, y, 10, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#FFD447"; g.beginPath(); g.arc(14, y, 3, 0, Math.PI * 2); g.fill();
+        }
+      }
+      document.querySelectorAll("[data-block-fall]").forEach(b => {
+        const a = b.getAttribute("data-block-fall");
+        if (a === "up") b.style.display = cannon ? "" : "none";
+        if (a === "rotate") b.style.display = cannon ? "none" : "";
+        if (a === "left" || a === "hard") { b.disabled = cannon; b.style.opacity = cannon ? ".3" : ""; }
+      });
+      if (!ev) return;
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillStyle = "#FFD447";
+      if (cannon) {
+        ctx.fillText(t("block_fall_cannon_hint"), width / 2, 14);
+        ctx.fillStyle = "rgba(240,68,94,.25)";
+        ctx.fillRect(0, ev.row * size, width, size);
+        if (ev.phase === "fire") {
+          ctx.fillStyle = "#FF9638"; ctx.fillRect(0, ev.row * size + 6, ev.shot, size - 12);
+          ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ev.shot, (ev.row + .5) * size, 7, 0, Math.PI * 2); ctx.fill();
+        }
+      } else {
+        const { x, y } = ev;
+        ctx.fillStyle = "#7dd3fc"; ctx.beginPath(); ctx.arc(x, y - 3, 9, Math.PI, 0); ctx.fill();   // Kuppel
+        ctx.fillStyle = "#9ca3af"; ctx.beginPath(); ctx.ellipse(x, y + 1, 24, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#B7E21A";
+        [-13, 0, 13].forEach(dx => { ctx.beginPath(); ctx.arc(x + dx, y + 2, 2.2, 0, Math.PI * 2); ctx.fill(); });
+        if (ev.phase === "bomb") {
+          ctx.fillStyle = "#374151"; ctx.strokeStyle = "#f9fafb";
+          ctx.beginPath(); ctx.arc(ev.tx, ev.by, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#FF9638"; ctx.fillRect(ev.tx - 2, ev.by - 12, 4, 5);
+        }
+        if (ev.phase === "boom") {
+          const spots = ev.targets.length ? ev.targets.map(p => [(p.c + .5) * size, (p.r + .5) * size]) : [[ev.tx, ev.ty]];
+          spots.forEach(([bx, byy]) => {
+            ctx.fillStyle = "rgba(255,150,56," + Math.max(0, 1 - ev.boom / 15) + ")";
+            ctx.beginPath(); ctx.arc(bx, byy, 4 + ev.boom, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+      }
+      ctx.restore();
+    }
     function blockFallStep() {
-      if (BLOCK_FALL.state !== "running") return;
+      if (BLOCK_FALL.state !== "running" || BLOCK_FALL.event) return;
       if (!blockFallCollide(BLOCK_FALL.piece.shape, BLOCK_FALL.piece.x, BLOCK_FALL.piece.y + 1)) BLOCK_FALL.piece.y++;
       else blockFallLock();
       blockFallDraw();
     }
     function blockFallMove(dx) {
-      if (BLOCK_FALL.state !== "running") return;
+      if (BLOCK_FALL.state !== "running" || BLOCK_FALL.event) return;
       if (!blockFallCollide(BLOCK_FALL.piece.shape, BLOCK_FALL.piece.x + dx, BLOCK_FALL.piece.y)) { BLOCK_FALL.piece.x += dx; blockFallDraw(); }
     }
     function blockFallRotate() {
-      if (BLOCK_FALL.state !== "running") return;
+      if (BLOCK_FALL.state !== "running" || BLOCK_FALL.event) return;
       const s = BLOCK_FALL.piece.shape;
       const rot = s[0].map((_, i) => s.map(r => r[i]).reverse());
       for (const kick of [0, -1, 1, -2, 2]) {
@@ -6210,13 +6464,13 @@
       }
     }
     function blockFallSoft() {
-      if (BLOCK_FALL.state !== "running") return;
+      if (BLOCK_FALL.state !== "running" || BLOCK_FALL.event) return;
       if (!blockFallCollide(BLOCK_FALL.piece.shape, BLOCK_FALL.piece.x, BLOCK_FALL.piece.y + 1)) { BLOCK_FALL.piece.y++; BLOCK_FALL.score += 1; }
       else blockFallLock();
       blockFallDraw();
     }
     function blockFallHard() {
-      if (BLOCK_FALL.state !== "running") return;
+      if (BLOCK_FALL.state !== "running" || BLOCK_FALL.event) return;
       let n = 0;
       while (!blockFallCollide(BLOCK_FALL.piece.shape, BLOCK_FALL.piece.x, BLOCK_FALL.piece.y + 1)) { BLOCK_FALL.piece.y++; n++; }
       BLOCK_FALL.score += n * 2;
@@ -6233,12 +6487,16 @@
     function blockFallEnd() {
       BLOCK_FALL.state = "over";
       clearTimeout(BLOCK_FALL.timer);
+      blockFallClearEvent();
       blockFallOverlay(t("block_fall_game_over") + "<br><span class='font-mono text-ciscocyan'>" + t("block_fall_score") + " " + BLOCK_FALL.score + "</span>", t("block_fall_new_game"));
     }
     function blockFallNewGame() {
       BLOCK_FALL.board = Array.from({ length: BLOCK_FALL_H }, () => new Array(BLOCK_FALL_W).fill(null));
       BLOCK_FALL.score = 0; BLOCK_FALL.lines = 0; BLOCK_FALL.level = 1; BLOCK_FALL.next = null;
+      BLOCK_FALL.pieces = 0; blockFallClearEvent();
       BLOCK_FALL.state = "running";
+      BLOCK_FALL_AUDIO.step = 0;
+      blockFallMusicStart();
       blockFallSpawn();
       blockFallOverlay("");
       blockFallDraw();
@@ -6274,6 +6532,7 @@
           blockFallCell(ctx, p.x + c, p.y + r, BLOCK_FALL_COLORS[p.k], BLOCK_FALL_CELL);
         }));
       }
+      blockFallDrawEvent(ctx);
       const nx = document.getElementById("block-fall-next").getContext("2d");
       nx.clearRect(0, 0, 80, 80);
       if (BLOCK_FALL.next) {
@@ -6293,30 +6552,42 @@
       if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
       const k = e.key;
       let handled = true;
-      if (k === "ArrowLeft") blockFallMove(-1);
+      const cannon = BLOCK_FALL.event && BLOCK_FALL.event.type === "cannon";
+      if (cannon && k === "ArrowUp") blockFallCannonMove(-1);
+      else if (cannon && k === "ArrowDown") blockFallCannonMove(1);
+      else if (cannon && k === "ArrowRight") { if (!e.repeat) blockFallCannonFire(); }
+      else if (k === "ArrowLeft") blockFallMove(-1);
       else if (k === "ArrowRight") blockFallMove(1);
       else if (k === "ArrowUp") blockFallRotate();
       else if (k === "ArrowDown") blockFallSoft();
       else if (k === " ") blockFallHard();
       else if (k === "p" || k === "P") blockFallTogglePause();
+      else if (k === "m" || k === "M") blockFallMusicToggle();
       else handled = false;
       if (handled) e.preventDefault();
     }
     function blockFallBind() {
       if (BLOCK_FALL.bound) return;
       BLOCK_FALL.bound = true;
+      document.getElementById("block-fall-music").onclick = blockFallMusicToggle;
       document.addEventListener("keydown", blockFallKey);
       document.getElementById("block-fall-start").onclick = () => { BLOCK_FALL.state === "paused" ? blockFallTogglePause() : blockFallNewGame(); };
       document.querySelectorAll("[data-block-fall]").forEach(b => {
         b.onclick = () => {
           const a = b.getAttribute("data-block-fall");
+          if (BLOCK_FALL.event && BLOCK_FALL.event.type === "cannon") {
+            if (a === "up") blockFallCannonMove(-1); else if (a === "down") blockFallCannonMove(1); else if (a === "right") blockFallCannonFire();
+            return;
+          }
           if (a === "left") blockFallMove(-1); else if (a === "right") blockFallMove(1);
           else if (a === "rotate") blockFallRotate(); else if (a === "down") blockFallSoft(); else if (a === "hard") blockFallHard();
         };
       });
     }
     function stopBlockFall() {
+      blockFallMusicStop();
       clearTimeout(BLOCK_FALL.timer);
+      blockFallClearEvent();
       BLOCK_FALL.shown = false;
       BLOCK_FALL.state = "idle";
       const blk = document.getElementById("block-fall-panel");
@@ -6328,11 +6599,13 @@
       if (!isBlockFallHost(dev)) { if (BLOCK_FALL.shown) stopBlockFall(); return; }
       blk.classList.remove("hidden");
       blockFallBind();
+      blockFallMusicLabel();
       if (!BLOCK_FALL.shown) {
         BLOCK_FALL.shown = true;
         BLOCK_FALL.state = "ready";
         BLOCK_FALL.board = Array.from({ length: BLOCK_FALL_H }, () => new Array(BLOCK_FALL_W).fill(null));
         BLOCK_FALL.piece = null; BLOCK_FALL.next = null; BLOCK_FALL.score = 0; BLOCK_FALL.lines = 0; BLOCK_FALL.level = 1;
+        BLOCK_FALL.pieces = 0; blockFallClearEvent();
         blockFallOverlay(t("block_fall_ready"), t("block_fall_start"));
         blockFallDraw();
       }
