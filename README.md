@@ -1,5 +1,7 @@
 # KryptoNetView – Offline Network Mapping & Encrypted Network Documentation
 
+[![Visitors](https://hits.sh/github.com/Ulfenknulfen/KryptoNetView.svg?label=visitors&color=0a7ea4)](https://hits.sh/github.com/Ulfenknulfen/KryptoNetView/)
+
 **Offline-first network mapping and management · AES-256-GCM encryption · Network diagnostics · Print and export · German & English**
 
 KryptoNetView is a self-contained, single-file HTML application for documenting, visualizing and checking network infrastructures. It runs locally in the browser and does not require a server, account or internet connection for its core functions.
