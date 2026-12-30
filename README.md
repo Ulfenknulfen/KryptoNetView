@@ -109,6 +109,14 @@ KryptoNetView is a documentation and network-planning tool. Its diagnostic funct
 
 The user is responsible for the accuracy of the documented data, the protection of the computer on which the application is used, and the creation of suitable backups.
 
+### Buy me a coffee
+
+KryptoNetView is free for private use. If you use it and like it, I'd be happy about a coffee or two:
+
+**[☕ ko-fi.com/ulfenknulfen](https://ko-fi.com/ulfenknulfen)**
+
+It is voluntary, does not buy features or support, and does not replace permission for commercial use.
+
 ### License & Terms
 
 See [License.txt](License.txt) in the repository.
@@ -219,6 +227,14 @@ Vielen Dank an die Entwickler und Mitwirkenden von [Killerscan](https://github.c
 KryptoNetView ist ein Werkzeug zur Netzwerkdokumentation und Netzwerkplanung. Die Prüffunktionen bewerten die vom Benutzer eingetragenen Informationen. Sie ersetzen weder eine professionelle Netzwerküberwachung noch ein Sicherheitsaudit oder einen aktiven Scan der Infrastruktur.
 
 Der Benutzer ist selbst für die Richtigkeit der dokumentierten Daten, den Schutz des verwendeten Computers und die Erstellung geeigneter Sicherungskopien verantwortlich.
+
+### Spendier mir einen Kaffee
+
+KryptoNetView ist für private Nutzung kostenlos. Wenn du es benutzt und es dir gefällt, freue ich mich über einen Kaffee oder zwei:
+
+**[☕ ko-fi.com/ulfenknulfen](https://ko-fi.com/ulfenknulfen)**
+
+Das ist freiwillig, damit werden keine Funktionen und kein Support gekauft, und es ersetzt keine Erlaubnis für gewerbliche Nutzung.
 
 ### Nutzungsbedingungen
 
